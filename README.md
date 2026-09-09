@@ -2,16 +2,33 @@
 
 An unsupervised deep learning anomaly detection system for user behavioral analysis within a JVM-based IAM (Identity & Access Management) ecosystem.
 
-## Overview
+---
 
-- **Unsupervised Learning:** Autoencoder trained exclusively on normal behavioral sessions.
+## Key Highlights
+
+- **Unsupervised Learning:** Autoencoder trained exclusively on normal behavioral sessions (no labeled attack data needed).
 - **Symmetric Architecture:** Input (11) -> 32 -> 16 -> Latent (6) -> 16 -> 32 -> Output (11).
-- **Linear Output:** Unbounded linear output ensures extreme outliers produce severe reconstruction error.
+- **Linear Output:** Unbounded linear output ensures extreme outliers produce severe reconstruction errors.
 - **Feature Preprocessing:** Cyclic sine/cosine encoding for `Hour` and `Day of Week`; `log(1+x)` compression for `Geolocation Distance`.
 - **Model Segregation:** Separate models for Standard (`model_standard.pt`) and Privileged (`model_privileged.pt`) users.
-- **Dynamic Thresholding:** 99th percentile calibration on validation reconstruction errors.
+- **Dynamic Thresholding:** Calibrated at 99th percentile of validation reconstruction errors.
 - **Explainability & MDR Compliance:** Per-feature reconstruction error attribution ranking root cause signals.
 - **ONNX Deployment:** Exportable to ONNX for JVM microservice execution with sub-100ms latency.
+
+---
+
+## Documentation
+
+Comprehensive documentation is organized in the [`docs/`](docs/) directory:
+
+| Document | Description |
+|---|---|
+| [**Quickstart Guide**](docs/quickstart.md) | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions. |
+| [**Architecture & Design Decisions**](docs/architectural-decisions.md) | Complete system architecture, autoencoder design rationale, and summary of decisions 1–10. |
+| [**Architectural Decision Records (ADRs)**](docs/adr/) | Formal ADR records (ADR 1–9 and ADR-010 Python Stack). |
+| [**REST API Documentation**](docs/api.md) | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples. |
+| [**Admin CLI Guide**](docs/cli.md) | Command-line interface usage, scoring options, terminal reports, and JSON output formats. |
+| [**Interactive Notebooks**](notebooks/) | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`). |
 
 ---
 
@@ -52,54 +69,23 @@ anomaly-finder/
 │   └── anomalies_log.csv
 │
 ├── docs/
-│   └── adr/
-│       ├── ADR-001-009.md    # Architectural Decision Records 1-9
-│       └── ADR-010-Python-Stack.md
+│   ├── adr/
+│   │   ├── ADR-001-009.md    # Architectural Decision Records 1-9
+│   │   └── ADR-010-Python-Stack.md
+│   ├── architectural-decisions.md
+│   ├── quickstart.md         # Installation, training, CLI, API & testing guide
+│   ├── api.md                # REST API endpoints & usage documentation
+│   └── cli.md                # Admin CLI documentation & options
 │
 ├── tests/
 │   ├── test_preprocess.py
 │   ├── test_model.py
-│   └── test_inference.py
+│   ├── test_inference.py
+│   └── test_api.py
 │
 ├── main.py                   # Full pipeline orchestrator
 ├── train_privileged.py       # Dedicated privileged model training
 ├── export_onnx.py            # ONNX export utility
 ├── requirements.txt
 └── README.md
-```
-
----
-
-## Quickstart
-
-### 1. Installation
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 2. Run Full Training & Evaluation Pipeline
-
-```bash
-python main.py
-```
-
-### 3. Run Admin CLI
-
-```bash
-python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
-```
-
-### 4. Start REST API
-
-```bash
-uvicorn admin.api:app --host 0.0.0.0 --port 8000
-```
-
-### 5. Run Test Suite
-
-```bash
-pytest tests/
 ```
