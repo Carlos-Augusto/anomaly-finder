@@ -1,7 +1,30 @@
-.idea
-*/target
-dependency-reduced-pom.xml
-**/node_modules/
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Output artifacts
+outputs/*.png
+outputs/*.txt
+outputs/*.csv
+!outputs/.gitkeep
+
+# Models
+*.onnx
+
+# IDE
+.idea/
+.vscode/
+*.swp
 .DS_Store
-target
-.junie
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+/.junie/
