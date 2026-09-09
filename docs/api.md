@@ -18,12 +18,12 @@ uvicorn admin.api:app --host 0.0.0.0 --port 8000
 
 ## Endpoints Summary
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/health` | Service health status, active engine (`ONNX` or `PyTorch`), and thresholds |
-| `GET` | `/thresholds` | Configured 99th percentile anomaly thresholds |
-| `POST` | `/score` | Real-time scoring and explainability for a single session |
-| `POST` | `/score/batch` | Batch scoring and explainability for multiple sessions |
+| Method | Endpoint       | Description                                                                |
+|--------|----------------|----------------------------------------------------------------------------|
+| `GET`  | `/health`      | Service health status, active engine (`ONNX` or `PyTorch`), and thresholds |
+| `GET`  | `/thresholds`  | Configured 99th percentile anomaly thresholds                              |
+| `POST` | `/score`       | Real-time scoring and explainability for a single session                  |
+| `POST` | `/score/batch` | Batch scoring and explainability for multiple sessions                     |
 
 ---
 
@@ -75,18 +75,18 @@ Scores an individual IAM session in real time. The request is dynamically routed
 
 #### Input Schema (`SessionSchema`)
 
-| Field | Type | Constraints | Description |
-|---|---|---|---|
-| `hour` | `float` | `0.0 - 24.0` | Hour of the day (0-23) |
-| `day_of_week` | `float` | `0.0 - 6.0` | Day of the week (0 = Monday, 6 = Sunday) |
-| `geo_distance` | `float` | `≥ 0.0` | Geolocation distance from user's typical baseline (km) |
-| `session_duration` | `float` | `≥ 0.0` | Total session duration in seconds |
-| `resource_access_count` | `float` | `≥ 0.0` | Number of sensitive resources accessed |
-| `failed_login_count` | `float` | `≥ 0.0` | Number of failed authentication attempts prior to session |
-| `data_transfer_mb` | `float` | `≥ 0.0` | Total data volume transferred during session (MB) |
-| `concurrent_sessions` | `float` | `≥ 0.0` (default `1.0`) | Number of concurrent active sessions |
-| `action_count` | `float` | `≥ 0.0` | Total API / IAM operations executed |
-| `is_privileged` | `bool` | default `false` | Routes to Standard (`false`) or Privileged (`true`) model |
+| Field                   | Type    | Constraints             | Description                                               |
+|-------------------------|---------|-------------------------|-----------------------------------------------------------|
+| `hour`                  | `float` | `0.0 - 24.0`            | Hour of the day (0-23)                                    |
+| `day_of_week`           | `float` | `0.0 - 6.0`             | Day of the week (0 = Monday, 6 = Sunday)                  |
+| `geo_distance`          | `float` | `≥ 0.0`                 | Geolocation distance from user's typical baseline (km)    |
+| `session_duration`      | `float` | `≥ 0.0`                 | Total session duration in seconds                         |
+| `resource_access_count` | `float` | `≥ 0.0`                 | Number of sensitive resources accessed                    |
+| `failed_login_count`    | `float` | `≥ 0.0`                 | Number of failed authentication attempts prior to session |
+| `data_transfer_mb`      | `float` | `≥ 0.0`                 | Total data volume transferred during session (MB)         |
+| `concurrent_sessions`   | `float` | `≥ 0.0` (default `1.0`) | Number of concurrent active sessions                      |
+| `action_count`          | `float` | `≥ 0.0`                 | Total API / IAM operations executed                       |
+| `is_privileged`         | `bool`  | default `false`         | Routes to Standard (`false`) or Privileged (`true`) model |
 
 #### Example Request
 ```bash

@@ -14,20 +14,20 @@ python admin/cli.py [OPTIONS]
 
 ## Command-Line Arguments
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `--hour` | `float` | `14.0` | Hour of the day (`0.0` – `23.0`) |
-| `--day` | `float` | `2.0` | Day of the week (`0.0` = Monday, `6.0` = Sunday) |
-| `--geo-distance` | `float` | `15.0` | Geolocation distance from typical user baseline in km |
-| `--duration` | `float` | `1800.0` | Total session duration in seconds |
-| `--resources` | `float` | `12.0` | Number of sensitive resources accessed |
-| `--failed-logins` | `float` | `0.0` | Pre-session failed login attempts |
-| `--data-transfer` | `float` | `15.0` | Total data transferred in megabytes (MB) |
-| `--concurrent-sessions` | `float` | `1.0` | Number of concurrent active sessions |
-| `--actions` | `float` | `45.0` | Total number of IAM / API actions executed |
-| `--privileged` | flag | `False` | Score session against the Privileged User autoencoder |
-| `--use-onnx` | flag | `False` | Execute inference via ONNX Runtime instead of native PyTorch |
-| `--json` | flag | `False` | Output results formatted as a raw JSON payload |
+| Option                  | Type    | Default  | Description                                                  |
+|-------------------------|---------|----------|--------------------------------------------------------------|
+| `--hour`                | `float` | `14.0`   | Hour of the day (`0.0` – `23.0`)                             |
+| `--day`                 | `float` | `2.0`    | Day of the week (`0.0` = Monday, `6.0` = Sunday)             |
+| `--geo-distance`        | `float` | `15.0`   | Geolocation distance from typical user baseline in km        |
+| `--duration`            | `float` | `1800.0` | Total session duration in seconds                            |
+| `--resources`           | `float` | `12.0`   | Number of sensitive resources accessed                       |
+| `--failed-logins`       | `float` | `0.0`    | Pre-session failed login attempts                            |
+| `--data-transfer`       | `float` | `15.0`   | Total data transferred in megabytes (MB)                     |
+| `--concurrent-sessions` | `float` | `1.0`    | Number of concurrent active sessions                         |
+| `--actions`             | `float` | `45.0`   | Total number of IAM / API actions executed                   |
+| `--privileged`          | flag    | `False`  | Score session against the Privileged User autoencoder        |
+| `--use-onnx`            | flag    | `False`  | Execute inference via ONNX Runtime instead of native PyTorch |
+| `--json`                | flag    | `False`  | Output results formatted as a raw JSON payload               |
 
 ---
 
