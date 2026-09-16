@@ -1,4 +1,4 @@
-# ADR-010: Python Stack & Architecture
+# ADR-000: Python Stack & Architecture
 
 ## Context & Problem Statement
 The anomaly detection engine must provide full auditability (for MDR regulatory requirements), support custom loss/threshold definitions, offer high numerical stability, and easily export to standard ONNX format for deployment within JVM-based IAM services.

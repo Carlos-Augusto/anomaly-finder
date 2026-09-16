@@ -153,7 +153,7 @@ per-feature error attribution explains *which* signal triggered the alert.
 
 ---
 
-### Decision 11: 
+### Decision 10: 
 
 Project folder structure
 
@@ -191,8 +191,9 @@ anomaly-detection/
 │
 ├── docs/
 │   └── adr/
+│       ├── ADR-000-Python-Stack.md
 │       ├── ADR-001-009.md    # First nine architectural decisions
-│       └── ADR-010-Python-Stack.md
+│       └── ADR-010-Feature-Definitions.md
 │
 ├── tests/
 │   ├── test_preprocess.py
