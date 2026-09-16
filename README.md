@@ -32,61 +32,14 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
 ---
 
-## Directory Structure
+## Project Layout
 
-```
-anomaly-finder/
-│
-├── src/
-│   ├── __init__.py
-│   ├── model.py              # Autoencoder class definition (32->16->6->16->32)
-│   ├── preprocess.py         # Feature engineering (cyclic encoding, scaling)
-│   ├── train.py              # Manual PyTorch training loop, threshold calculation
-│   └── inference.py          # Multi-model prediction, per-feature error attribution
-│
-├── admin/
-│   ├── __init__.py
-│   ├── cli.py                # Admin CLI for single-session scoring
-│   ├── api.py                # FastAPI REST endpoint
-│   └── config.py             # Thresholds, model paths, environment vars
-│
-├── models/                   # Model checkpoints and scalers
-│   ├── model_standard.pt
-│   ├── model_privileged.pt
-│   ├── model_standard.onnx
-│   ├── model_privileged.onnx
-│   ├── scaler_standard.pkl
-│   └── scaler_privileged.pkl
-│
-├── notebooks/                # Interactive exploration & walkthroughs
-│   ├── 01_exploration.ipynb  # EDA & cyclic feature transformations
-│   ├── 02_training.ipynb     # Autoencoder training & threshold calibration
-│   └── 03_dashboard.ipynb    # Admin dashboard & attribution visualization
-│
-├── outputs/                  # Reports and plots
-│   ├── loss_curves.png
-│   ├── threshold_report.txt
-│   └── anomalies_log.csv
-│
-├── docs/
-│   ├── adr/
-│   │   ├── ADR-000-Python-Stack.md
-│   │   ├── ADR-001-009.md    # Architectural Decision Records 1-9
-│   │   └── ADR-010-Feature-Definitions.md
-│   ├── architecture.md       # High-level architecture guide, topology & decision matrix
-│   ├── quickstart.md         # Installation, training, CLI, API & testing guide
-│   ├── api.md                # REST API endpoints & usage documentation
-│   └── cli.md                # Admin CLI documentation & options
-│
-├── tests/
-│   ├── test_preprocess.py
-│   ├── test_model.py
-│   ├── test_inference.py
-│   └── test_api.py
-│
-├── main.py                   # Full pipeline orchestrator
-├── train_privileged.py       # Dedicated privileged model training
-├── export_onnx.py            # ONNX export utility
-├── requirements.txt
-└── README.md
-```
+- `src/` — Core autoencoder architecture, preprocessing pipeline, training routines, and inference engine.
+- `admin/` — Admin CLI tool and FastAPI REST microservice (`/predict`, `/health`, `/thresholds`).
+- `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
+- `notebooks/` — Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
+- `outputs/` — Generated training loss curves, threshold calibration reports, and audit logs.
+- `docs/` — System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
+- `tests/` — Pytest unit and integration test suite.
+
+> For the complete annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
