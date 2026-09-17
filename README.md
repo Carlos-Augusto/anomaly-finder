@@ -37,7 +37,7 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
 - `src/` — Core autoencoder architecture, preprocessing pipeline, training routines, and inference engine.
 - `keycloak-plugins/` — Maven module containing Keycloak Event Listener SPI (`plugins.anomalydetector`).
-- `admin/` — Admin CLI tool and FastAPI REST microservice (`/score`, `/predict`, `/health`, `/thresholds`).
+- `admin/` — Admin CLI tool and FastAPI REST microservice (`/score`, `/health`, `/thresholds`).
 - `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`, `scalers.json`).
 - `notebooks/` — Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
 - `outputs/` — Generated training loss curves, threshold calibration reports, and audit logs.

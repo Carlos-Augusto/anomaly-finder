@@ -42,7 +42,7 @@ public class AnomalyEventListenerFactory implements EventListenerProviderFactory
 
     ProviderConfigProperty apiUrlProp = new ProviderConfigProperty();
     apiUrlProp.setName(AnomalyConfig.CONF_API_URL);
-    apiUrlProp.setLabel("FastAPI Prediction Endpoint URL");
+    apiUrlProp.setLabel("FastAPI Scoring Endpoint URL");
     apiUrlProp.setHelpText("Full REST endpoint URL for scoring when mode is set to 'rest'.");
     apiUrlProp.setType(ProviderConfigProperty.STRING_TYPE);
     apiUrlProp.setDefaultValue(AnomalyConfig.DEFAULT_API_URL);

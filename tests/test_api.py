@@ -46,14 +46,11 @@ def test_score_single_session_api():
     assert "threshold" in data
     assert data["model_group"] == "standard"
     assert "feature_attribution" in data
-
-    # Test /predict compatibility alias
-    response_predict = client.post("/predict", json=payload)
-    assert response_predict.status_code == 200
-    data_predict = response_predict.json()
-    assert data_predict["is_anomaly"] == data["is_anomaly"]
-    assert data_predict["reconstruction_error"] == data["reconstruction_error"]
     assert len(data["feature_attribution"]) == 11
+
+    # Verify /predict endpoint is no longer exposed
+    response_predict = client.post("/predict", json=payload)
+    assert response_predict.status_code == 404
 
 
 def test_score_batch_sessions_api():

@@ -17,7 +17,7 @@ plugins.anomalydetector.AnomalyEventListenerProvider
           ▼
 KeycloakSessionFeatureExtractor (11-D feature engineering)
           │
-          ├── Mode A: Asynchronous REST Client (Default) ──► FastAPI /predict
+          ├── Mode A: Asynchronous REST Client (Default) ──► FastAPI /score
           └── Mode B: Embedded ONNX Runtime (In-Process) ──► ai.onnxruntime (models/*.onnx)
           │
           ▼
@@ -25,7 +25,7 @@ AnomalyAlertHandler ──► Structured Security Audit Logging (WARN / MDR tele
 ```
 
 1. **Mode A: Asynchronous REST (`mode=rest`)** *(Default)*:
-   - Offloads scoring to the `anomaly-finder` FastAPI microservice (`POST http://anomaly-finder:8000/predict`).
+   - Offloads scoring to the `anomaly-finder` FastAPI microservice (`POST http://anomaly-finder:8000/score`).
    - Executes asynchronously with connection pooling and strict socket timeouts ($\le 200\text{ms}$).
    - Keycloak JVM remains lightweight and stateless with zero native C++ dependencies.
 
@@ -43,7 +43,7 @@ Configuration can be supplied via Keycloak Admin Console Event Listener configur
 | Admin Property Key | Environment Variable | Default Value | Description |
 | :--- | :--- | :--- | :--- |
 | `mode` | `ANOMALY_DETECTOR_MODE` | `rest` | Execution mode: `rest` or `embedded`. |
-| `apiUrl` | `ANOMALY_DETECTOR_API_URL` | `http://anomaly-finder:8000/score` | FastAPI REST scoring endpoint (supports /score and /predict). |
+| `apiUrl` | `ANOMALY_DETECTOR_API_URL` | `http://anomaly-finder:8000/score` | FastAPI REST scoring endpoint (`/score`). |
 | `timeoutMs` | `ANOMALY_DETECTOR_TIMEOUT_MS` | `200` | REST socket timeout in milliseconds. |
 | `failOpen` | `ANOMALY_DETECTOR_FAIL_OPEN` | `true` | Fail-open resilience: login succeeds if scoring fails. |
 | `privilegedRoles` | `ANOMALY_DETECTOR_PRIVILEGED_ROLES` | `admin,realm-admin,superuser` | Comma-delimited roles triggering privileged model routing. |

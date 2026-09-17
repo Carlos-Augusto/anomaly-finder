@@ -1,5 +1,0 @@
-plugins/anomalydetector/RestAnomalyClientTest.class
-plugins/anomalydetector/EmbeddedOnnxAnomalyClientTest.class
-plugins/anomalydetector/AnomalyEventListenerFactoryTest.class
-plugins/anomalydetector/AnomalyEventListenerProviderTest.class
-plugins/anomalydetector/FeatureExtractorTest.class

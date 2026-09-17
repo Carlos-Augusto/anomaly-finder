@@ -17,7 +17,7 @@ import plugins.anomalydetector.model.AnomalyScoreResult;
 import plugins.anomalydetector.model.SessionTelemetry;
 
 /**
- * Asynchronous REST client for scoring session telemetry via FastAPI /predict or /score endpoint.
+ * Asynchronous REST client for scoring session telemetry via FastAPI /score endpoint.
  *
  * <p>Enforces strict non-blocking HTTP requests, connection pooling, socket timeouts, and fail-open
  * resilience to prevent any degradation of core Keycloak login flows.

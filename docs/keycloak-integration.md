@@ -71,20 +71,20 @@ The plugin integrates unsupervised deep learning anomaly detection directly into
 
 The plugin extracts and engineers raw event telemetry into the 11-dimensional model input vector:
 
-| # | Engineered Feature | Mathematical Transformation | Description |
-|---|---|---|---|
-| 1 | `sin_hour` | $\sin\left(\frac{2\pi \cdot \text{hour}}{24.0}\right)$ | Cyclic time of day representation |
-| 2 | `cos_hour` | $\cos\left(\frac{2\pi \cdot \text{hour}}{24.0}\right)$ | Cyclic time of day representation |
-| 3 | `sin_day` | $\sin\left(\frac{2\pi \cdot \text{day}}{7.0}\right)$ | Cyclic day of week (Monday=0 .. Sunday=6) |
-| 4 | `cos_day` | $\cos\left(\frac{2\pi \cdot \text{day}}{7.0}\right)$ | Cyclic day of week |
-| 5 | `log_geo_distance` | $\ln(1.0 + \max(0.0, \text{geo\_distance}))$ | Heavy-tailed distance compression (km) |
-| 6 | `session_duration` | $\max(0.0, \text{duration})$ | Elapsed session time in seconds |
-| 7 | `resource_access_count` | $\max(0.0, \text{count})$ | Number of sensitive resources accessed |
-| 8 | `failed_login_count` | $\max(0.0, \text{count})$ | Pre-session failed login attempts |
-| 9 | `data_transfer_mb` | $\max(0.0, \text{mb})$ | Total volume of data transferred (MB) |
-| 10 | `concurrent_sessions` | $\max(1.0, \text{sessions})$ | Active concurrent sessions for the user |
-| 11 | `action_count` | $\max(0.0, \text{actions})$ | Total IAM / administrative actions executed |
-| — | `is_privileged` | Role evaluation | Routing flag (`true` if user has configured admin roles) |
+| #  | Engineered Feature      | Mathematical Transformation                            | Description                                              |
+|----|-------------------------|--------------------------------------------------------|----------------------------------------------------------|
+| 1  | `sin_hour`              | $\sin\left(\frac{2\pi \cdot \text{hour}}{24.0}\right)$ | Cyclic time of day representation                        |
+| 2  | `cos_hour`              | $\cos\left(\frac{2\pi \cdot \text{hour}}{24.0}\right)$ | Cyclic time of day representation                        |
+| 3  | `sin_day`               | $\sin\left(\frac{2\pi \cdot \text{day}}{7.0}\right)$   | Cyclic day of week (Monday=0 .. Sunday=6)                |
+| 4  | `cos_day`               | $\cos\left(\frac{2\pi \cdot \text{day}}{7.0}\right)$   | Cyclic day of week                                       |
+| 5  | `log_geo_distance`      | $\ln(1.0 + \max(0.0, \text{geo\_distance}))$           | Heavy-tailed distance compression (km)                   |
+| 6  | `session_duration`      | $\max(0.0, \text{duration})$                           | Elapsed session time in seconds                          |
+| 7  | `resource_access_count` | $\max(0.0, \text{count})$                              | Number of sensitive resources accessed                   |
+| 8  | `failed_login_count`    | $\max(0.0, \text{count})$                              | Pre-session failed login attempts                        |
+| 9  | `data_transfer_mb`      | $\max(0.0, \text{mb})$                                 | Total volume of data transferred (MB)                    |
+| 10 | `concurrent_sessions`   | $\max(1.0, \text{sessions})$                           | Active concurrent sessions for the user                  |
+| 11 | `action_count`          | $\max(0.0, \text{actions})$                            | Total IAM / administrative actions executed              |
+| —  | `is_privileged`         | Role evaluation                                        | Routing flag (`true` if user has configured admin roles) |
 
 ---
 
@@ -92,17 +92,17 @@ The plugin extracts and engineers raw event telemetry into the 11-dimensional mo
 
 Configuration can be set via environment variables or Keycloak Admin Console SPI properties:
 
-| Property Key | Environment Variable | Default Value | Description |
-|---|---|---|---|
-| `mode` | `ANOMALY_DETECTOR_MODE` | `rest` | Inference execution mode: `rest` or `embedded`. |
-| `apiUrl` | `ANOMALY_DETECTOR_API_URL` | `http://anomaly-finder:8000/score` | REST scoring URL (`/score` or `/predict`). |
-| `timeoutMs` | `ANOMALY_DETECTOR_TIMEOUT_MS` | `500` | REST client socket timeout in milliseconds. |
-| `failOpen` | `ANOMALY_DETECTOR_FAIL_OPEN` | `true` | When `true`, scoring errors allow logins to succeed. |
-| `privilegedRoles` | `ANOMALY_DETECTOR_PRIVILEGED_ROLES` | `admin,realm-admin,superuser` | Comma-delimited roles triggering privileged model baseline. |
-| `modelStandardPath` | `ANOMALY_DETECTOR_MODEL_STANDARD_PATH` | `models/model_standard.onnx` | Path to standard ONNX autoencoder model. |
-| `modelPrivilegedPath` | `ANOMALY_DETECTOR_MODEL_PRIVILEGED_PATH` | `models/model_privileged.onnx` | Path to privileged ONNX autoencoder model. |
-| `thresholdsPath` | `ANOMALY_DETECTOR_THRESHOLDS_PATH` | `models/thresholds.json` | Path to calibrated 99th percentile thresholds. |
-| `scalersPath` | `ANOMALY_DETECTOR_SCALERS_PATH` | `models/scalers.json` | Path to continuous feature scaler statistics. |
+| Property Key          | Environment Variable                     | Default Value                      | Description                                                 |
+|-----------------------|------------------------------------------|------------------------------------|-------------------------------------------------------------|
+| `mode`                | `ANOMALY_DETECTOR_MODE`                  | `rest`                             | Inference execution mode: `rest` or `embedded`.             |
+| `apiUrl`              | `ANOMALY_DETECTOR_API_URL`               | `http://anomaly-finder:8000/score` | REST scoring URL (`/score`).                                |
+| `timeoutMs`           | `ANOMALY_DETECTOR_TIMEOUT_MS`            | `500`                              | REST client socket timeout in milliseconds.                 |
+| `failOpen`            | `ANOMALY_DETECTOR_FAIL_OPEN`             | `true`                             | When `true`, scoring errors allow logins to succeed.        |
+| `privilegedRoles`     | `ANOMALY_DETECTOR_PRIVILEGED_ROLES`      | `admin,realm-admin,superuser`      | Comma-delimited roles triggering privileged model baseline. |
+| `modelStandardPath`   | `ANOMALY_DETECTOR_MODEL_STANDARD_PATH`   | `models/model_standard.onnx`       | Path to standard ONNX autoencoder model.                    |
+| `modelPrivilegedPath` | `ANOMALY_DETECTOR_MODEL_PRIVILEGED_PATH` | `models/model_privileged.onnx`     | Path to privileged ONNX autoencoder model.                  |
+| `thresholdsPath`      | `ANOMALY_DETECTOR_THRESHOLDS_PATH`       | `models/thresholds.json`           | Path to calibrated 99th percentile thresholds.              |
+| `scalersPath`         | `ANOMALY_DETECTOR_SCALERS_PATH`          | `models/scalers.json`              | Path to continuous feature scaler statistics.               |
 
 ---
 
