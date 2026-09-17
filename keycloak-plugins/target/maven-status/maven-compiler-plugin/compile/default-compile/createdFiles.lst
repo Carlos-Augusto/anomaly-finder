@@ -1,0 +1,15 @@
+plugins/anomalydetector/service/KeycloakSessionFeatureExtractor.class
+plugins/anomalydetector/service/AnomalyScoringClient.class
+plugins/anomalydetector/model/AnomalyConfig$Builder.class
+plugins/anomalydetector/service/AnomalyAlertHandler.class
+plugins/anomalydetector/AnomalyEventListenerProvider.class
+plugins/anomalydetector/model/AnomalyScoreResult$Builder.class
+plugins/anomalydetector/model/AnomalyConfig.class
+plugins/anomalydetector/AnomalyEventListenerFactory.class
+plugins/anomalydetector/model/FeatureScaler.class
+plugins/anomalydetector/model/SessionTelemetry$Builder.class
+plugins/anomalydetector/service/RestAnomalyClient.class
+plugins/anomalydetector/service/EmbeddedOnnxAnomalyClient.class
+plugins/anomalydetector/model/SessionTelemetry.class
+plugins/anomalydetector/model/AnomalyScoreResult.class
+plugins/anomalydetector/service/AnomalyDetectionService.class

@@ -1,0 +1,12 @@
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/AnomalyEventListenerProvider.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/AnomalyAlertHandler.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/model/AnomalyConfig.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/model/SessionTelemetry.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/AnomalyDetectionService.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/AnomalyScoringClient.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/RestAnomalyClient.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/model/AnomalyScoreResult.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/model/FeatureScaler.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/EmbeddedOnnxAnomalyClient.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/AnomalyEventListenerFactory.java
+/Users/carlos/sources/ki/anomaly-finder/keycloak-plugins/src/main/java/plugins/anomalydetector/service/KeycloakSessionFeatureExtractor.java

@@ -1,0 +1,103 @@
+{
+  "id": "anomaly-realm",
+  "realm": "anomaly-realm",
+  "displayName": "IAM Anomaly Detection Realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "eventsEnabled": true,
+  "eventsListeners": [
+    "jboss-logging",
+    "anomaly-detector"
+  ],
+  "enabledEventTypes": [
+    "LOGIN",
+    "LOGIN_ERROR",
+    "REGISTER",
+    "LOGOUT",
+    "CODE_TO_TOKEN",
+    "REFRESH_TOKEN",
+    "RESET_PASSWORD"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Administrator role for privileged account routing"
+      },
+      {
+        "name": "realm-admin",
+        "description": "Realm Administrator role"
+      },
+      {
+        "name": "superuser",
+        "description": "Superuser role"
+      },
+      {
+        "name": "user",
+        "description": "Standard user role"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "standard_user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Standard",
+      "lastName": "User",
+      "email": "standard_user@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "user"
+      ],
+      "attributes": {
+        "typical_geo_distance": ["0.0"],
+        "department": ["Engineering"]
+      }
+    },
+    {
+      "username": "privileged_user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Privileged",
+      "lastName": "Admin",
+      "email": "privileged_user@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "adminpassword123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin",
+        "realm-admin"
+      ],
+      "attributes": {
+        "typical_geo_distance": ["0.0"],
+        "department": ["SecurityOps"]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "anomaly-client",
+      "name": "Anomaly Detection Client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "fullScopeAllowed": true,
+      "protocol": "openid-connect"
+    }
+  ]
+}

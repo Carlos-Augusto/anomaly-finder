@@ -1,0 +1,18 @@
+jFpok95CIVmDs/p8OAlx36tM0bnt4Kiky4yQ7yvsQjs=
+src/main/java/plugins/anomalydetector/AnomalyEventListenerFactory.java 2026-09-17T15:45:49.145Z
+src/main/java/plugins/anomalydetector/AnomalyEventListenerProvider.java 2026-09-17T16:10:53.630358902Z
+src/main/java/plugins/anomalydetector/model/AnomalyConfig.java 2026-09-17T15:47:37.096827576Z
+src/main/java/plugins/anomalydetector/model/AnomalyScoreResult.java 2026-09-17T15:22:50.415625014Z
+src/main/java/plugins/anomalydetector/model/FeatureScaler.java 2026-09-17T15:48:39.000567230Z
+src/main/java/plugins/anomalydetector/model/SessionTelemetry.java 2026-09-17T15:19:43.467798643Z
+src/main/java/plugins/anomalydetector/service/AnomalyAlertHandler.java 2026-09-17T16:04:09.777607853Z
+src/main/java/plugins/anomalydetector/service/AnomalyDetectionService.java 2026-09-17T15:47:37.203671857Z
+src/main/java/plugins/anomalydetector/service/AnomalyScoringClient.java 2026-09-17T15:34:41.666066450Z
+src/main/java/plugins/anomalydetector/service/EmbeddedOnnxAnomalyClient.java 2026-09-17T15:47:37.286581503Z
+src/main/java/plugins/anomalydetector/service/KeycloakSessionFeatureExtractor.java 2026-09-17T15:34:41.611576175Z
+src/main/java/plugins/anomalydetector/service/RestAnomalyClient.java 2026-09-17T15:34:41.705281853Z
+src/test/java/plugins/anomalydetector/AnomalyEventListenerFactoryTest.java 2026-09-17T15:47:12.327Z
+src/test/java/plugins/anomalydetector/AnomalyEventListenerProviderTest.java 2026-09-17T15:47:36.838518840Z
+src/test/java/plugins/anomalydetector/EmbeddedOnnxAnomalyClientTest.java 2026-09-17T15:47:36.914872267Z
+src/test/java/plugins/anomalydetector/FeatureExtractorTest.java 2026-09-17T15:34:41.403037530Z
+src/test/java/plugins/anomalydetector/RestAnomalyClientTest.java 2026-09-17T15:34:41.521530968Z

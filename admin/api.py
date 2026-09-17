@@ -91,6 +91,7 @@ def read_thresholds():
 
 
 @app.post("/score", response_model=AnomalyResponse)
+@app.post("/predict", response_model=AnomalyResponse, include_in_schema=True)
 def score_single(session: SessionSchema):
     try:
         detector = get_detector()

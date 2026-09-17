@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  anomaly-finder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anomaly-finder:latest
+    container_name: anomaly-finder-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - anomaly-network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: keycloak-iam
+    command: ["start-dev", "--import-realm"]
+    ports:
+      - "8080:8080"
+    environment:
+      # Keycloak Administrator Credentials
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      # Keycloak Server Features
+      - KC_HEALTH_ENABLED=true
+      - KC_METRICS_ENABLED=true
+      - KC_HTTP_PORT=8080
+      - KC_HTTP_RELATIVE_PATH=/
+      # Keycloak Anomaly Detector SPI Configuration
+      - ANOMALY_DETECTOR_MODE=rest
+      - ANOMALY_DETECTOR_API_URL=http://anomaly-finder:8000/score
+      - ANOMALY_DETECTOR_TIMEOUT_MS=500
+      - ANOMALY_DETECTOR_FAIL_OPEN=true
+      - ANOMALY_DETECTOR_PRIVILEGED_ROLES=admin,realm-admin,superuser
+      - ANOMALY_DETECTOR_MODEL_STANDARD_PATH=/opt/keycloak/models/model_standard.onnx
+      - ANOMALY_DETECTOR_MODEL_PRIVILEGED_PATH=/opt/keycloak/models/model_privileged.onnx
+      - ANOMALY_DETECTOR_THRESHOLDS_PATH=/opt/keycloak/models/thresholds.json
+      - ANOMALY_DETECTOR_SCALERS_PATH=/opt/keycloak/models/scalers.json
+    volumes:
+      # Mount built SPI JAR into providers directory
+      - ./keycloak-plugins/target/keycloak-plugins-1.0.0-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-plugins.jar:ro
+      # Mount ONNX models, scalers, and thresholds for embedded mode support
+      - ./models:/opt/keycloak/models:ro
+      # Mount pre-configured realm export for instant onboarding
+      - ./keycloak-config/anomaly-realm.json:/opt/keycloak/data/import/anomaly-realm.json:ro
+    depends_on:
+      anomaly-finder:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep '200 OK' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - anomaly-network
+
+networks:
+  anomaly-network:
+    driver: bridge
