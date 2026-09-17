@@ -2,7 +2,7 @@
 
 The **Keycloak Anomaly Detector SPI Plugin** (`plugins.anomalydetector`) integrates real-time behavioral anomaly scoring directly into the Keycloak authentication lifecycle using the standard `EventListenerProvider` SPI interface.
 
-Adhering strictly to `GUIDELINES-Keycloak-plugins.md` and `docs/adr/ADR-010-Feature-Definitions.md`, the plugin captures session telemetry on authentication events, transforms raw telemetry into an 11-dimensional engineered vector, scores sessions for abnormal behavior via dual execution paths (asynchronous REST or embedded ONNX Runtime), and records security audit trails for Managed Detection and Response (MDR) compliance.
+Adhering strictly to [GUIDELINES-Keycloak-plugins.md](../../../../../GUIDELINES-Keycloak-plugins.md) and `docs/adr/ADR-010-Feature-Definitions.md`, the plugin captures session telemetry on authentication events, transforms raw telemetry into an 11-dimensional engineered vector, scores sessions for abnormal behavior via dual execution paths (asynchronous REST or embedded ONNX Runtime), and records security audit trails for Managed Detection and Response (MDR) compliance.
 
 ---
 
