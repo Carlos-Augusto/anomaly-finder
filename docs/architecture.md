@@ -81,6 +81,8 @@ The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) a
                     └─────────────────────────────────────┘
 ```
 
+![autoencoder_neurons.svg](images/autoencoder_neurons.svg)
+
 ### Layer Rationale & Dimensions
 
 1. **Input Layer (11 Dimensions):** Receives the standardized feature vector combining cyclic temporal encodings,
