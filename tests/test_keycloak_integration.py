@@ -40,11 +40,11 @@ def test_docker_compose_specification_and_wiring():
     # Service definitions
     assert "anomaly-finder:" in content
     assert "keycloak:" in content
-    assert "image: quay.io/keycloak/keycloak:" in content
+    assert "image: quay.io/keycloak/keycloak:26.7.4" in content
 
     # Volume mounts
     assert "/opt/keycloak/providers/keycloak-plugins.jar" in content
-    assert "/opt/keycloak/data/import/anomaly-realm.json" in content
+    assert "/opt/keycloak/data/import/anomaly-realm-realm.json" in content
     assert "/opt/keycloak/models" in content
 
     # SPI configuration environment variables
@@ -60,8 +60,8 @@ def test_docker_compose_specification_and_wiring():
 
 
 def test_keycloak_realm_configuration_integrity():
-    """Verify keycloak-config/anomaly-realm.json has anomaly-detector SPI and roles configured."""
-    realm_path = REPO_ROOT / "keycloak-config" / "anomaly-realm.json"
+    """Verify keycloak-config/anomaly-realm-realm.json has anomaly-detector SPI and roles configured."""
+    realm_path = REPO_ROOT / "keycloak-config" / "anomaly-realm-realm.json"
     assert realm_path.is_file(), f"Missing realm export: {realm_path}"
 
     realm_data = json.loads(realm_path.read_text(encoding="utf-8"))
@@ -96,6 +96,14 @@ def test_keycloak_realm_configuration_integrity():
     assert "user" in standard_roles
     assert not (standard_roles & {"admin", "realm-admin", "superuser"})
     assert "admin" in privileged_roles or "realm-admin" in privileged_roles
+
+    # Account console access roles
+    for uname in ("standard_user", "privileged_user"):
+        user_account_roles = set(
+            users[uname].get("clientRoles", {}).get("account", [])
+        )
+        assert "manage-account" in user_account_roles
+        assert "view-profile" in user_account_roles
 
     # OIDC Client direct access grants
     clients = {c["clientId"]: c for c in realm_data.get("clients", [])}
@@ -195,11 +203,17 @@ def _get_keycloak_container_logs(tail_lines: int = 200) -> Optional[str]:
 
 def _check_keycloak_ready(keycloak_url: str) -> bool:
     """Check if Keycloak server is running and ready."""
-    try:
-        resp = httpx.get(f"{keycloak_url}/health/ready", timeout=3.0)
-        return resp.status_code == 200
-    except Exception:
-        return False
+    for endpoint in [
+        f"{keycloak_url}/health/ready",
+        f"{keycloak_url}/realms/anomaly-realm/.well-known/openid-configuration",
+    ]:
+        try:
+            resp = httpx.get(endpoint, timeout=3.0)
+            if resp.status_code == 200:
+                return True
+        except Exception:
+            continue
+    return False
 
 
 @pytest.fixture(scope="module")
@@ -302,3 +316,68 @@ def test_live_keycloak_failed_login_interception(keycloak_live_env):
             or "Intercepted LOGIN_ERROR" in logs
             or "plugins.anomalydetector" in logs
         ), "Keycloak logs do not show LOGIN_ERROR interception"
+
+
+def test_live_keycloak_mdr_anomaly_alert_log_emission(keycloak_live_env):
+    """Verify Keycloak emits structured [MDR-ANOMALY-ALERT] security audit logs."""
+    token_url = keycloak_live_env["token_url"]
+
+    # Trigger login event to ensure scoring pipeline emits alert
+    login_resp = httpx.post(
+        token_url,
+        data={
+            "grant_type": "password",
+            "client_id": "anomaly-client",
+            "username": "standard_user",
+            "password": "password123",
+        },
+        timeout=10.0,
+    )
+    assert login_resp.status_code == 200
+
+    logs = _get_keycloak_container_logs(tail_lines=300)
+    assert logs is not None, "Failed to retrieve Keycloak container logs"
+    assert "[MDR-ANOMALY-ALERT]" in logs, "Logs missing [MDR-ANOMALY-ALERT] audit marker"
+    assert "reconstruction_error=" in logs, "Logs missing reconstruction_error"
+    assert "threshold=" in logs, "Logs missing threshold"
+    assert "top_signal=" in logs, "Logs missing top_signal attribution"
+
+
+def test_live_keycloak_fail_open_on_service_outage(keycloak_live_env):
+    """Verify authentication succeeds uninterrupted when anomaly detector service is unavailable."""
+    token_url = keycloak_live_env["token_url"]
+    compose_file = str(REPO_ROOT / "docker-compose.keycloak.yml")
+
+    # Pause anomaly-finder container to simulate service outage
+    pause_res = subprocess.run(
+        ["docker", "compose", "-f", compose_file, "pause", "anomaly-finder"],
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    if pause_res.returncode != 0:
+        pytest.skip(f"Could not pause anomaly-finder container: {pause_res.stderr}")
+
+    try:
+        # Authenticate standard_user while backend service is offline
+        login_resp = httpx.post(
+            token_url,
+            data={
+                "grant_type": "password",
+                "client_id": "anomaly-client",
+                "username": "standard_user",
+                "password": "password123",
+            },
+            timeout=10.0,
+        )
+        assert login_resp.status_code == 200, f"Fail-open failed: {login_resp.text}"
+        token_data = login_resp.json()
+        assert "access_token" in token_data, "Token was not issued during backend outage"
+    finally:
+        # Restore anomaly-finder service
+        subprocess.run(
+            ["docker", "compose", "-f", compose_file, "unpause", "anomaly-finder"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )

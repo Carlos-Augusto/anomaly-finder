@@ -14,15 +14,15 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <maven.compiler.release>17</maven.compiler.release>
-        <keycloak.version>22.0.5</keycloak.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <keycloak.version>26.7.4</keycloak.version>
         <onnxruntime.version>1.17.1</onnxruntime.version>
         <jackson.version>2.15.3</jackson.version>
         <junit.jupiter.version>5.10.1</junit.jupiter.version>
         <mockito.version>5.8.0</mockito.version>
         <assertj.version>3.24.2</assertj.version>
         <spotless.version>2.41.1</spotless.version>
-        <maven-pmd-plugin.version>3.21.2</maven-pmd-plugin.version>
+        <maven-pmd-plugin.version>3.26.0</maven-pmd-plugin.version>
     </properties>
 
     <dependencies>
@@ -108,7 +108,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
                 <configuration>
-                    <release>17</release>
+                    <release>21</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -146,7 +146,7 @@
                 <artifactId>maven-pmd-plugin</artifactId>
                 <version>${maven-pmd-plugin.version}</version>
                 <configuration>
-                    <targetJdk>17</targetJdk>
+                    <targetJdk>21</targetJdk>
                     <rulesets>
                         <ruleset>/rulesets/java/maven-pmd-plugin-default.xml</ruleset>
                     </rulesets>

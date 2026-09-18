@@ -78,7 +78,7 @@ Run Maven to compile, verify PMD rules, format with Spotless, and execute unit t
 mvn clean verify
 ```
 
-The resulting JAR artifact (`target/keycloak-plugins-1.0.0-SNAPSHOT.jar`) can be copied or mounted into `/opt/keycloak/providers/` in Keycloak 22+ Quarkus containers.
+The resulting JAR artifact (`target/keycloak-plugins-1.0.0-SNAPSHOT.jar`) can be copied or mounted into `/opt/keycloak/providers/` in Keycloak 26+ Quarkus containers (such as 26.7.4 with Java 21+).
 
 ---
 

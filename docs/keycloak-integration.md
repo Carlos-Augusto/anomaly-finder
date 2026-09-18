@@ -110,7 +110,7 @@ Configuration can be set via environment variables or Keycloak Admin Console SPI
 
 ### Prerequisites
 - Docker & Docker Compose
-- Java 17+ & Maven 3.8+
+- Java 21+ & Maven 3.9+
 - Python 3.12+ (optional for local testing)
 
 ### Step 1: Package the Keycloak Plugin
@@ -127,11 +127,11 @@ docker compose -f docker-compose.keycloak.yml up -d --build
 ```
 
 ### Pre-Configured Test Accounts (`anomaly-realm`)
-The Docker Compose harness automatically imports `keycloak-config/anomaly-realm.json`:
+The Docker Compose harness automatically imports `keycloak-config/anomaly-realm-realm.json`:
 
-| Username | Password | Realm Roles | Model Group Routed |
-|---|---|---|---|
-| `standard_user` | `password123` | `user` | Standard Model (`model_standard`) |
+| Username          | Password           | Realm Roles            | Model Group Routed                    |
+|-------------------|--------------------|------------------------|---------------------------------------|
+| `standard_user`   | `password123`      | `user`                 | Standard Model (`model_standard`)     |
 | `privileged_user` | `adminpassword123` | `admin`, `realm-admin` | Privileged Model (`model_privileged`) |
 
 ---
