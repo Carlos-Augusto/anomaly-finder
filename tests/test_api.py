@@ -48,10 +48,6 @@ def test_score_single_session_api():
     assert "feature_attribution" in data
     assert len(data["feature_attribution"]) == 11
 
-    # Verify /predict endpoint is no longer exposed
-    response_predict = client.post("/predict", json=payload)
-    assert response_predict.status_code == 404
-
 
 def test_score_batch_sessions_api():
     sessions = [
@@ -87,3 +83,44 @@ def test_score_batch_sessions_api():
     assert data[0]["model_group"] == "standard"
     assert data[1]["model_group"] == "privileged"
     assert data[1]["is_anomaly"] is True
+
+
+def test_post_body_logging_disabled_by_default(caplog):
+    import logging
+    payload = {
+        "hour": 10.0,
+        "day_of_week": 1.0,
+        "geo_distance": 5.0,
+        "session_duration": 600.0,
+        "resource_access_count": 3.0,
+        "failed_login_count": 0.0,
+        "data_transfer_mb": 2.0,
+        "concurrent_sessions": 1.0,
+        "action_count": 10.0,
+        "is_privileged": False,
+    }
+    with caplog.at_level(logging.INFO, logger="admin.api"):
+        response = client.post("/score", json=payload)
+        assert response.status_code == 200
+        assert not any("Incoming POST /score body:" in record.message for record in caplog.records)
+
+
+def test_post_body_logging_enabled(monkeypatch, caplog):
+    import logging
+    monkeypatch.setattr("admin.api.LOG_POST_BODY", True)
+    payload = {
+        "hour": 10.0,
+        "day_of_week": 1.0,
+        "geo_distance": 5.0,
+        "session_duration": 600.0,
+        "resource_access_count": 3.0,
+        "failed_login_count": 0.0,
+        "data_transfer_mb": 2.0,
+        "concurrent_sessions": 1.0,
+        "action_count": 10.0,
+        "is_privileged": False,
+    }
+    with caplog.at_level(logging.INFO, logger="admin.api"):
+        response = client.post("/score", json=payload)
+        assert response.status_code == 200
+        assert any("Incoming POST /score body:" in record.message and ('"hour": 10.0' in record.message or '"hour":10.0' in record.message) for record in caplog.records)

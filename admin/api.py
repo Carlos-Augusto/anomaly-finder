@@ -1,8 +1,9 @@
 """FastAPI REST API for IAM Session Anomaly Detection."""
 
+import logging
 import os
 from typing import Any, Dict, List, Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from admin.config import (
@@ -16,11 +17,25 @@ from admin.config import (
 )
 from src.inference import AnomalyDetector
 
+logger = logging.getLogger("admin.api")
+logging.basicConfig(level=logging.INFO)
+
+LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in ("true", "1", "t", "yes", "y")
+
 app = FastAPI(
     title="IAM Behavioral Anomaly Detection Engine",
     description="Undercomplete Autoencoder REST Service (Decisions 1-9 compliant)",
     version="1.0.0",
 )
+
+
+@app.middleware("http")
+async def log_post_body(request: Request, call_next):
+    if LOG_POST_BODY and request.method == "POST":
+        body = await request.body()
+        logger.info("Incoming POST %s body: %s", request.url.path, body.decode("utf-8", errors="replace"))
+    response = await call_next(request)
+    return response
 
 # Global detector instance
 _detector: Optional[AnomalyDetector] = None
