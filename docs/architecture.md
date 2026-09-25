@@ -162,6 +162,7 @@ anomaly-finder/
 │   │   ├── ADR-001-009.md                 # Core autoencoder & deployment decision records
 │   │   └── ADR-010-Feature-Definitions.md # Telemetry schema & feature contracts
 │   ├── architecture.md       # High-level architecture guide, topology & decision matrix
+│   ├── dying-relu-prevention.md # Technical analysis of ReLU gradient flow & neuron stability
 │   ├── quickstart.md         # Installation, training, CLI, API & testing guide
 │   ├── api.md                # REST API endpoints & schema documentation
 │   └── cli.md                # Admin CLI reference & usage examples
