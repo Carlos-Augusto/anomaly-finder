@@ -143,6 +143,7 @@ The Autoencoder anomaly score is based on Mean Squared Error (MSE) across the $D
 $$
 \text{Loss} = \frac{1}{D}\sum_{i=1}^{D}(z_i - \hat{z}_i)^2
 $$
+
 By evaluating error in standardized $Z$-space, an anomaly of $+3\sigma$ in `failed_login_count` contributes the exact same squared error $(3^2 = 9)$ as a $+3\sigma$ anomaly in `data_transfer_mb`. This ensures per-feature attribution (`top_signal`) reflects statistical behavioral abnormality rather than raw metric size.
 
 #### 4. Prevention of Activation Saturation & Dying Neurons
