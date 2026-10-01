@@ -87,11 +87,11 @@ The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) a
 
 1. **Input Layer (11 Dimensions):** Receives the standardized feature vector combining cyclic temporal encodings,
    log-transformed geolocation distances, and normalized behavioral metrics.
-2. **Encoder (32 $\to$ 16):** Expands the 11 inputs into a 32-neuron representation with ReLU, Batch Normalization, and
+2. **Encoder $(32 \to 16)$:** Expands the 11 inputs into a 32-neuron representation with ReLU, Batch Normalization, and
    15% Dropout to learn non-linear feature interactions, followed by compression into 16 neurons.
-3. **Latent Bottleneck (6 Neurons):** Imposes an information bottleneck ($\le N/2$) forcing the network to extract core
+3. **Latent Bottleneck (6 Neurons):** Imposes an information bottleneck $(\le N/2)$ forcing the network to extract core
    behavioral archetypes without memorizing individual users.
-4. **Decoder (16 $\to$ 32):** Symmetrically reconstructs the latent representation back to the original feature
+4. **Decoder $(16 \to 32)$:** Symmetrically reconstructs the latent representation back to the original feature
    dimension.
 5. **Output Layer (11 Dimensions, Linear Activation):** Uses an unconstrained identity activation rather than Sigmoid so
    extreme out-of-distribution values generate unbounded reconstruction loss.
@@ -107,7 +107,7 @@ Authoritative decisions, rationales, rejected alternatives, and trade-offs are f
 |:------------|:-----------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------|
 | **ADR-000** | Python Tech Stack & Architecture         | Pure PyTorch with manual loops for auditability, Scikit-learn/Pandas for transformations, FastAPI for microservices, and ONNX Runtime for JVM interoperability. | [`docs/adr/ADR-000-Python-Stack.md`](adr/ADR-000-Python-Stack.md)               |
 | **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over rule-based or tree-based alternatives.                             | [`docs/adr/ADR-001-009.md#adr-001`](adr/ADR-001-009.md)                         |
-| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons ($\le \text{Input}_{\text{Dim}}/2$) to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md)                         |
+| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons $(\le \text{Input}_{\text{Dim}}/2)$ to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md)                         |
 | **ADR-003** | Layer Sizing & Hierarchy                 | Symmetric 32 $\to$ 16 $\to$ 6 $\to$ 16 $\to$ 32 topology providing optimal expansion for non-linear feature combinations.                                       | [`docs/adr/ADR-001-009.md#adr-003`](adr/ADR-001-009.md)                         |
 | **ADR-004** | Output Activation                        | Linear (unbounded) output activation to prevent error clipping on extreme outlier distributions.                                                                | [`docs/adr/ADR-001-009.md#adr-004`](adr/ADR-001-009.md)                         |
 | **ADR-005** | Pre-processing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-001-009.md#adr-005`](adr/ADR-001-009.md)                         |

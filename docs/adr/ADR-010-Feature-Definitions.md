@@ -20,13 +20,13 @@ We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemet
 |:------|:------------------------|:----------------|:---------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 0     | `hour`                  | `int` / `float` | `0`–`23`             | Hour of day when the session was initiated (UTC or local normalized). Captures off-hours access patterns.                                                                             |
 | 1     | `day_of_week`           | `int` / `float` | `0`–`6`              | Day of week (`0` = Monday, `6` = Sunday). Identifies weekend vs. weekday anomalous access.                                                                                            |
-| 2     | `geo_distance`          | `float`         | Kilometers ($\ge 0$) | Geodesic distance from the user's historical baseline location. Identifies impossible travel and geographically anomalous access.                                                     |
-| 3     | `session_duration`      | `float`         | Seconds ($\ge 0$)    | Total active duration of the user session. Flags unusually short automated scripts or abnormally prolonged persistent connections.                                                    |
-| 4     | `resource_access_count` | `int` / `float` | Count ($\ge 0$)      | Number of distinct services, endpoints, or assets accessed. Detects reconnaissance and broad lateral movement.                                                                        |
-| 5     | `failed_login_count`    | `int`           | Count ($\ge 0$)      | Number of failed authentication attempts preceding session establishment. Flags brute-force and credential-stuffing attacks.                                                          |
-| 6     | `data_transfer_mb`      | `float`         | Megabytes ($\ge 0$)  | Total egress and ingress data volume transferred during the session. Detects data staging and exfiltration attempts.                                                                  |
-| 7     | `concurrent_sessions`   | `int`           | Count ($\ge 1$)      | Number of simultaneous active sessions under the user account. Detects shared credentials and unauthorized concurrent usage.                                                          |
-| 8     | `action_count`          | `int`           | Count ($\ge 0$)      | Total discrete API calls, clicks, or interactions executed during the session. Measures session intensity and automation.                                                             |
+| 2     | `geo_distance`          | `float`         | Kilometers $(\ge 0)$ | Geodesic distance from the user's historical baseline location. Identifies impossible travel and geographically anomalous access.                                                     |
+| 3     | `session_duration`      | `float`         | Seconds $(\ge 0)$    | Total active duration of the user session. Flags unusually short automated scripts or abnormally prolonged persistent connections.                                                    |
+| 4     | `resource_access_count` | `int` / `float` | Count $(\ge 0)$      | Number of distinct services, endpoints, or assets accessed. Detects reconnaissance and broad lateral movement.                                                                        |
+| 5     | `failed_login_count`    | `int`           | Count $(\ge 0)$      | Number of failed authentication attempts preceding session establishment. Flags brute-force and credential-stuffing attacks.                                                          |
+| 6     | `data_transfer_mb`      | `float`         | Megabytes $(\ge 0)$  | Total egress and ingress data volume transferred during the session. Detects data staging and exfiltration attempts.                                                                  |
+| 7     | `concurrent_sessions`   | `int`           | Count $(\ge 1)$      | Number of simultaneous active sessions under the user account. Detects shared credentials and unauthorized concurrent usage.                                                          |
+| 8     | `action_count`          | `int`           | Count $(\ge 0)$      | Total discrete API calls, clicks, or interactions executed during the session. Measures session intensity and automation.                                                             |
 | 9     | `is_privileged`         | `int` / `bool`  | `0` or `1`           | Binary routing flag. Indicates administrative/privileged accounts. **Note:** As per ADR-006, this is not fed to the model; it routes sessions between Standard and Privileged models. |
 
 ---
@@ -35,29 +35,39 @@ We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemet
 
 Raw features are transformed deterministically via `src/preprocess.py:engineer_features`:
 
+> **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
+
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
    - **Hour:** Period $T = 24$.
-```math
-\text{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos\_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
-```
+
+$$
+\text{sinHour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+$$
+
    - **Day of Week:** Period $T = 7$.
-```math
-\text{sin\_day} = \sin\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right), \quad \text{cos\_day} = \cos\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right)
-```
+
+$$
+\text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
+$$
+
    - *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday) without introducing false linear boundaries.
 
 2. **Heavy-Tail Compression:**
    - **Log-Distance:**
-```math
-\text{log\_geo\_distance} = \ln(1 + \max(0, \text{geo\_distance}))
-```
+
+$$
+\text{logGeoDistance} = \ln(1 + \max(0, \text{geoDistance}))
+$$
+
    - *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering Mean Squared Error loss gradients.
 
 3. **Continuous Standardization (`StandardScaler`):**
    - Applied to all 11 engineered features:
-```math
+
+$$
 z = \frac{x - \mu}{\sigma}
-```
+$$
+
    - *Rationale:* Normalizes feature distributions to zero mean and unit variance, ensuring equal optimization dynamics across all input dimensions.
 
 ---
@@ -82,9 +92,11 @@ The Autoencoder expects an exact 11-dimensional float vector:
 ### 4. Explainability and Per-Feature Attribution Mapping
 
 In accordance with ADR-007 and ADR-009, when a session is flagged as anomalous, the inference engine calculates the squared reconstruction error across each of the 11 engineered dimensions:
-```math
+
+$$
 \text{attribution}_i = (x_i - \hat{x}_i)^2
-```
+$$
+
 The feature with the highest reconstruction error is reported as `top_signal` to explain the root cause (e.g., `failed_login_count` or `log_geo_distance`).
 
 ---
