@@ -120,9 +120,11 @@ Standardization achieves four critical optimization and detection properties:
 
 #### 1. Proportional Weight Gradients
 In neural networks, the gradient of the loss with respect to weight $w_i$ in the initial linear layer is directly scaled by input magnitude:
+
 $$
 \frac{\partial \mathcal{L}}{\partial w_i} \propto x_i \cdot \delta
 $$
+
 If $x_{\text{sessionDuration}} = 10{,}000$ and $x_{\text{failedLogin}} = 2$, weight updates for session duration are $5{,}000\times$ larger. Standardization ensures that all input dimensions have commensurate gradient magnitude, allowing the optimizer to learn features concurrently.
 
 #### 2. Well-Conditioned Loss Surface & Rapid Convergence
@@ -130,9 +132,11 @@ Unscaled inputs create ill-conditioned, elongated elliptical ravines in paramete
 
 #### 3. Balanced Reconstruction Error in Anomaly Scoring
 The Autoencoder anomaly score is based on Mean Squared Error (MSE) across the $D=11$ dimensions:
+
 $$
 \text{Loss} = \frac{1}{D}\sum_{i=1}^{D}(z_i - \hat{z}_i)^2
 $$
+
 By evaluating error in standardized $Z$-space, an anomaly of $+3\sigma$ in `failed_login_count` contributes the exact same squared error ($3^2 = 9$) as a $+3\sigma$ anomaly in `data_transfer_mb`. This ensures per-feature attribution (`top_signal`) reflects statistical behavioral abnormality rather than raw metric size.
 
 #### 4. Prevention of Activation Saturation & Dying Neurons
