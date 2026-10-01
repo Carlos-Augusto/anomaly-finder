@@ -47,10 +47,11 @@ $$
 
 #### Key Advantages:
 - **Euclidean Equidistance:** The distance between `23:00` and `00:00` is identical to the distance between `12:00` and `13:00`:
- 
-  $$
-  \Delta = \sqrt{(\sin\theta_1 - \sin\theta_2)^2 + (\cos\theta_1 - \cos\theta_2)^2} = 2\sin\left(\frac{|\theta_1 - \theta_2|}{2}\right)
-  $$
+
+$$
+\Delta = \sqrt{(\sin\theta_1 - \sin\theta_2)^2 + (\cos\theta_1 - \cos\theta_2)^2} = 2\sin\left(\frac{|\theta_1 - \theta_2|}{2}\right)
+$$
+
 - **Smooth Gradient Surface:** Bounded within $[-1.0, 1.0]$, eliminating boundary friction and enabling stable, rapid gradient descent.
 - **Compact Dimensionality:** Preserves smooth circular geometry using only 2 continuous dimensions per cyclical signal (compared to 7 or 24 sparse dimensions with one-hot encoding).
 
