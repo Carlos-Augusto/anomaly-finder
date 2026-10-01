@@ -54,9 +54,9 @@ In this architecture (`src/model.py`, `src/preprocess.py`, `src/train.py`), mult
 - **Compact Depth Hierarchy $(32 \to 16 \to 6 \to 16 \to 32)$:** With only 2 hidden layers in the encoder and decoder, gradient propagation distances are short, preventing gradient dissipation.
 - **Linear Output Activation (Identity, ADR-004):** The output layer uses unconstrained identity activation rather than Sigmoid or Tanh. Under Mean Squared Error (MSE), the reconstruction error gradient:
 
-  $$
-  \frac{\partial L}{\partial \hat{\mathbf{y}}} = 2(\hat{\mathbf{y}} - \mathbf{y})
-  $$
+$$
+\frac{\partial L}{\partial \hat{\mathbf{y}}} = 2(\hat{\mathbf{y}} - \mathbf{y})
+$$
 
   flows directly into the network with full signal strength without saturating, providing clear error signals back through the latent bottleneck and encoder layers.
 
