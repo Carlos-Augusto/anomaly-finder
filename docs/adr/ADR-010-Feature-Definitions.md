@@ -37,27 +37,27 @@ Raw features are transformed deterministically via `src/preprocess.py:engineer_f
 
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
    - **Hour:** Period $T = 24$.
-```math
-\text{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos\_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
-```
+$$
+\text{sin_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+$$
    - **Day of Week:** Period $T = 7$.
-```math
-\text{sin\_day} = \sin\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right), \quad \text{cos\_day} = \cos\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right)
-```
+$$
+\text{sin_day} = \sin\left(\frac{2\pi \cdot \text{day_of_week}}{7}\right), \quad \text{cos_day} = \cos\left(\frac{2\pi \cdot \text{day_of_week}}{7}\right)
+$$
    - *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday) without introducing false linear boundaries.
 
 2. **Heavy-Tail Compression:**
    - **Log-Distance:**
-```math
-\text{log\_geo\_distance} = \ln(1 + \max(0, \text{geo\_distance}))
-```
+$$
+\text{log_geo_distance} = \ln(1 + \max(0, \text{geo_distance}))
+$$
    - *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering Mean Squared Error loss gradients.
 
 3. **Continuous Standardization (`StandardScaler`):**
    - Applied to all 11 engineered features:
-```math
+$$
 z = \frac{x - \mu}{\sigma}
-```
+$$
    - *Rationale:* Normalizes feature distributions to zero mean and unit variance, ensuring equal optimization dynamics across all input dimensions.
 
 ---
@@ -82,9 +82,9 @@ The Autoencoder expects an exact 11-dimensional float vector:
 ### 4. Explainability and Per-Feature Attribution Mapping
 
 In accordance with ADR-007 and ADR-009, when a session is flagged as anomalous, the inference engine calculates the squared reconstruction error across each of the 11 engineered dimensions:
-```math
+$$
 \text{attribution}_i = (x_i - \hat{x}_i)^2
-```
+$$
 The feature with the highest reconstruction error is reported as `top_signal` to explain the root cause (e.g., `failed_login_count` or `log_geo_distance`).
 
 ---
