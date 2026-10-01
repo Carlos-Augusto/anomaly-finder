@@ -21,14 +21,16 @@ An unsupervised deep learning anomaly detection system for user behavioral analy
 
 Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
-| Document                                                               | Description                                                                                                   |
-|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| [**Quickstart Guide**](docs/quickstart.md)                             | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                       |
-| [**Architecture & System Design**](docs/architecture.md)               | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).   |
-| [**Architectural Decision Records (ADRs)**](docs/adr/)                 | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                          |
-| [**REST API Documentation**](docs/api.md)                              | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.           |
-| [**Admin CLI Guide**](docs/cli.md)                                     | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                     |
-| [**Interactive Notebooks**](notebooks/)                                | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`). |
+| Document                                                                                     | Description                                                                                                    |
+|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| [**Quickstart Guide**](docs/quickstart.md)                                                   | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                        |
+| [**Architecture & System Design**](docs/architecture.md)                                     | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).    |
+| [**Feature Engineering & Standardization**](docs/feature-engineering-and-standardization.md) | Mathematical and operational guide to cyclic time encoding, log compression, and StandardScaler normalization. |
+| [**Dying ReLU Mitigation**](docs/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
+| [**Architectural Decision Records (ADRs)**](docs/adr/)                                       | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                           |
+| [**REST API Documentation**](docs/api.md)                                                    | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
+| [**Admin CLI Guide**](docs/cli.md)                                                           | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
+| [**Interactive Notebooks**](notebooks/)                                                      | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
 
 ---
 
