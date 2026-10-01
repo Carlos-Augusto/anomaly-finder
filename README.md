@@ -21,29 +21,27 @@ An unsupervised deep learning anomaly detection system for user behavioral analy
 
 Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
-| Document                                                               | Description                                                                                                   |
-|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| [**Quickstart Guide**](docs/quickstart.md)                             | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                       |
-| [**Architecture & System Design**](docs/architecture.md)               | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).   |
+| Document                                                                                     | Description                                                                                                    |
+|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| [**Quickstart Guide**](docs/quickstart.md)                                                   | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                        |
+| [**Architecture & System Design**](docs/architecture.md)                                     | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).    |
 | [**Feature Engineering & Standardization**](docs/feature-engineering-and-standardization.md) | Mathematical and operational guide to cyclic time encoding, log compression, and StandardScaler normalization. |
-| [**Dying ReLU Mitigation**](docs/dying-relu-prevention.md)             | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
-| [**Keycloak SPI Integration Guide**](docs/keycloak-integration.md)     | Keycloak Event Listener SPI deployment, Docker Compose harness, dual-mode scoring, and E2E verification.       |
-| [**Architectural Decision Records (ADRs)**](docs/adr/)                 | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                          |
-| [**REST API Documentation**](docs/api.md)                              | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.           |
-| [**Admin CLI Guide**](docs/cli.md)                                     | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                     |
-| [**Interactive Notebooks**](notebooks/)                                | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`). |
+| [**Dying ReLU Mitigation**](docs/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
+| [**Architectural Decision Records (ADRs)**](docs/adr/)                                       | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                           |
+| [**REST API Documentation**](docs/api.md)                                                    | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
+| [**Admin CLI Guide**](docs/cli.md)                                                           | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
+| [**Interactive Notebooks**](notebooks/)                                                      | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
 
 ---
 
 ## Project Layout
 
 - `src/` — Core autoencoder architecture, preprocessing pipeline, training routines, and inference engine.
-- `keycloak-plugins/` — Maven module containing Keycloak Event Listener SPI (`plugins.anomalydetector`).
-- `admin/` — Admin CLI tool and FastAPI REST microservice (`/score`, `/health`, `/thresholds`).
-- `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`, `scalers.json`).
+- `admin/` — Admin CLI tool and FastAPI REST microservice (`/predict`, `/health`, `/thresholds`).
+- `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
 - `notebooks/` — Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
 - `outputs/` — Generated training loss curves, threshold calibration reports, and audit logs.
-- `docs/` — System architecture documentation, Keycloak integration guide, REST/CLI guides, and formal ADRs (`docs/adr/`).
+- `docs/` — System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
 - `tests/` — Pytest unit and integration test suite.
 
 > For the complete annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
