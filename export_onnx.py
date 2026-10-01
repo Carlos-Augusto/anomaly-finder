@@ -1,11 +1,51 @@
 """Export PyTorch Autoencoder Models to ONNX Format for JVM and Edge Serving."""
 
+import json
 import os
+import pickle
 import onnx
 import onnxruntime as ort
 import torch
 
 from src.model import Autoencoder
+from src.preprocess import ENGINEERED_FEATURE_NAMES
+
+
+def export_scalers_to_json(
+    scaler_std_path: str = "models/scaler_standard.pkl",
+    scaler_priv_path: str = "models/scaler_privileged.pkl",
+    output_json_path: str = "models/scalers.json",
+) -> None:
+    """Exports fitted StandardScaler mean and scale statistics to JSON for embedded JVM scoring."""
+    scalers_data = {}
+
+    if os.path.exists(scaler_std_path):
+        with open(scaler_std_path, "rb") as f:
+            s_std = pickle.load(f)
+        scalers_data["standard"] = {
+            "mean": s_std.mean_.tolist(),
+            "scale": s_std.scale_.tolist(),
+            "var": s_std.var_.tolist(),
+            "feature_names": ENGINEERED_FEATURE_NAMES,
+        }
+        print(f"[+] Loaded standard scaler statistics from {scaler_std_path}")
+
+    if os.path.exists(scaler_priv_path):
+        with open(scaler_priv_path, "rb") as f:
+            s_priv = pickle.load(f)
+        scalers_data["privileged"] = {
+            "mean": s_priv.mean_.tolist(),
+            "scale": s_priv.scale_.tolist(),
+            "var": s_priv.var_.tolist(),
+            "feature_names": ENGINEERED_FEATURE_NAMES,
+        }
+        print(f"[+] Loaded privileged scaler statistics from {scaler_priv_path}")
+
+    if scalers_data:
+        os.makedirs(os.path.dirname(output_json_path), exist_ok=True)
+        with open(output_json_path, "w") as f:
+            json.dump(scalers_data, f, indent=2)
+        print(f"[+] Successfully exported scaler parameters -> {output_json_path}")
 
 
 def export_model_to_onnx(
@@ -61,6 +101,8 @@ def export_model_to_onnx(
 
 
 def main():
+    export_scalers_to_json()
+
     models_to_export = [
         ("models/model_standard.pt", "models/model_standard.onnx"),
         ("models/model_privileged.pt", "models/model_privileged.onnx"),

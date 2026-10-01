@@ -28,3 +28,4 @@ outputs/*.csv
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 /.junie/
+/target/

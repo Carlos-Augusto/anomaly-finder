@@ -1,0 +1,26 @@
+services:
+  anomaly-finder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anomaly-finder:latest
+    container_name: anomaly-finder-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - anomaly-network
+
+networks:
+  anomaly-network:
+    driver: bridge
