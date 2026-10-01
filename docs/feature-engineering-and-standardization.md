@@ -47,6 +47,7 @@ $$
 
 #### Key Advantages:
 - **Euclidean Equidistance:** The distance between `23:00` and `00:00` is identical to the distance between `12:00` and `13:00`:
+ 
   $$
   \Delta = \sqrt{(\sin\theta_1 - \sin\theta_2)^2 + (\cos\theta_1 - \cos\theta_2)^2} = 2\sin\left(\frac{|\theta_1 - \theta_2|}{2}\right)
   $$
