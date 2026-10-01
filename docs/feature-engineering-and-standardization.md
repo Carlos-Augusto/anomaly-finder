@@ -68,7 +68,7 @@ $$
 $$
 
 - Compresses wide dynamic ranges while remaining strictly non-negative.
-- The $+1$ offset ensures that $0\text{ km}$ maps cleanly to $\ln(1) = 0$, preserving exact zero baseline distances without mathematical singularities ($\ln(0)$).
+- The $+1$ offset ensures that $0\text{ km}$ maps cleanly to $\ln(1) = 0$, preserving exact zero baseline distances without mathematical singularities ( $\ln(0)$ ).
 
 ---
 
