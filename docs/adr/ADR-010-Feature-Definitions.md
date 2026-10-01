@@ -38,18 +38,18 @@ Raw features are transformed deterministically via `src/preprocess.py:engineer_f
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
    - **Hour:** Period $T = 24$.
 $$
-\text{sin_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\text{sinHour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
    - **Day of Week:** Period $T = 7$.
 $$
-\text{sin_day} = \sin\left(\frac{2\pi \cdot \text{day_of_week}}{7}\right), \quad \text{cos_day} = \cos\left(\frac{2\pi \cdot \text{day_of_week}}{7}\right)
+\text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
 $$
    - *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday) without introducing false linear boundaries.
 
 2. **Heavy-Tail Compression:**
    - **Log-Distance:**
 $$
-\text{log_geo_distance} = \ln(1 + \max(0, \text{geo_distance}))
+\text{logGeoDistance} = \ln(1 + \max(0, \text{geoDistance}))
 $$
    - *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering Mean Squared Error loss gradients.
 
