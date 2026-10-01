@@ -39,7 +39,7 @@ Raw features are transformed deterministically via `src/preprocess.py:engineer_f
    - **Hour:** Period $T = 24$.
 
 $$
-\text{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\texttt{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
    - **Day of Week:** Period $T = 7$.
 $$
