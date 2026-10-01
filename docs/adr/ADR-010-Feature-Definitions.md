@@ -38,17 +38,8 @@ Raw features are transformed deterministically via `src/preprocess.py:engineer_f
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
    - **Hour:** Period $T = 24$.
 
-$\mathrm{sin-hour}$
+$$\text{sin-day}$$
 
-$$
-sin_hour = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos\_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
-$$
-
-$\texttt{sin\_hour}$
-
-$$
-\texttt{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
-$$
    - **Day of Week:** Period $T = 7$.
 $$
 \text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
