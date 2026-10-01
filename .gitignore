@@ -29,3 +29,4 @@ outputs/*.csv
 .ipynb_checkpoints/
 /.junie/
 /target/
+*/target/
