@@ -40,6 +40,8 @@ Raw features are transformed deterministically via `src/preprocess.py:engineer_f
 
 $\mathrm{sin\_hour}$
 
+$\text{sin-hour}$
+
 $$
 \texttt{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
