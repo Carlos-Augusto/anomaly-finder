@@ -2,7 +2,7 @@
 
 ## 1. Overview of the Dying ReLU Phenomenon
 
-The **dying ReLU** problem is a failure mode in deep neural networks using Rectified Linear Unit $\text{ReLU}(z) = \max(0, z)$ activations. It occurs when a neuron's pre-activation value $z = \mathbf{w}^T \mathbf{x} + b$ evaluates to a negative value for all samples across the operational data distribution.
+The **dying ReLU** problem is a failure mode in deep neural networks using Rectified Linear Unit $(\text{ReLU}(z) = \max(0, z))$ activations. It occurs when a neuron's pre-activation value $z = \mathbf{w}^T \mathbf{x} + b$ evaluates to a negative value for all samples across the operational data distribution.
 
 Because the derivative of ReLU satisfies:
 
