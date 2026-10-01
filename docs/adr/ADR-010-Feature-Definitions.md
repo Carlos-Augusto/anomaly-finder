@@ -35,17 +35,19 @@ We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemet
 
 Raw features are transformed deterministically via `src/preprocess.py:engineer_features`:
 
+> **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
+
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
    - **Hour:** Period $T = 24$.
 
 $$
-\text{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos\_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\text{sinHour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
 
    - **Day of Week:** Period $T = 7$.
 
 $$
-\text{sin\_day} = \sin\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right), \quad \text{cos\_day} = \cos\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right)
+\text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
 $$
 
    - *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday) without introducing false linear boundaries.
@@ -54,7 +56,7 @@ $$
    - **Log-Distance:**
 
 $$
-\text{log\_geo\_distance} = \ln(1 + \max(0, \text{geo\_distance}))
+\text{logGeoDistance} = \ln(1 + \max(0, \text{geoDistance}))
 $$
 
    - *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering Mean Squared Error loss gradients.

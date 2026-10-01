@@ -35,16 +35,18 @@ Linear representation:
 
 To preserve continuous geometric adjacency, cyclical features are projected onto a 2D Cartesian unit circle using sine and cosine pairs:
 
+> **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
+
 #### Hour of Day $(T = 24)$
 
 $$
-\text{sin\_hour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cos\_hour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\text{sinHour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
 
 #### Day of Week $(T = 7)$
 
 $$
-\text{sin\_day} = \sin\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right), \quad \text{cos\_day} = \cos\left(\frac{2\pi \cdot \text{day\_of\_week}}{7}\right)
+\text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
 $$
 
 #### Key Advantages:
@@ -68,7 +70,7 @@ Under squared error loss functions, uncompressed multi-thousand-kilometer values
 ### 2.2 Mathematical Transformation (`log1p`)
 
 $$
-\text{log\_geo\_distance} = \ln(1 + \max(0, \text{geo\_distance}))
+\text{logGeoDistance} = \ln(1 + \max(0, \text{geoDistance}))
 $$
 
 - Compresses wide dynamic ranges while remaining strictly non-negative.
@@ -129,7 +131,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial w_i} \propto x_i \cdot \delta
 $$
 
-If $x_{\text{session\_duration}} = 10{,}000$ and $x_{\text{failed\_login}} = 2$, weight updates for session duration are $5{,}000\times$ larger. Standardization ensures that all input dimensions have commensurate gradient magnitude, allowing the optimizer to learn features concurrently.
+If $x_{\text{sessionDuration}} = 10{,}000$ and $x_{\text{failedLogin}} = 2$, weight updates for session duration are $5{,}000\times$ larger. Standardization ensures that all input dimensions have commensurate gradient magnitude, allowing the optimizer to learn features concurrently.
 
 #### 2. Well-Conditioned Loss Surface & Rapid Convergence
 Unscaled inputs create ill-conditioned, elongated elliptical ravines in parameter space. Gradient descent oscillates violently across the steep walls rather than moving along the minimum. Standardizing features turns the loss landscape into spherical/isotropic contours, enabling larger learning rates and faster, stable convergence.

@@ -61,7 +61,7 @@ In this architecture (`src/model.py`, `src/preprocess.py`, `src/train.py`), mult
   flows directly into the network with full signal strength without saturating, providing clear error signals back through the latent bottleneck and encoder layers.
 
 ### 2.5. Fan-In Scaled Weight Initialization
-- PyTorch defaults to Kaiming (He) Uniform initialization for `nn.Linear` layers ($U(-\sqrt{k}, \sqrt{k})$ where $k = 1 / \text{in\_features}$). This scales weight variance inversely with layer fan-in, ensuring initial activations are well-distributed across the zero boundary rather than biased into negative saturation.
+- PyTorch defaults to Kaiming (He) Uniform initialization for `nn.Linear` layers ($U(-\sqrt{k}, \sqrt{k})$ where $k = 1 / \text{inFeatures}$). This scales weight variance inversely with layer fan-in, ensuring initial activations are well-distributed across the zero boundary rather than biased into negative saturation.
 
 ### 2.6. Dropout Regularization (`Dropout(0.15)`)
 - Randomly disabling 15% of active nodes during training prevents co-adaptation and forces distributed representations across all available units, maximizing functional utility across the entire layer capacity.
