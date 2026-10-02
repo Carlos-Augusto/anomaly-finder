@@ -31,6 +31,7 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 | [**Architecture & System Design**](docs/architecture.md)                                     | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).    |
 | [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Mathematical and operational guide to cyclic time encoding, log compression, and StandardScaler normalization. |
 | [**Dying ReLU Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
+| [**Technical Whitepaper / Article**](docs/articles/maximizing-identity-security-deep-autoencoders.md) | Deep dive article on maximizing IAM security with behavioral autoencoders.                                      |
 | [**Architectural Decision Records (ADRs)**](docs/adr/)                                       | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                           |
 | [**REST API Documentation**](docs/api.md)                                                    | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
 | [**Admin CLI Guide**](docs/cli.md)                                                           | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |

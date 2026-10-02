@@ -161,6 +161,8 @@ anomaly-finder/
 │   │   ├── ADR-000-Python-Stack.md        # Technology platform & library selection
 │   │   ├── ADR-001-009.md                 # Core autoencoder & deployment decision records
 │   │   └── ADR-010-Feature-Definitions.md # Telemetry schema & feature contracts
+│   ├── articles/
+│   │   └── maximizing-identity-security-deep-autoencoders.md # Technical whitepaper on IAM deep autoencoders
 │   ├── concepts/
 │   │   ├── dying-relu-prevention.md       # Technical analysis of ReLU gradient flow & neuron stability
 │   │   └── feature-engineering-and-standardization.md # Cyclic encoding, log transform & standardization guide
