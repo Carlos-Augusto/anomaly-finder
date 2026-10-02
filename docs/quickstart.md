@@ -1,6 +1,7 @@
 # Quickstart Guide
 
-This guide walks through setting up the environment, training the unsupervised autoencoders, running inference via CLI and REST API, and executing the test suite.
+This guide walks through setting up the environment, training the unsupervised autoencoders, running inference via CLI
+and REST API, and executing the test suite.
 
 ---
 
@@ -19,13 +20,15 @@ export PYTHONPATH=.
 
 ## 2. Run Full Training & Evaluation Pipeline
 
-Execute the end-to-end orchestration pipeline to generate synthetic normal/anomalous session baselines, train the standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
+Execute the end-to-end orchestration pipeline to generate synthetic normal/anomalous session baselines, train the
+standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
 
 ```bash
 python main.py
 ```
 
 ### Outputs Generated:
+
 - `models/model_standard.pt`, `models/model_privileged.pt`
 - `models/model_standard.onnx`, `models/model_privileged.onnx`
 - `models/scaler_standard.pkl`, `models/scaler_privileged.pkl`
@@ -39,11 +42,13 @@ python main.py
 Score individual user sessions with on-the-fly reconstruction error attribution and MDR explainability breakdowns.
 
 ### Normal Session:
+
 ```bash
 python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
 ```
 
 ### Privileged Anomaly Session:
+
 ```bash
 python admin/cli.py --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
 ```
@@ -69,7 +74,8 @@ uvicorn admin.api:app --host 0.0.0.0 --port 8000
 
 ## 5. Run Test Suite
 
-Execute the unit and integration test suite across preprocessing, model architectures, inference engines, and API endpoints.
+Execute the unit and integration test suite across preprocessing, model architectures, inference engines, and API
+endpoints.
 
 ```bash
 pytest tests/

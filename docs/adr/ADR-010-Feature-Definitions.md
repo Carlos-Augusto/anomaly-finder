@@ -1,18 +1,26 @@
 # ADR-010: Behavioral Feature Definitions & Engineering Schema
 
 ## Status
+
 Accepted
 
 ## Context & Problem Statement
-User behavioral anomaly detection in Identity & Access Management (IAM) requires monitoring sessions across temporal, spatial, authentication, and workload dimensions. Raw session telemetry collected from authentication brokers (e.g., Keycloak) and audit logs contains heterogeneous data types: cyclic temporal metrics, unbounded heavy-tailed geographic distances, discrete event counts, continuous resource volumes, and account privilege classifications.
 
-To ensure deterministic model training, consistent REST API/CLI data contracts, and explainable root-cause attribution under Managed Detection and Response (MDR) regulatory requirements, a formal definition of all raw telemetry features, engineering transformations, and the 11-dimensional model input vector is required.
+User behavioral anomaly detection in Identity & Access Management (IAM) requires monitoring sessions across temporal,
+spatial, authentication, and workload dimensions. Raw session telemetry collected from authentication brokers (e.g.,
+Keycloak) and audit logs contains heterogeneous data types: cyclic temporal metrics, unbounded heavy-tailed geographic
+distances, discrete event counts, continuous resource volumes, and account privilege classifications.
+
+To ensure deterministic model training, consistent REST API/CLI data contracts, and explainable root-cause attribution
+under Managed Detection and Response (MDR) regulatory requirements, a formal definition of all raw telemetry features,
+engineering transformations, and the 11-dimensional model input vector is required.
 
 ---
 
 ## Decision
 
-We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemetry Features + Routing Flag)** and **Tier 2 (Engineered Input Vector)**.
+We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemetry Features + Routing Flag)** and **Tier
+2 (Engineered Input Vector)**.
 
 ### 1. Raw Session Telemetry (`RAW_FEATURE_NAMES` + Routing Flag)
 
@@ -35,46 +43,51 @@ We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemet
 
 Raw features are transformed deterministically via `src/preprocess.py:engineer_features`:
 
-> **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
+> **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because
+> GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
 
 1. **Cyclic Temporal Encoding (Trigonometric Sine/Cosine Pairs):**
-   - **Hour:** Period $T = 24$.
+    - **Hour:** Period $T = 24$.
 
 $$
-\text{sinHour} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\text{sinHour} = \sin\left (\frac{2\pi \cdot \text{hour}}{24}\right), \quad \text{cosHour} = \cos\left (\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
 
-   - **Day of Week:** Period $T = 7$.
+- **Day of Week:** Period $T = 7$.
 
 $$
-\text{sinDay} = \sin\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left(\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
+\text{sinDay} = \sin\left (\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left (\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
 $$
 
-   - *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday) without introducing false linear boundaries.
+- *Rationale:* Preserves circular adjacency ($23\text{h}$ is adjacent to $0\text{h}$; Sunday is adjacent to Monday)
+  without introducing false linear boundaries.
 
 2. **Heavy-Tail Compression:**
-   - **Log-Distance:**
+    - **Log-Distance:**
 
 $$
-\text{logGeoDistance} = \ln(1 + \max(0, \text{geoDistance}))
+\text{logGeoDistance} = \ln (1 + \max (0, \text{geoDistance}))
 $$
 
-   - *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering Mean Squared Error loss gradients.
+- *Rationale:* Compresses skewed multi-thousand-kilometer distributions, preventing extreme distances from overpowering
+  Mean Squared Error loss gradients.
 
 3. **Continuous Standardization (`StandardScaler`):**
-   - Applied to all 11 engineered features:
+    - Applied to all 11 engineered features:
 
 $$
 z = \frac{x - \mu}{\sigma}
 $$
 
-   - *Rationale:* Normalizes feature distributions to zero mean and unit variance, ensuring equal optimization dynamics across all input dimensions.
+- *Rationale:* Normalizes feature distributions to zero mean and unit variance, ensuring equal optimization dynamics
+  across all input dimensions.
 
 ---
 
 ### 3. Model Input Vector Specification (`ENGINEERED_FEATURE_NAMES`)
 
 The Autoencoder expects an exact 11-dimensional float vector:
+
 1. `sin_hour` (Index 0)
 2. `cos_hour` (Index 1)
 3. `sin_day` (Index 2)
@@ -91,22 +104,30 @@ The Autoencoder expects an exact 11-dimensional float vector:
 
 ### 4. Explainability and Per-Feature Attribution Mapping
 
-In accordance with ADR-007 and ADR-009, when a session is flagged as anomalous, the inference engine calculates the squared reconstruction error across each of the 11 engineered dimensions:
+In accordance with ADR-007 and ADR-009, when a session is flagged as anomalous, the inference engine calculates the
+squared reconstruction error across each of the 11 engineered dimensions:
 
 $$
 \text{attribution}_i = (x_i - \hat{x}_i)^2
 $$
 
-The feature with the highest reconstruction error is reported as `top_signal` to explain the root cause (e.g., `failed_login_count` or `log_geo_distance`).
+The feature with the highest reconstruction error is reported as `top_signal` to explain the root cause (e.g.,
+`failed_login_count` or `log_geo_distance`).
 
 ---
 
 ## Consequences
 
 ### Positive
-- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`admin/cli.py`), REST API (`admin/api.py`), preprocessing (`src/preprocess.py`), and inference engine (`src/inference.py`).
-- **Regulatory Alignment:** Satisfies MDR and audit compliance by formally documenting all analyzed behavioral indicators and their mathematical transformations.
+
+- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`admin/cli.py`), REST API
+  (`admin/api.py`), preprocessing (`src/preprocess.py`), and inference engine (`src/inference.py`).
+- **Regulatory Alignment:** Satisfies MDR and audit compliance by formally documenting all analyzed behavioral
+  indicators and their mathematical transformations.
 - **Model Stability:** Guarantees zero gradient explosion from unscaled inputs or cyclic boundary artifacts.
 
 ### Negative / Trade-offs
-- **Schema Coupling:** Adding or removing raw signals requires updating `RAW_FEATURE_NAMES`, `ENGINEERED_FEATURE_NAMES`, retraining both models (`model_standard.pt`, `model_privileged.pt`), refitting scalers (`scaler_standard.pkl`, `scaler_privileged.pkl`), and re-exporting ONNX models.
+
+- **Schema Coupling:** Adding or removing raw signals requires updating `RAW_FEATURE_NAMES`, `ENGINEERED_FEATURE_NAMES`,
+  retraining both models (`model_standard.pt`, `model_privileged.pt`), refitting scalers (`scaler_standard.pkl`,
+  `scaler_privileged.pkl`), and re-exporting ONNX models.

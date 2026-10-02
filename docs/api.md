@@ -1,8 +1,11 @@
 # REST API Documentation & Endpoints
 
-The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`admin/api.py`) exposing REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full explainability attribution.
+The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`admin/api.py`) exposing
+REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
+explainability attribution.
 
 Interactive OpenAPI documentation is available when running the server:
+
 - **Swagger UI**: `http://localhost:8000/docs`
 - **ReDoc**: `http://localhost:8000/redoc`
 
@@ -31,14 +34,17 @@ uvicorn admin.api:app --host 0.0.0.0 --port 8000
 
 ### 1. Health Check — `GET /health`
 
-Checks the service operational status, current inference runtime engine (`ONNX` or `PyTorch`), and active anomaly thresholds.
+Checks the service operational status, current inference runtime engine (`ONNX` or `PyTorch`), and active anomaly
+thresholds.
 
 #### Request
+
 ```bash
 curl -X GET http://localhost:8000/health
 ```
 
 #### Example Response (`200 OK`)
+
 ```json
 {
   "status": "healthy",
@@ -55,11 +61,13 @@ curl -X GET http://localhost:8000/health
 Retrieves the calibrated 99th percentile reconstruction error thresholds for both Standard and Privileged user models.
 
 #### Request
+
 ```bash
 curl -X GET http://localhost:8000/thresholds
 ```
 
 #### Example Response (`200 OK`)
+
 ```json
 {
   "threshold_standard": 1.003935,
@@ -71,7 +79,8 @@ curl -X GET http://localhost:8000/thresholds
 
 ### 3. Score Single Session — `POST /score`
 
-Scores an individual IAM session in real time. The request is dynamically routed to the Standard or Privileged autoencoder based on the `is_privileged` flag.
+Scores an individual IAM session in real time. The request is dynamically routed to the Standard or Privileged
+autoencoder based on the `is_privileged` flag.
 
 #### Input Schema (`SessionSchema`)
 
@@ -89,6 +98,7 @@ Scores an individual IAM session in real time. The request is dynamically routed
 | `is_privileged`         | `bool`  | default `false`         | Routes to Standard (`false`) or Privileged (`true`) model |
 
 #### Example Request
+
 ```bash
 curl -X POST http://localhost:8000/score \
   -H "Content-Type: application/json" \
@@ -107,6 +117,7 @@ curl -X POST http://localhost:8000/score \
 ```
 
 #### Example Response (`200 OK`)
+
 ```json
 {
   "is_anomaly": false,
@@ -149,6 +160,7 @@ Scores a batch of IAM sessions concurrently, returning anomaly decisions and per
 ```
 
 #### Example Request
+
 ```bash
 curl -X POST http://localhost:8000/score/batch \
   -H "Content-Type: application/json" \
@@ -183,6 +195,7 @@ curl -X POST http://localhost:8000/score/batch \
 ```
 
 #### Example Response (`200 OK`)
+
 ```json
 [
   {
