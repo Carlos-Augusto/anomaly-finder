@@ -1,6 +1,8 @@
 # Admin CLI Documentation
 
-The IAM Behavioral Anomaly Detection System includes a command-line interface (`admin/cli.py`) for evaluating individual user sessions, inspecting reconstruction errors, and generating regulatory (MDR) explainability reports in terminal or JSON formats.
+The IAM Behavioral Anomaly Detection System includes a command-line interface (`admin/cli.py`) for evaluating individual
+user sessions, inspecting reconstruction errors, and generating regulatory (MDR) explainability reports in terminal or
+JSON formats.
 
 ---
 
@@ -40,6 +42,7 @@ python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --resour
 ```
 
 **Example Terminal Output:**
+
 ```
 ==========================================
       IAM SESSION ANOMALY REPORT          
@@ -73,6 +76,7 @@ python admin/cli.py --privileged --hour 3 --day 6 --geo-distance 9000 --duration
 ```
 
 **Example Terminal Output:**
+
 ```
 ==========================================
       IAM SESSION ANOMALY REPORT          
@@ -106,6 +110,7 @@ python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --json
 ```
 
 **Example JSON Response:**
+
 ```json
 {
   "is_anomaly": false,

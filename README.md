@@ -1,16 +1,20 @@
 # IAM Behavioral Anomaly Detection System
 
-An unsupervised deep learning anomaly detection system for user behavioral analysis within a JVM-based IAM (Identity & Access Management) ecosystem.
+An unsupervised deep learning anomaly detection system for user behavioral analysis within a JVM-based IAM (Identity &
+Access Management) ecosystem.
 
 ---
 
 ## Key Highlights
 
-- **Unsupervised Learning:** Autoencoder trained exclusively on normal behavioral sessions (no labeled attack data needed).
+- **Unsupervised Learning:** Autoencoder trained exclusively on normal behavioral sessions (no labeled attack data
+  needed).
 - **Symmetric Architecture:** Input (11) -> 32 -> 16 -> Latent (6) -> 16 -> 32 -> Output (11).
 - **Linear Output:** Unbounded linear output ensures extreme outliers produce severe reconstruction errors.
-- **Feature Preprocessing:** Cyclic sine/cosine encoding for `Hour` and `Day of Week`; `log(1+x)` compression for `Geolocation Distance`.
-- **Model Segregation:** Separate models for Standard (`model_standard.pt`) and Privileged (`model_privileged.pt`) users.
+- **Feature Preprocessing:** Cyclic sine/cosine encoding for `Hour` and `Day of Week`; `log(1+x)` compression for
+  `Geolocation Distance`.
+- **Model Segregation:** Separate models for Standard (`model_standard.pt`) and Privileged (`model_privileged.pt`)
+  users.
 - **Dynamic Thresholding:** Calibrated at 99th percentile of validation reconstruction errors.
 - **Explainability & MDR Compliance:** Per-feature reconstruction error attribution ranking root cause signals.
 - **ONNX Deployment:** Exportable to ONNX for JVM microservice execution with sub-100ms latency.
@@ -44,4 +48,5 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 - `docs/` — System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
 - `tests/` — Pytest unit and integration test suite.
 
-> For the complete annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
+> For the complete annotated file-by-file breakdown, see
+> the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
