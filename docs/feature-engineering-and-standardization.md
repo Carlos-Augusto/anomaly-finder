@@ -194,9 +194,9 @@ dying ReLU states.
 
 ```
 +---------------------------------------------------------------------------------------+
-|                               Raw Session Telemetry                                    |
-| [hour, day_of_week, geo_distance, session_duration, resource_access_count,             |
-|  failed_login_count, data_transfer_mb, concurrent_sessions, action_count]              |
+|                               Raw Session Telemetry                                   |
+| [hour, day_of_week, geo_distance, session_duration, resource_access_count,            |
+|  failed_login_count, data_transfer_mb, concurrent_sessions, action_count]             |
 +---------------------------------------------------------------------------------------+
                                            |
                                            v
