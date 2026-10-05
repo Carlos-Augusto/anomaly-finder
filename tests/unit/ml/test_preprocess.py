@@ -5,13 +5,15 @@ import pandas as pd
 import pytest
 from sklearn.preprocessing import StandardScaler
 
-from src.preprocess import (
+from anomaly_finder.ml.preprocess import (
     ENGINEERED_FEATURE_NAMES,
     RAW_FEATURE_NAMES,
     engineer_features,
     generate_synthetic_data,
+    load_scaler,
     preprocess_features,
     preprocess_single_session,
+    save_scaler,
 )
 
 
@@ -95,3 +97,16 @@ def test_synthetic_data_generation():
     # Check anomaly counts
     assert df_std["is_anomaly"].sum() == 50
     assert df_priv["is_anomaly"].sum() == 50
+
+
+def test_save_and_load_scaler(tmp_path):
+    scaler = StandardScaler()
+    data = np.array([[1.0, 2.0], [3.0, 4.0]])
+    scaler.fit(data)
+
+    filepath = str(tmp_path / "scaler.pkl")
+    save_scaler(scaler, filepath)
+    loaded = load_scaler(filepath)
+
+    np.testing.assert_array_equal(scaler.mean_, loaded.mean_)
+    np.testing.assert_array_equal(scaler.scale_, loaded.scale_)

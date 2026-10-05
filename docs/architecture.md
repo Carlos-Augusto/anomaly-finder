@@ -125,17 +125,31 @@ Authoritative decisions, rationales, rejected alternatives, and trade-offs are f
 anomaly-finder/
 │
 ├── src/
-│   ├── __init__.py
-│   ├── model.py              # Autoencoder class definition (32->16->6->16->32)
-│   ├── preprocess.py         # Feature engineering (cyclic encoding, log transform, scaling)
-│   ├── train.py              # PyTorch training loop & statistical threshold calibration
-│   └── inference.py          # Multi-model inference, group routing & per-feature attribution
+│   └── anomaly_finder/
+│       ├── __init__.py
+│       ├── config.py                 # Model paths, thresholds, and environment configuration
+│       │
+│       ├── ml/
+│       │   ├── __init__.py
+│       │   ├── model.py              # Autoencoder class definition (32->16->6->16->32)
+│       │   ├── preprocess.py         # Feature engineering (cyclic encoding, log transform, scaling)
+│       │   ├── train.py              # PyTorch training loop & statistical threshold calibration
+│       │   └── inference.py          # Multi-model inference, group routing & per-feature attribution
+│       │
+│       ├── api/
+│       │   ├── __init__.py
+│       │   ├── app.py                # FastAPI REST microservice with ONNX/PyTorch execution
+│       │   └── schemas.py            # Pydantic request & response schemas
+│       │
+│       └── cli/
+│           ├── __init__.py
+│           └── main.py               # Admin CLI utility for single-session scoring & JSON output
 │
-├── admin/
+├── scripts/
 │   ├── __init__.py
-│   ├── cli.py                # Admin CLI utility for single-session scoring & JSON output
-│   ├── api.py                # FastAPI REST microservice with ONNX/PyTorch execution
-│   └── config.py             # Model paths, thresholds, and environment configuration
+│   ├── train.py                  # Full end-to-end pipeline orchestrator
+│   ├── train_privileged.py       # Dedicated privileged model training script
+│   └── export_onnx.py            # ONNX export utility for JVM deployment
 │
 ├── models/                   # Serialized model weights, ONNX graphs, and scalers
 │   ├── model_standard.pt
@@ -172,14 +186,24 @@ anomaly-finder/
 │   └── cli.md                # Admin CLI reference & usage examples
 │
 ├── tests/                    # Unit and integration test suite
-│   ├── test_preprocess.py
-│   ├── test_model.py
-│   ├── test_inference.py
-│   └── test_api.py
+│   ├── conftest.py
+│   ├── unit/
+│   │   ├── test_config.py
+│   │   ├── ml/
+│   │   │   ├── test_model.py
+│   │   │   ├── test_preprocess.py
+│   │   │   ├── test_train.py
+│   │   │   └── test_inference.py
+│   │   ├── api/
+│   │   │   ├── test_app.py
+│   │   │   └── test_schemas.py
+│   │   └── cli/
+│   │       └── test_main.py
+│   └── integration/
+│       ├── test_event_pipeline.py
+│       └── test_api_e2e.py
 │
-├── main.py                   # Full end-to-end pipeline orchestrator
-├── train_privileged.py       # Dedicated privileged model training script
-├── export_onnx.py            # ONNX export utility for JVM deployment
+├── Dockerfile
 ├── requirements.txt          # Pinned dependency manifest
 └── README.md                 # Project introduction and quick reference
 ```

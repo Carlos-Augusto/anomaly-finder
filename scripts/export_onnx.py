@@ -7,8 +7,8 @@ import onnx
 import onnxruntime as ort
 import torch
 
-from src.model import Autoencoder
-from src.preprocess import ENGINEERED_FEATURE_NAMES
+from anomaly_finder.ml.model import Autoencoder
+from anomaly_finder.ml.preprocess import ENGINEERED_FEATURE_NAMES
 
 
 def export_scalers_to_json(

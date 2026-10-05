@@ -1,6 +1,6 @@
 # REST API Documentation & Endpoints
 
-The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`admin/api.py`) exposing
+The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`src/anomaly_finder/api/`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 
@@ -14,7 +14,7 @@ Interactive OpenAPI documentation is available when running the server:
 ## Starting the Server
 
 ```bash
-uvicorn admin.api:app --host 0.0.0.0 --port 8000
+uvicorn anomaly_finder.api.app:app --host 0.0.0.0 --port 8000
 ```
 
 ---

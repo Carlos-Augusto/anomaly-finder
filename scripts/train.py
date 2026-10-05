@@ -4,11 +4,15 @@ import os
 import numpy as np
 import pandas as pd
 
-from admin.config import save_thresholds
-from export_onnx import export_model_to_onnx
-from src.inference import AnomalyDetector
-from src.preprocess import generate_synthetic_data
-from src.train import plot_loss_curves, run_training_pipeline
+from anomaly_finder.config import save_thresholds
+from anomaly_finder.ml.inference import AnomalyDetector
+from anomaly_finder.ml.preprocess import generate_synthetic_data
+from anomaly_finder.ml.train import plot_loss_curves, run_training_pipeline
+
+try:
+    from scripts.export_onnx import export_model_to_onnx
+except ImportError:
+    from export_onnx import export_model_to_onnx
 
 
 def main():

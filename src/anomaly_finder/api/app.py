@@ -2,11 +2,11 @@
 
 import logging
 import os
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field
 
-from admin.config import (
+from anomaly_finder.api.schemas import AnomalyResponse, BatchSessionSchema, SessionSchema
+from anomaly_finder.config import (
     MODEL_PRIVILEGED_ONNX,
     MODEL_PRIVILEGED_PT,
     MODEL_STANDARD_ONNX,
@@ -15,9 +15,9 @@ from admin.config import (
     SCALER_STANDARD_PKL,
     get_default_thresholds,
 )
-from src.inference import AnomalyDetector
+from anomaly_finder.ml.inference import AnomalyDetector
 
-logger = logging.getLogger("admin.api")
+logger = logging.getLogger("anomaly_finder.api")
 logging.basicConfig(level=logging.INFO)
 
 LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in ("true", "1", "t", "yes", "y")
@@ -36,6 +36,7 @@ async def log_post_body(request: Request, call_next):
         logger.info("Incoming POST %s body: %s", request.url.path, body.decode("utf-8", errors="replace"))
     response = await call_next(request)
     return response
+
 
 # Global detector instance
 _detector: Optional[AnomalyDetector] = None
@@ -60,33 +61,6 @@ def get_detector() -> AnomalyDetector:
             use_onnx=use_onnx,
         )
     return _detector
-
-
-class SessionSchema(BaseModel):
-    hour: float = Field(..., ge=0.0, le=24.0, description="Hour of the day (0-23)")
-    day_of_week: float = Field(..., ge=0.0, le=6.0, description="Day of week (0=Mon, 6=Sun)")
-    geo_distance: float = Field(..., ge=0.0, description="Distance from typical location in km")
-    session_duration: float = Field(..., ge=0.0, description="Session length in seconds")
-    resource_access_count: float = Field(..., ge=0.0, description="Number of sensitive resources touched")
-    failed_login_count: float = Field(..., ge=0.0, description="Pre-session failed logins")
-    data_transfer_mb: float = Field(..., ge=0.0, description="Total data transferred in MB")
-    concurrent_sessions: float = Field(1.0, ge=0.0, description="Concurrent active sessions")
-    action_count: float = Field(..., ge=0.0, description="Total API / IAM actions executed")
-    is_privileged: bool = Field(False, description="Whether the user is an admin / privileged account")
-
-
-class BatchSessionSchema(BaseModel):
-    sessions: List[SessionSchema]
-
-
-class AnomalyResponse(BaseModel):
-    is_anomaly: bool
-    reconstruction_error: float
-    threshold: float
-    model_group: str
-    top_signal: str
-    top_signal_error: float
-    feature_attribution: Dict[str, float]
 
 
 @app.get("/health")

@@ -5,14 +5,14 @@ import json
 import sys
 from typing import Dict, Any
 
-from admin.config import (
+from anomaly_finder.config import (
     MODEL_PRIVILEGED_PT,
     MODEL_STANDARD_PT,
     SCALER_PRIVILEGED_PKL,
     SCALER_STANDARD_PKL,
     get_default_thresholds,
 )
-from src.inference import AnomalyDetector
+from anomaly_finder.ml.inference import AnomalyDetector
 
 
 def parse_args():

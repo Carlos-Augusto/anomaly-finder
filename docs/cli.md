@@ -1,6 +1,6 @@
 # Admin CLI Documentation
 
-The IAM Behavioral Anomaly Detection System includes a command-line interface (`admin/cli.py`) for evaluating individual
+The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/main.py`) for evaluating individual
 user sessions, inspecting reconstruction errors, and generating regulatory (MDR) explainability reports in terminal or
 JSON formats.
 
@@ -9,7 +9,7 @@ JSON formats.
 ## Usage
 
 ```bash
-python admin/cli.py [OPTIONS]
+python -m anomaly_finder.cli.main [OPTIONS]
 ```
 
 ---
@@ -38,7 +38,7 @@ python admin/cli.py [OPTIONS]
 ### 1. Normal Standard User Session
 
 ```bash
-python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
+python -m anomaly_finder.cli.main --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
 ```
 
 **Example Terminal Output:**
@@ -72,7 +72,7 @@ Per-Feature Reconstruction Error Breakdown (MDR Explainability):
 ### 2. Anomalous Privileged Account Session (Off-hours, High Geolocation, Large Data Transfer)
 
 ```bash
-python admin/cli.py --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
+python -m anomaly_finder.cli.main --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
 ```
 
 **Example Terminal Output:**
@@ -106,7 +106,7 @@ Per-Feature Reconstruction Error Breakdown (MDR Explainability):
 ### 3. Machine-Readable JSON Output
 
 ```bash
-python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --json
+python -m anomaly_finder.cli.main --hour 14 --day 2 --geo-distance 15 --duration 1800 --json
 ```
 
 **Example JSON Response:**

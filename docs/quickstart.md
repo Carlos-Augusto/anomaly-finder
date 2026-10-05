@@ -13,7 +13,7 @@ Ensure Python 3.10+ (Python 3.12 recommended) is installed.
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export PYTHONPATH=.
+export PYTHONPATH=src
 ```
 
 ---
@@ -24,7 +24,7 @@ Execute the end-to-end orchestration pipeline to generate synthetic normal/anoma
 standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
 
 ```bash
-python main.py
+python scripts/train.py
 ```
 
 ### Outputs Generated:
@@ -44,13 +44,13 @@ Score individual user sessions with on-the-fly reconstruction error attribution 
 ### Normal Session:
 
 ```bash
-python admin/cli.py --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
+python -m anomaly_finder.cli.main --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
 ```
 
 ### Privileged Anomaly Session:
 
 ```bash
-python admin/cli.py --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
+python -m anomaly_finder.cli.main --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
 ```
 
 *For complete CLI parameter documentation and JSON output modes, see [docs/cli.md](cli.md).*
@@ -62,7 +62,7 @@ python admin/cli.py --privileged --hour 3 --day 6 --geo-distance 9000 --duration
 Launch the FastAPI microservice for real-time single-session and batch inference.
 
 ```bash
-uvicorn admin.api:app --host 0.0.0.0 --port 8000
+uvicorn anomaly_finder.api.app:app --host 0.0.0.0 --port 8000
 ```
 
 - **Interactive Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)

@@ -1,10 +1,10 @@
 """Unit tests for PyTorch Autoencoder architecture."""
 
+import pytest
 import torch
 import torch.nn as nn
-import pytest
 
-from src.model import Autoencoder
+from anomaly_finder.ml.model import Autoencoder, AnomalyAutoencoder
 
 
 def test_autoencoder_layer_dimensions_and_structure():
