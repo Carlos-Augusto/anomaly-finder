@@ -1,8 +1,12 @@
 """Global pytest fixtures and test configuration."""
 
 import os
+import sys
 from typing import Any, Dict
 import pytest
+
+# Ensure src/ directory is always discoverable for tests
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
 
 @pytest.fixture
