@@ -10,9 +10,9 @@ from anomaly_finder.ml.preprocess import generate_synthetic_data
 from anomaly_finder.ml.train import plot_loss_curves, run_training_pipeline
 
 try:
-    from scripts.export_onnx import export_model_to_onnx
+    from scripts.export_onnx import export_model_to_onnx, export_scalers_to_json
 except ImportError:
-    from export_onnx import export_model_to_onnx
+    from export_onnx import export_model_to_onnx, export_scalers_to_json
 
 
 def main():
@@ -71,6 +71,7 @@ Artifacts:
 
     # 4. Export ONNX Models for JVM Deployment
     print("\n--- [4/5] Exporting Models to ONNX Format ---")
+    export_scalers_to_json()
     export_model_to_onnx("models/model_standard.pt", "models/model_standard.onnx")
     export_model_to_onnx("models/model_privileged.pt", "models/model_privileged.onnx")
 

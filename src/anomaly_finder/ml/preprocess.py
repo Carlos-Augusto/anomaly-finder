@@ -136,28 +136,28 @@ def generate_synthetic_data(
     n_normal = n_samples - n_anomalies
 
     # 1. Normal Distribution Generation
-    if is_privileged:
-        # Privileged admin users: Working hours, low resource volume, high sensitive actions, rare
-        hour = np.clip(np.random.normal(14, 2.5, n_normal), 0, 23).astype(int)
-        day_of_week = np.random.choice([0, 1, 2, 3, 4], size=n_normal)  # Weekdays mostly
-        geo_distance = np.random.exponential(15.0, size=n_normal)  # Usually fixed office/VPN
-        session_duration = np.random.gamma(shape=3.0, scale=30.0, size=n_normal)  # Shorter focused sessions
+    if not is_privileged:
+        # Standard employees: Business hours (8-18), low geo distance (0-50km), moderate resources, 0-1 failed logins
+        hour = np.clip(np.random.normal(13.0, 3.0, n_normal) % 24, 0, 23).astype(int)
+        day_of_week = np.random.choice([0, 1, 2, 3, 4], size=n_normal, p=[0.2, 0.2, 0.2, 0.2, 0.2])  # Mon-Fri
+        geo_distance = np.random.exponential(scale=15.0, size=n_normal)  # mostly local < 50km
+        session_duration = np.clip(np.random.normal(loc=1800.0, scale=600.0, size=n_normal), 60.0, None)
         resource_access_count = np.random.poisson(lam=12, size=n_normal)
-        failed_login_count = np.random.choice([0, 1], p=[0.95, 0.05], size=n_normal)
-        data_transfer_mb = np.random.gamma(shape=2.0, scale=15.0, size=n_normal)
-        concurrent_sessions = np.random.choice([1, 2], p=[0.9, 0.1], size=n_normal)
-        action_count = np.random.poisson(lam=25, size=n_normal)
+        failed_login_count = np.random.choice([0, 1], size=n_normal, p=[0.95, 0.05])
+        data_transfer_mb = np.random.lognormal(mean=2.0, sigma=0.5, size=n_normal)  # ~7-15 MB
+        concurrent_sessions = np.random.choice([1, 2], size=n_normal, p=[0.9, 0.1])
+        action_count = np.random.poisson(lam=45, size=n_normal)
     else:
-        # Standard employees: Broader 9-5 hours, higher browse counts, low failed logins
-        hour = np.clip(np.random.normal(12, 3.5, n_normal), 0, 23).astype(int)
-        day_of_week = np.random.choice(range(7), p=[0.18, 0.18, 0.18, 0.18, 0.18, 0.05, 0.05], size=n_normal)
-        geo_distance = np.random.exponential(45.0, size=n_normal)
-        session_duration = np.random.gamma(shape=4.0, scale=60.0, size=n_normal)
-        resource_access_count = np.random.poisson(lam=35, size=n_normal)
-        failed_login_count = np.random.choice([0, 1, 2], p=[0.92, 0.06, 0.02], size=n_normal)
-        data_transfer_mb = np.random.gamma(shape=3.0, scale=40.0, size=n_normal)
-        concurrent_sessions = np.random.choice([1, 2, 3], p=[0.85, 0.12, 0.03], size=n_normal)
-        action_count = np.random.poisson(lam=60, size=n_normal)
+        # Privileged admin users: Extended hours, higher resources, elevated data transfer
+        hour = np.clip(np.random.normal(loc=14.0, scale=4.5, size=n_normal) % 24, 0, 23).astype(int)
+        day_of_week = np.random.choice(range(7), size=n_normal)
+        geo_distance = np.random.exponential(scale=25.0, size=n_normal)
+        session_duration = np.clip(np.random.normal(loc=3600.0, scale=1200.0, size=n_normal), 120.0, None)
+        resource_access_count = np.random.poisson(lam=40, size=n_normal)  # higher privilege scope
+        failed_login_count = np.random.choice([0, 1], size=n_normal, p=[0.97, 0.03])
+        data_transfer_mb = np.random.lognormal(mean=3.5, sigma=0.7, size=n_normal)  # ~30-100 MB
+        concurrent_sessions = np.random.choice([1, 2, 3], size=n_normal, p=[0.75, 0.20, 0.05])
+        action_count = np.random.poisson(lam=150, size=n_normal)
 
     normal_df = pd.DataFrame({
         "hour": hour,
