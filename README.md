@@ -51,3 +51,17 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
 > For the complete annotated file-by-file breakdown, see
 > the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
+
+---
+
+## Code Formatting
+
+This repository uses [Ruff](https://docs.astral.sh/ruff/) to standardize and enforce deterministic code formatting.
+
+```bash
+# Format all files
+ruff format .
+
+# Check formatting compliance
+ruff format --check .
+```

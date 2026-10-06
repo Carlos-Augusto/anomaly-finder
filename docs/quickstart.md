@@ -80,3 +80,17 @@ endpoints.
 ```bash
 pytest tests/
 ```
+
+---
+
+## 6. Code Formatting
+
+Format all Python source files and verify compliance using Ruff:
+
+```bash
+# Format all files
+ruff format .
+
+# Check formatting without modifying files
+ruff format --check .
+```

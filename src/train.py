@@ -10,7 +10,6 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from src.model import Autoencoder
 from src.preprocess import (
-    ENGINEERED_FEATURE_NAMES,
     generate_synthetic_data,
     preprocess_features,
     save_scaler,
@@ -140,7 +139,9 @@ def plot_loss_curves(
 
     if privileged_history:
         ax_priv.plot(privileged_history["train_loss"], label="Train Loss", color="tab:green")
-        ax_priv.plot(privileged_history["val_loss"], label="Val Loss", color="tab:red", linestyle="--")
+        ax_priv.plot(
+            privileged_history["val_loss"], label="Val Loss", color="tab:red", linestyle="--"
+        )
         ax_priv.set_title("Privileged User Model Loss Curve")
         ax_priv.set_xlabel("Epoch")
         ax_priv.set_ylabel("MSE Loss")
@@ -167,8 +168,12 @@ def run_training_pipeline(
     print(f"[*] Training {group_name.capitalize()} User Anomaly Autoencoder...")
 
     # Generate 100% normal data for unsupervised training and validation
-    df_train_raw = generate_synthetic_data(n_samples=n_samples, is_privileged=is_privileged, anomaly_rate=0.0, seed=42)
-    df_val_raw = generate_synthetic_data(n_samples=int(n_samples * 0.25), is_privileged=is_privileged, anomaly_rate=0.0, seed=101)
+    df_train_raw = generate_synthetic_data(
+        n_samples=n_samples, is_privileged=is_privileged, anomaly_rate=0.0, seed=42
+    )
+    df_val_raw = generate_synthetic_data(
+        n_samples=int(n_samples * 0.25), is_privileged=is_privileged, anomaly_rate=0.0, seed=101
+    )
 
     # Preprocess & scale
     train_scaled, scaler = preprocess_features(df_train_raw, fit_scaler=True)

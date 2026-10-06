@@ -1,0 +1,22 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+indent-width = 4
+exclude = [
+    ".venv",
+    ".git",
+    "__pycache__",
+    "outputs",
+    "models",
+    ".ipynb_checkpoints",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
