@@ -1,8 +1,7 @@
 """Unit tests for PyTorch Autoencoder architecture."""
 
 import torch
-import torch.nn as nn
-import pytest
+from torch import nn
 
 from src.model import Autoencoder
 

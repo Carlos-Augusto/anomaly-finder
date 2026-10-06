@@ -1,13 +1,13 @@
 """Feature Preprocessing, Engineering, and Synthetic Data Generation for IAM Sessions."""
 
 import pickle
-from typing import Dict, List, Optional, Tuple, Union
+
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 # Raw feature names before transformation (plus routing flag is_privileged)
-RAW_FEATURE_NAMES: List[str] = [
+RAW_FEATURE_NAMES: list[str] = [
     "hour",
     "day_of_week",
     "geo_distance",
@@ -20,7 +20,7 @@ RAW_FEATURE_NAMES: List[str] = [
 ]
 
 # Engineered feature names (11 dimensions)
-ENGINEERED_FEATURE_NAMES: List[str] = [
+ENGINEERED_FEATURE_NAMES: list[str] = [
     "sin_hour",
     "cos_hour",
     "sin_day",
@@ -79,9 +79,9 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def preprocess_features(
     df: pd.DataFrame,
-    scaler: Optional[StandardScaler] = None,
+    scaler: StandardScaler | None = None,
     fit_scaler: bool = False,
-) -> Tuple[np.ndarray, StandardScaler]:
+) -> tuple[np.ndarray, StandardScaler]:
     """Engineers features and normalizes them using StandardScaler."""
     df_engineered = engineer_features(df)
 
@@ -95,7 +95,7 @@ def preprocess_features(
 
 
 def preprocess_single_session(
-    session: Dict[str, Union[float, int]],
+    session: dict[str, float | int],
     scaler: StandardScaler,
 ) -> np.ndarray:
     """Preprocesses a single session dictionary for inference.
@@ -141,7 +141,9 @@ def generate_synthetic_data(
     if not is_privileged:
         # Standard user normal distribution
         hour_norm = rng.normal(loc=13.0, scale=3.0, size=n_normal) % 24
-        day_norm = rng.choice([0, 1, 2, 3, 4], size=n_normal, p=[0.2, 0.2, 0.2, 0.2, 0.2])  # Mon-Fri
+        day_norm = rng.choice(
+            [0, 1, 2, 3, 4], size=n_normal, p=[0.2, 0.2, 0.2, 0.2, 0.2]
+        )  # Mon-Fri
         geo_norm = rng.exponential(scale=15.0, size=n_normal)  # mostly local < 50km
         duration_norm = rng.normal(loc=1800.0, scale=600.0, size=n_normal).clip(min=60)
         resources_norm = rng.poisson(lam=12, size=n_normal)
@@ -161,26 +163,34 @@ def generate_synthetic_data(
         concurrent_norm = rng.choice([1, 2, 3], size=n_normal, p=[0.75, 0.20, 0.05])
         actions_norm = rng.poisson(lam=150, size=n_normal)
 
-    df_normal = pd.DataFrame({
-        "hour": hour_norm,
-        "day_of_week": day_norm,
-        "geo_distance": geo_norm,
-        "session_duration": duration_norm,
-        "resource_access_count": resources_norm,
-        "failed_login_count": failed_logins_norm,
-        "data_transfer_mb": transfer_norm,
-        "concurrent_sessions": concurrent_norm,
-        "action_count": actions_norm,
-        "is_privileged": 1 if is_privileged else 0,
-        "is_anomaly": 0,
-    })
+    df_normal = pd.DataFrame(
+        {
+            "hour": hour_norm,
+            "day_of_week": day_norm,
+            "geo_distance": geo_norm,
+            "session_duration": duration_norm,
+            "resource_access_count": resources_norm,
+            "failed_login_count": failed_logins_norm,
+            "data_transfer_mb": transfer_norm,
+            "concurrent_sessions": concurrent_norm,
+            "action_count": actions_norm,
+            "is_privileged": 1 if is_privileged else 0,
+            "is_anomaly": 0,
+        }
+    )
 
     if n_anomalies == 0:
         return df_normal.sample(frac=1.0, random_state=seed).reset_index(drop=True)
 
     # 2. Generate Anomalous Sessions (Attacks / Insider Threat / Compromised Creds)
     anomaly_types = rng.choice(
-        ["impossible_travel", "brute_force", "data_exfiltration", "off_hours_spike", "mass_resource_enumeration"],
+        [
+            "impossible_travel",
+            "brute_force",
+            "data_exfiltration",
+            "off_hours_spike",
+            "mass_resource_enumeration",
+        ],
         size=n_anomalies,
     )
 
@@ -210,19 +220,21 @@ def generate_synthetic_data(
             resources_anom[i] = rng.integers(250, 1000)
             concurrent_anom[i] = rng.integers(5, 15)
 
-    df_anom = pd.DataFrame({
-        "hour": hour_anom,
-        "day_of_week": day_anom,
-        "geo_distance": geo_anom,
-        "session_duration": duration_anom,
-        "resource_access_count": resources_anom,
-        "failed_login_count": failed_logins_anom,
-        "data_transfer_mb": transfer_anom,
-        "concurrent_sessions": concurrent_anom,
-        "action_count": actions_anom,
-        "is_privileged": 1 if is_privileged else 0,
-        "is_anomaly": 1,
-    })
+    df_anom = pd.DataFrame(
+        {
+            "hour": hour_anom,
+            "day_of_week": day_anom,
+            "geo_distance": geo_anom,
+            "session_duration": duration_anom,
+            "resource_access_count": resources_anom,
+            "failed_login_count": failed_logins_anom,
+            "data_transfer_mb": transfer_anom,
+            "concurrent_sessions": concurrent_anom,
+            "action_count": actions_anom,
+            "is_privileged": 1 if is_privileged else 0,
+            "is_anomaly": 1,
+        }
+    )
 
     df_combined = pd.concat([df_normal, df_anom], ignore_index=True)
     return df_combined.sample(frac=1.0, random_state=seed).reset_index(drop=True)

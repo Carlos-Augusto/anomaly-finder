@@ -1,6 +1,7 @@
 """Main Orchestration Script for Unsupervised IAM Anomaly Detection System."""
 
 import os
+
 import numpy as np
 import pandas as pd
 
@@ -83,8 +84,12 @@ Artifacts:
     )
 
     # Generate mixed evaluation dataset
-    df_test_std = generate_synthetic_data(n_samples=500, is_privileged=False, anomaly_rate=0.10, seed=999)
-    df_test_priv = generate_synthetic_data(n_samples=500, is_privileged=True, anomaly_rate=0.10, seed=888)
+    df_test_std = generate_synthetic_data(
+        n_samples=500, is_privileged=False, anomaly_rate=0.10, seed=999
+    )
+    df_test_priv = generate_synthetic_data(
+        n_samples=500, is_privileged=True, anomaly_rate=0.10, seed=888
+    )
     df_test_all = pd.concat([df_test_std, df_test_priv], ignore_index=True)
 
     scored_df = detector.score_batch(df_test_all)
@@ -102,16 +107,20 @@ Artifacts:
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
 
-    print(f"\nEvaluation Results on Test Set (1000 sessions, 10% anomalies):")
+    print("\nEvaluation Results on Test Set (1000 sessions, 10% anomalies):")
     print(f"  - Precision : {precision * 100:.2f}%")
     print(f"  - Recall    : {recall * 100:.2f}%")
     print(f"  - F1-Score  : {f1 * 100:.2f}%")
-    print(f"  - Normal FP rate: {fp / (tn + fp) * 100:.2f}% (Aligned with ~1% 99th percentile design)")
+    print(
+        f"  - Normal FP rate: {fp / (tn + fp) * 100:.2f}% (Aligned with ~1% 99th percentile design)"
+    )
 
     # Save anomalies log
     anomalies_df = scored_df[scored_df["is_anomaly_pred"] == True]
     anomalies_df.to_csv("outputs/anomalies_log.csv", index=False)
-    print(f"[+] Saved detected anomalies log to outputs/anomalies_log.csv ({len(anomalies_df)} alerts)")
+    print(
+        f"[+] Saved detected anomalies log to outputs/anomalies_log.csv ({len(anomalies_df)} alerts)"
+    )
 
     print("\n[✓] Pipeline execution finished successfully.")
 

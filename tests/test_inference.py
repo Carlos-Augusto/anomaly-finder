@@ -1,15 +1,13 @@
 """Unit and integration tests for AnomalyDetector inference and explainability."""
 
 import os
+
 import numpy as np
-import pandas as pd
 import pytest
-import torch
 
 from export_onnx import export_model_to_onnx
 from src.inference import AnomalyDetector
-from src.model import Autoencoder
-from src.preprocess import generate_synthetic_data, preprocess_features, save_scaler
+from src.preprocess import generate_synthetic_data
 from src.train import run_training_pipeline
 
 

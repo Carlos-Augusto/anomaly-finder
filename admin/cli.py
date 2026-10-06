@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import sys
-from typing import Dict, Any
 
 # Ensure project root is on sys.path when invoked directly as a script
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -25,15 +24,27 @@ def parse_args():
     )
     parser.add_argument("--hour", type=float, default=14.0, help="Hour of the day (0-23)")
     parser.add_argument("--day", type=float, default=2.0, help="Day of the week (0=Mon, 6=Sun)")
-    parser.add_argument("--geo-distance", type=float, default=15.0, help="Geolocation distance in km")
-    parser.add_argument("--duration", type=float, default=1800.0, help="Session duration in seconds")
+    parser.add_argument(
+        "--geo-distance", type=float, default=15.0, help="Geolocation distance in km"
+    )
+    parser.add_argument(
+        "--duration", type=float, default=1800.0, help="Session duration in seconds"
+    )
     parser.add_argument("--resources", type=float, default=12.0, help="Resource access count")
-    parser.add_argument("--failed-logins", type=float, default=0.0, help="Failed login attempts count")
+    parser.add_argument(
+        "--failed-logins", type=float, default=0.0, help="Failed login attempts count"
+    )
     parser.add_argument("--data-transfer", type=float, default=15.0, help="Data transfer in MB")
-    parser.add_argument("--concurrent-sessions", type=float, default=1.0, help="Number of concurrent sessions")
+    parser.add_argument(
+        "--concurrent-sessions", type=float, default=1.0, help="Number of concurrent sessions"
+    )
     parser.add_argument("--actions", type=float, default=45.0, help="Action count during session")
-    parser.add_argument("--privileged", action="store_true", help="Flag indicating user is privileged/admin")
-    parser.add_argument("--use-onnx", action="store_true", help="Use ONNX runtime instead of PyTorch")
+    parser.add_argument(
+        "--privileged", action="store_true", help="Flag indicating user is privileged/admin"
+    )
+    parser.add_argument(
+        "--use-onnx", action="store_true", help="Use ONNX runtime instead of PyTorch"
+    )
     parser.add_argument("--json", action="store_true", help="Output results formatted as JSON")
     return parser.parse_args()
 
@@ -46,7 +57,9 @@ def run_cli():
         model_standard_path="models/model_standard.onnx" if args.use_onnx else MODEL_STANDARD_PT,
         scaler_standard_path=SCALER_STANDARD_PKL,
         threshold_standard=thresholds.get("threshold_standard", 0.5),
-        model_privileged_path="models/model_privileged.onnx" if args.use_onnx else MODEL_PRIVILEGED_PT,
+        model_privileged_path="models/model_privileged.onnx"
+        if args.use_onnx
+        else MODEL_PRIVILEGED_PT,
         scaler_privileged_path=SCALER_PRIVILEGED_PKL,
         threshold_privileged=thresholds.get("threshold_privileged", 0.5),
         use_onnx=args.use_onnx,
@@ -77,7 +90,9 @@ def run_cli():
     print(f"User Privilege Group  : {result['model_group'].upper()}")
     print(f"Reconstruction Error  : {result['reconstruction_error']:.6f}")
     print(f"Dynamic 99% Threshold : {result['threshold']:.6f}")
-    print(f"Anomaly Verdict       : {'🚨 ANOMALY DETECTED' if result['is_anomaly'] else '✅ NORMAL SESSION'}")
+    print(
+        f"Anomaly Verdict       : {'🚨 ANOMALY DETECTED' if result['is_anomaly'] else '✅ NORMAL SESSION'}"
+    )
     print("------------------------------------------")
     print("Per-Feature Reconstruction Error Breakdown (MDR Explainability):")
     for feature, error in result["feature_attribution"].items():

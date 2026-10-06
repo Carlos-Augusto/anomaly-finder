@@ -1,7 +1,7 @@
 """PyTorch Autoencoder Architecture for IAM Behavioral Anomaly Detection."""
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class Autoencoder(nn.Module):
@@ -18,7 +18,7 @@ class Autoencoder(nn.Module):
     """
 
     def __init__(self, input_dim: int = 11, latent_dim: int = 6, dropout_rate: float = 0.15):
-        super(Autoencoder, self).__init__()
+        super().__init__()
         self.input_dim = input_dim
         self.latent_dim = latent_dim
 

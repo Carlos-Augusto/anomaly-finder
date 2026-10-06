@@ -1,7 +1,8 @@
 """Inference Engine, Routing, and Per-Feature Anomaly Attribution."""
 
 import os
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import torch
@@ -10,7 +11,6 @@ from src.model import Autoencoder
 from src.preprocess import (
     ENGINEERED_FEATURE_NAMES,
     load_scaler,
-    preprocess_features,
     preprocess_single_session,
 )
 
@@ -30,8 +30,8 @@ class AnomalyDetector:
         model_standard_path: str = "models/model_standard.pt",
         scaler_standard_path: str = "models/scaler_standard.pkl",
         threshold_standard: float = 0.5,
-        model_privileged_path: Optional[str] = None,
-        scaler_privileged_path: Optional[str] = None,
+        model_privileged_path: str | None = None,
+        scaler_privileged_path: str | None = None,
         threshold_privileged: float = 0.5,
         use_onnx: bool = False,
     ):
@@ -96,9 +96,7 @@ class AnomalyDetector:
             else:
                 self.model_privileged = self.model_standard
 
-    def _predict_raw(
-        self, scaled_inputs: np.ndarray, is_privileged: bool = False
-    ) -> np.ndarray:
+    def _predict_raw(self, scaled_inputs: np.ndarray, is_privileged: bool = False) -> np.ndarray:
         """Runs model inference to reconstruct inputs."""
         if self.use_onnx:
             session = self.session_privileged if is_privileged else self.session_standard
@@ -116,8 +114,8 @@ class AnomalyDetector:
 
     def score_session(
         self,
-        session_data: Dict[str, Any],
-    ) -> Dict[str, Any]:
+        session_data: dict[str, Any],
+    ) -> dict[str, Any]:
         """Scores a single user session dictionary and returns anomaly verdict with explainability.
 
         Decision 6: Segregates based on `is_privileged`.
@@ -142,7 +140,7 @@ class AnomalyDetector:
         total_error = float(np.mean(per_feature_sq_err))
 
         # Explainability & Attribution
-        attributions: Dict[str, float] = {}
+        attributions: dict[str, float] = {}
         for name, err in zip(ENGINEERED_FEATURE_NAMES, per_feature_sq_err):
             attributions[name] = float(err)
 
@@ -174,12 +172,14 @@ class AnomalyDetector:
         for _, row in df.iterrows():
             session_dict = row.to_dict()
             score_res = self.score_session(session_dict)
-            results.append({
-                "is_anomaly_pred": score_res["is_anomaly"],
-                "reconstruction_error": score_res["reconstruction_error"],
-                "threshold": score_res["threshold"],
-                "top_signal": score_res["top_signal"],
-            })
+            results.append(
+                {
+                    "is_anomaly_pred": score_res["is_anomaly"],
+                    "reconstruction_error": score_res["reconstruction_error"],
+                    "threshold": score_res["threshold"],
+                    "top_signal": score_res["top_signal"],
+                }
+            )
 
         df_out = df.copy()
         res_df = pd.DataFrame(results, index=df.index)

@@ -1,7 +1,6 @@
 """Unit tests for FastAPI REST API endpoints."""
 
 from fastapi.testclient import TestClient
-import pytest
 
 from admin.api import app
 
@@ -87,6 +86,7 @@ def test_score_batch_sessions_api():
 
 def test_post_body_logging_disabled_by_default(caplog):
     import logging
+
     payload = {
         "hour": 10.0,
         "day_of_week": 1.0,
@@ -107,6 +107,7 @@ def test_post_body_logging_disabled_by_default(caplog):
 
 def test_post_body_logging_enabled(monkeypatch, caplog):
     import logging
+
     monkeypatch.setattr("admin.api.LOG_POST_BODY", True)
     payload = {
         "hour": 10.0,
@@ -123,4 +124,8 @@ def test_post_body_logging_enabled(monkeypatch, caplog):
     with caplog.at_level(logging.INFO, logger="admin.api"):
         response = client.post("/score", json=payload)
         assert response.status_code == 200
-        assert any("Incoming POST /score body:" in record.message and ('"hour": 10.0' in record.message or '"hour":10.0' in record.message) for record in caplog.records)
+        assert any(
+            "Incoming POST /score body:" in record.message
+            and ('"hour": 10.0' in record.message or '"hour":10.0' in record.message)
+            for record in caplog.records
+        )

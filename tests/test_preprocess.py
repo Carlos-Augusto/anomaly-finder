@@ -2,12 +2,10 @@
 
 import numpy as np
 import pandas as pd
-import pytest
 from sklearn.preprocessing import StandardScaler
 
 from src.preprocess import (
     ENGINEERED_FEATURE_NAMES,
-    RAW_FEATURE_NAMES,
     engineer_features,
     generate_synthetic_data,
     preprocess_features,
@@ -16,17 +14,19 @@ from src.preprocess import (
 
 
 def test_engineer_features_dimensions_and_columns():
-    df_raw = pd.DataFrame({
-        "hour": [0, 6, 12, 18, 23],
-        "day_of_week": [0, 1, 3, 5, 6],
-        "geo_distance": [0.0, 10.0, 100.0, 500.0, 1000.0],
-        "session_duration": [120, 600, 1800, 3600, 7200],
-        "resource_access_count": [1, 5, 12, 20, 50],
-        "failed_login_count": [0, 1, 0, 2, 5],
-        "data_transfer_mb": [1.5, 10.0, 50.0, 200.0, 1000.0],
-        "concurrent_sessions": [1, 1, 2, 2, 3],
-        "action_count": [5, 20, 50, 100, 300],
-    })
+    df_raw = pd.DataFrame(
+        {
+            "hour": [0, 6, 12, 18, 23],
+            "day_of_week": [0, 1, 3, 5, 6],
+            "geo_distance": [0.0, 10.0, 100.0, 500.0, 1000.0],
+            "session_duration": [120, 600, 1800, 3600, 7200],
+            "resource_access_count": [1, 5, 12, 20, 50],
+            "failed_login_count": [0, 1, 0, 2, 5],
+            "data_transfer_mb": [1.5, 10.0, 50.0, 200.0, 1000.0],
+            "concurrent_sessions": [1, 1, 2, 2, 3],
+            "action_count": [5, 20, 50, 100, 300],
+        }
+    )
 
     df_eng = engineer_features(df_raw)
 

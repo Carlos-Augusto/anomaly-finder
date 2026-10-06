@@ -1,16 +1,15 @@
 """Training Pipeline and Dynamic Threshold Calibration."""
 
 import os
-from typing import Dict, List, Optional, Tuple
+
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from src.model import Autoencoder
 from src.preprocess import (
-    ENGINEERED_FEATURE_NAMES,
     generate_synthetic_data,
     preprocess_features,
     save_scaler,
@@ -21,7 +20,7 @@ def compute_reconstruction_errors(
     model: Autoencoder,
     data_tensor: torch.Tensor,
     device: torch.device = torch.device("cpu"),
-) -> Tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray]:
     """Computes sample MSE loss and per-feature squared reconstruction errors.
 
     Returns:
@@ -54,9 +53,9 @@ def train_autoencoder(
     batch_size: int = 64,
     learning_rate: float = 0.001,
     weight_decay: float = 1e-5,
-    device: Optional[torch.device] = None,
+    device: torch.device | None = None,
     seed: int = 42,
-) -> Tuple[Autoencoder, Dict[str, List[float]], float]:
+) -> tuple[Autoencoder, dict[str, list[float]], float]:
     """Trains the Autoencoder model using a manual PyTorch training loop."""
     if device is None:
         device = torch.device("cpu")
@@ -83,7 +82,7 @@ def train_autoencoder(
         weight_decay=weight_decay,
     )
 
-    history: Dict[str, List[float]] = {"train_loss": [], "val_loss": []}
+    history: dict[str, list[float]] = {"train_loss": [], "val_loss": []}
 
     for epoch in range(epochs):
         model.train()
@@ -116,8 +115,8 @@ def train_autoencoder(
 
 
 def plot_loss_curves(
-    standard_history: Dict[str, List[float]],
-    privileged_history: Optional[Dict[str, List[float]]] = None,
+    standard_history: dict[str, list[float]],
+    privileged_history: dict[str, list[float]] | None = None,
     save_path: str = "outputs/loss_curves.png",
 ) -> None:
     """Plots and saves training and validation loss curves."""
@@ -140,7 +139,9 @@ def plot_loss_curves(
 
     if privileged_history:
         ax_priv.plot(privileged_history["train_loss"], label="Train Loss", color="tab:green")
-        ax_priv.plot(privileged_history["val_loss"], label="Val Loss", color="tab:red", linestyle="--")
+        ax_priv.plot(
+            privileged_history["val_loss"], label="Val Loss", color="tab:red", linestyle="--"
+        )
         ax_priv.set_title("Privileged User Model Loss Curve")
         ax_priv.set_xlabel("Epoch")
         ax_priv.set_ylabel("MSE Loss")
@@ -158,7 +159,7 @@ def run_training_pipeline(
     output_dir: str = "outputs",
     epochs: int = 40,
     n_samples: int = 6000,
-) -> Tuple[Autoencoder, float, Dict[str, List[float]]]:
+) -> tuple[Autoencoder, float, dict[str, list[float]]]:
     """Full workflow to generate data, train model, save scaler and model weights."""
     os.makedirs(model_dir, exist_ok=True)
     os.makedirs(output_dir, exist_ok=True)
@@ -167,8 +168,12 @@ def run_training_pipeline(
     print(f"[*] Training {group_name.capitalize()} User Anomaly Autoencoder...")
 
     # Generate 100% normal data for unsupervised training and validation
-    df_train_raw = generate_synthetic_data(n_samples=n_samples, is_privileged=is_privileged, anomaly_rate=0.0, seed=42)
-    df_val_raw = generate_synthetic_data(n_samples=int(n_samples * 0.25), is_privileged=is_privileged, anomaly_rate=0.0, seed=101)
+    df_train_raw = generate_synthetic_data(
+        n_samples=n_samples, is_privileged=is_privileged, anomaly_rate=0.0, seed=42
+    )
+    df_val_raw = generate_synthetic_data(
+        n_samples=int(n_samples * 0.25), is_privileged=is_privileged, anomaly_rate=0.0, seed=101
+    )
 
     # Preprocess & scale
     train_scaled, scaler = preprocess_features(df_train_raw, fit_scaler=True)

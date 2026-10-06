@@ -2,7 +2,6 @@
 
 import json
 import os
-from typing import Dict, Any
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.getenv("MODELS_DIR", os.path.join(BASE_DIR, "models"))
@@ -10,18 +9,28 @@ OUTPUTS_DIR = os.getenv("OUTPUTS_DIR", os.path.join(BASE_DIR, "outputs"))
 
 # Model and Scaler paths
 MODEL_STANDARD_PT = os.getenv("MODEL_STANDARD_PT", os.path.join(MODELS_DIR, "model_standard.pt"))
-MODEL_PRIVILEGED_PT = os.getenv("MODEL_PRIVILEGED_PT", os.path.join(MODELS_DIR, "model_privileged.pt"))
+MODEL_PRIVILEGED_PT = os.getenv(
+    "MODEL_PRIVILEGED_PT", os.path.join(MODELS_DIR, "model_privileged.pt")
+)
 
-MODEL_STANDARD_ONNX = os.getenv("MODEL_STANDARD_ONNX", os.path.join(MODELS_DIR, "model_standard.onnx"))
-MODEL_PRIVILEGED_ONNX = os.getenv("MODEL_PRIVILEGED_ONNX", os.path.join(MODELS_DIR, "model_privileged.onnx"))
+MODEL_STANDARD_ONNX = os.getenv(
+    "MODEL_STANDARD_ONNX", os.path.join(MODELS_DIR, "model_standard.onnx")
+)
+MODEL_PRIVILEGED_ONNX = os.getenv(
+    "MODEL_PRIVILEGED_ONNX", os.path.join(MODELS_DIR, "model_privileged.onnx")
+)
 
-SCALER_STANDARD_PKL = os.getenv("SCALER_STANDARD_PKL", os.path.join(MODELS_DIR, "scaler_standard.pkl"))
-SCALER_PRIVILEGED_PKL = os.getenv("SCALER_PRIVILEGED_PKL", os.path.join(MODELS_DIR, "scaler_privileged.pkl"))
+SCALER_STANDARD_PKL = os.getenv(
+    "SCALER_STANDARD_PKL", os.path.join(MODELS_DIR, "scaler_standard.pkl")
+)
+SCALER_PRIVILEGED_PKL = os.getenv(
+    "SCALER_PRIVILEGED_PKL", os.path.join(MODELS_DIR, "scaler_privileged.pkl")
+)
 
 CONFIG_FILE = os.path.join(MODELS_DIR, "thresholds.json")
 
 
-def get_default_thresholds() -> Dict[str, float]:
+def get_default_thresholds() -> dict[str, float]:
     """Loads calibrated thresholds from config file or returns fallback defaults."""
     if os.path.exists(CONFIG_FILE):
         try:
