@@ -2,7 +2,6 @@
 
 import json
 import os
-from typing import Dict
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.getenv("MODELS_DIR", os.path.join(BASE_DIR, "models"))
@@ -31,7 +30,7 @@ SCALER_PRIVILEGED_PKL = os.getenv(
 CONFIG_FILE = os.path.join(MODELS_DIR, "thresholds.json")
 
 
-def get_default_thresholds() -> Dict[str, float]:
+def get_default_thresholds() -> dict[str, float]:
     """Loads calibrated thresholds from config file or returns fallback defaults."""
     if os.path.exists(CONFIG_FILE):
         try:

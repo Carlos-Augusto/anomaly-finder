@@ -2,7 +2,7 @@
 
 import logging
 import os
-from typing import Dict, List, Optional
+
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
@@ -47,7 +47,7 @@ async def log_post_body(request: Request, call_next):
 
 
 # Global detector instance
-_detector: Optional[AnomalyDetector] = None
+_detector: AnomalyDetector | None = None
 
 
 def get_detector() -> AnomalyDetector:
@@ -89,7 +89,7 @@ class SessionSchema(BaseModel):
 
 
 class BatchSessionSchema(BaseModel):
-    sessions: List[SessionSchema]
+    sessions: list[SessionSchema]
 
 
 class AnomalyResponse(BaseModel):
@@ -99,7 +99,7 @@ class AnomalyResponse(BaseModel):
     model_group: str
     top_signal: str
     top_signal_error: float
-    feature_attribution: Dict[str, float]
+    feature_attribution: dict[str, float]
 
 
 @app.get("/health")
@@ -128,7 +128,7 @@ def score_single(session: SessionSchema):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/score/batch", response_model=List[AnomalyResponse])
+@app.post("/score/batch", response_model=list[AnomalyResponse])
 def score_batch(batch: BatchSessionSchema):
     try:
         detector = get_detector()

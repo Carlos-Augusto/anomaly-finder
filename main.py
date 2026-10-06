@@ -1,6 +1,7 @@
 """Main Orchestration Script for Unsupervised IAM Anomaly Detection System."""
 
 import os
+
 import numpy as np
 import pandas as pd
 
@@ -106,7 +107,7 @@ Artifacts:
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
 
-    print(f"\nEvaluation Results on Test Set (1000 sessions, 10% anomalies):")
+    print("\nEvaluation Results on Test Set (1000 sessions, 10% anomalies):")
     print(f"  - Precision : {precision * 100:.2f}%")
     print(f"  - Recall    : {recall * 100:.2f}%")
     print(f"  - F1-Score  : {f1 * 100:.2f}%")

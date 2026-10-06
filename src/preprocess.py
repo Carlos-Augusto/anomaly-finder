@@ -1,13 +1,13 @@
 """Feature Preprocessing, Engineering, and Synthetic Data Generation for IAM Sessions."""
 
 import pickle
-from typing import Dict, List, Optional, Tuple, Union
+
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 # Raw feature names before transformation (plus routing flag is_privileged)
-RAW_FEATURE_NAMES: List[str] = [
+RAW_FEATURE_NAMES: list[str] = [
     "hour",
     "day_of_week",
     "geo_distance",
@@ -20,7 +20,7 @@ RAW_FEATURE_NAMES: List[str] = [
 ]
 
 # Engineered feature names (11 dimensions)
-ENGINEERED_FEATURE_NAMES: List[str] = [
+ENGINEERED_FEATURE_NAMES: list[str] = [
     "sin_hour",
     "cos_hour",
     "sin_day",
@@ -79,9 +79,9 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def preprocess_features(
     df: pd.DataFrame,
-    scaler: Optional[StandardScaler] = None,
+    scaler: StandardScaler | None = None,
     fit_scaler: bool = False,
-) -> Tuple[np.ndarray, StandardScaler]:
+) -> tuple[np.ndarray, StandardScaler]:
     """Engineers features and normalizes them using StandardScaler."""
     df_engineered = engineer_features(df)
 
@@ -95,7 +95,7 @@ def preprocess_features(
 
 
 def preprocess_single_session(
-    session: Dict[str, Union[float, int]],
+    session: dict[str, float | int],
     scaler: StandardScaler,
 ) -> np.ndarray:
     """Preprocesses a single session dictionary for inference.

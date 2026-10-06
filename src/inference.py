@@ -1,7 +1,8 @@
 """Inference Engine, Routing, and Per-Feature Anomaly Attribution."""
 
 import os
-from typing import Any, Dict, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import torch
@@ -29,8 +30,8 @@ class AnomalyDetector:
         model_standard_path: str = "models/model_standard.pt",
         scaler_standard_path: str = "models/scaler_standard.pkl",
         threshold_standard: float = 0.5,
-        model_privileged_path: Optional[str] = None,
-        scaler_privileged_path: Optional[str] = None,
+        model_privileged_path: str | None = None,
+        scaler_privileged_path: str | None = None,
         threshold_privileged: float = 0.5,
         use_onnx: bool = False,
     ):
@@ -113,8 +114,8 @@ class AnomalyDetector:
 
     def score_session(
         self,
-        session_data: Dict[str, Any],
-    ) -> Dict[str, Any]:
+        session_data: dict[str, Any],
+    ) -> dict[str, Any]:
         """Scores a single user session dictionary and returns anomaly verdict with explainability.
 
         Decision 6: Segregates based on `is_privileged`.
@@ -139,7 +140,7 @@ class AnomalyDetector:
         total_error = float(np.mean(per_feature_sq_err))
 
         # Explainability & Attribution
-        attributions: Dict[str, float] = {}
+        attributions: dict[str, float] = {}
         for name, err in zip(ENGINEERED_FEATURE_NAMES, per_feature_sq_err):
             attributions[name] = float(err)
 
