@@ -95,7 +95,7 @@ ruff format .
 ruff format --check .
 ```
 
- ## 7. Linting
+## 7. Linting
 
 ```bash
 # Lint all files

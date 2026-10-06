@@ -153,8 +153,12 @@ Scores a batch of IAM sessions concurrently, returning anomaly decisions and per
 ```json
 {
   "sessions": [
-    { /* SessionSchema */ },
-    { /* SessionSchema */ }
+    {
+      /* SessionSchema */
+    },
+    {
+      /* SessionSchema */
+    }
   ]
 }
 ```
