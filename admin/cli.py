@@ -2,8 +2,12 @@
 
 import argparse
 import json
+import os
 import sys
 from typing import Dict, Any
+
+# Ensure project root is on sys.path when invoked directly as a script
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from admin.config import (
     MODEL_PRIVILEGED_PT,
