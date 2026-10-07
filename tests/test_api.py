@@ -44,6 +44,7 @@ def test_score_single_session_api():
     assert "reconstruction_error" in data
     assert "threshold" in data
     assert data["model_group"] == "standard"
+    assert data["is_anomaly"] is False
     assert "feature_attribution" in data
     assert len(data["feature_attribution"]) == 11
 
@@ -80,6 +81,7 @@ def test_score_batch_sessions_api():
     data = response.json()
     assert len(data) == 2
     assert data[0]["model_group"] == "standard"
+    assert data[0]["is_anomaly"] is False
     assert data[1]["model_group"] == "privileged"
     assert data[1]["is_anomaly"] is True
 
