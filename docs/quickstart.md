@@ -18,7 +18,7 @@ export PYTHONPATH=.
 
 ---
 
-## 2. Run Full Training & Evaluation Pipeline
+## 2. Run Full Training
 
 Execute the end-to-end orchestration pipeline to generate synthetic normal/anomalous session baselines, train the
 standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
@@ -79,6 +79,10 @@ endpoints.
 
 ```bash
 pytest tests/
+
+pytest --cov-report=html
+
+pytest --cov-report=xml
 ```
 
 ---
