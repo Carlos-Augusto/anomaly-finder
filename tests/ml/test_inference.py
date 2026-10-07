@@ -5,10 +5,10 @@ import os
 import numpy as np
 import pytest
 
-from export_onnx import export_model_to_onnx
-from src.inference import AnomalyDetector
-from src.preprocess import generate_synthetic_data
-from src.train import run_training_pipeline
+from anomaly_finder.ml.inference import AnomalyDetector
+from anomaly_finder.ml.preprocess import generate_synthetic_data
+from anomaly_finder.ml.train import run_training_pipeline
+from scripts.export_onnx import export_model_to_onnx
 
 
 @pytest.fixture(scope="module")

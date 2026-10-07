@@ -3,13 +3,13 @@
 import json
 import sys
 
-from admin.cli import run_cli
+from anomaly_finder.cli.cli import run_cli
 
 
 def test_cli_normal_session(monkeypatch, capsys):
     """Test CLI for normal standard user session with text output."""
     args = [
-        "admin/cli.py",
+        "src/anomaly_finder/cli/cli.py",
         "--hour",
         "14",
         "--day",
@@ -39,7 +39,7 @@ def test_cli_normal_session(monkeypatch, capsys):
 def test_cli_privileged_anomaly_session(monkeypatch, capsys):
     """Test CLI for privileged anomaly session with text output."""
     args = [
-        "admin/cli.py",
+        "src/anomaly_finder/cli/cli.py",
         "--privileged",
         "--hour",
         "3",
@@ -69,7 +69,7 @@ def test_cli_json_output(monkeypatch, capsys):
     """Test CLI JSON output format for both normal and anomaly sessions."""
     # Test normal session JSON output
     normal_args = [
-        "admin/cli.py",
+        "src/anomaly_finder/cli/cli.py",
         "--hour",
         "14",
         "--day",
@@ -103,7 +103,7 @@ def test_cli_json_output(monkeypatch, capsys):
 
     # Test privileged anomaly session JSON output
     anomaly_args = [
-        "admin/cli.py",
+        "src/anomaly_finder/cli/cli.py",
         "--privileged",
         "--hour",
         "3",

@@ -160,11 +160,11 @@ attribution empowers security operations teams to triage incidents in seconds wi
 To deliver maximum practical utility, the system is designed for low friction across the enterprise software stack:
 
 - **PyTorch Training & Verification:** Fully auditable, scriptable training loops with neuron stability safeguards and
-  gradient tracking (`src/train.py`, `train_privileged.py`).
-- **ONNX Runtime Export:** Models export seamlessly to `.onnx` graphs (`export_onnx.py`), enabling JVM microservices and
+  gradient tracking (`src/anomaly_finder/ml/train.py`, `scripts/train_privileged.py`).
+- **ONNX Runtime Export:** Models export seamlessly to `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM microservices and
   Keycloak event listeners to execute inference in sub-100ms windows without requiring dedicated GPU infrastructure.
-- **FastAPI REST Service & Admin CLI:** Provides endpoints (`/predict`, `/health`, `/thresholds`) and terminal
-  inspection utilities (`admin/cli.py`) for live scoring, automated validation, and continuous auditing.
+- **FastAPI REST Service & Admin CLI:** Provides endpoints (`/score`, `/health`, `/thresholds`) and terminal
+  inspection utilities (`src/anomaly_finder/cli/cli.py`) for live scoring, automated validation, and continuous auditing.
 
 ---
 

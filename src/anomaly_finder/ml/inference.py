@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from src.model import Autoencoder
-from src.preprocess import (
+from anomaly_finder.ml.model import Autoencoder
+from anomaly_finder.ml.preprocess import (
     ENGINEERED_FEATURE_NAMES,
     load_scaler,
     preprocess_single_session,

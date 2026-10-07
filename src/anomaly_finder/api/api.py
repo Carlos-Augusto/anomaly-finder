@@ -6,7 +6,7 @@ import os
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from admin.config import (
+from anomaly_finder.config import (
     MODEL_PRIVILEGED_ONNX,
     MODEL_PRIVILEGED_PT,
     MODEL_STANDARD_ONNX,
@@ -15,9 +15,9 @@ from admin.config import (
     SCALER_STANDARD_PKL,
     get_default_thresholds,
 )
-from src.inference import AnomalyDetector
+from anomaly_finder.ml.inference import AnomalyDetector
 
-logger = logging.getLogger("admin.api")
+logger = logging.getLogger("anomaly_finder.api")
 logging.basicConfig(level=logging.INFO)
 
 LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in (

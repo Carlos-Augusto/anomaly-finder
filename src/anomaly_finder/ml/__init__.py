@@ -1,8 +1,8 @@
-"""Anomaly Detection System for IAM User Behavioral Analysis."""
+"""Machine learning models, preprocessing, training, and inference."""
 
-from src.inference import AnomalyDetector
-from src.model import Autoencoder
-from src.preprocess import (
+from anomaly_finder.ml.inference import AnomalyDetector
+from anomaly_finder.ml.model import Autoencoder
+from anomaly_finder.ml.preprocess import (
     ENGINEERED_FEATURE_NAMES,
     RAW_FEATURE_NAMES,
     generate_synthetic_data,

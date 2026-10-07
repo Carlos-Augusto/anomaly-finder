@@ -27,10 +27,10 @@ fidelity, and wastes computational resources.
 
 ## 2. Key Mechanisms Preventing Dying Neurons in This System
 
-In this architecture (`src/model.py`, `src/preprocess.py`, `src/train.py`), multiple complementary design choices work
+In this architecture (`src/anomaly_finder/ml/model.py`, `src/anomaly_finder/ml/preprocess.py`, `src/anomaly_finder/ml/train.py`), multiple complementary design choices work
 together to ensure persistent neuron viability and gradient flow.
 
-### 2.1. Feature Normalization & Preprocessing Pipeline (`src/preprocess.py`)
+### 2.1. Feature Normalization & Preprocessing Pipeline (`src/anomaly_finder/ml/preprocess.py`)
 
 - **`StandardScaler` Normalization:** All 11 model inputs are standardized to zero mean $(\mu = 0)$ and unit
   variance $(\sigma = 1)$. This eliminates scale disparities across disparate telemetry features (e.g., raw session
@@ -44,7 +44,7 @@ together to ensure persistent neuron viability and gradient flow.
 
 ### 2.2. Batch Normalization Layer (`nn.BatchNorm1d`)
 
-- In `src/model.py`, the entry dense layer includes Batch Normalization immediately following the first linear
+- In `src/anomaly_finder/ml/model.py`, the entry dense layer includes Batch Normalization immediately following the first linear
   transformation and activation:
   ```python
   self.encoder = nn.Sequential(
@@ -62,7 +62,7 @@ together to ensure persistent neuron viability and gradient flow.
   distributions prevents systematic negative drift and guarantees that a stable portion of inputs remains in the active
   positive regime $(z > 0)$.
 
-### 2.3. Adaptive Optimization & Controlled Learning Rate (`src/train.py`)
+### 2.3. Adaptive Optimization & Controlled Learning Rate (`src/anomaly_finder/ml/train.py`)
 
 - **Adam Optimizer (`torch.optim.Adam`):** Adaptive moment estimation scales updates by tracking exponential moving
   averages of past gradients ($m_t$) and squared gradients ($v_t$). This individual parameter scaling dampens sudden
@@ -100,10 +100,10 @@ the latent bottleneck and encoder layers.
 
 ## 3. Summary of System Safeguards
 
-| Component               | Safeguard Mechanism                                   | Direct Benefit on Neuron Viability                                        |
-|:------------------------|:------------------------------------------------------|:--------------------------------------------------------------------------|
-| **`src/preprocess.py`** | `StandardScaler`, `log1p`, cyclic sine/cosine         | Bounds input domain, prevents outlier-induced negative bias drift         |
-| **`src/model.py`**      | `BatchNorm1d(32)`                                     | Dynamically re-centers hidden layer distribution around zero              |
-| **`src/model.py`**      | Linear output activation                              | Eliminates saturation; preserves full gradient flow back through network  |
-| **`src/train.py`**      | Adam optimizer $(\text{lr}=10^{-3}, \lambda=10^{-5})$ | Dampens gradient spikes; prevents overshoot into permanently negative $z$ |
+| Component                                    | Safeguard Mechanism                                   | Direct Benefit on Neuron Viability                                        |
+|:---------------------------------------------|:------------------------------------------------------|:--------------------------------------------------------------------------|
+| **`src/anomaly_finder/ml/preprocess.py`**    | `StandardScaler`, `log1p`, cyclic sine/cosine         | Bounds input domain, prevents outlier-induced negative bias drift         |
+| **`src/anomaly_finder/ml/model.py`**         | `BatchNorm1d(32)`                                     | Dynamically re-centers hidden layer distribution around zero              |
+| **`src/anomaly_finder/ml/model.py`**         | Linear output activation                              | Eliminates saturation; preserves full gradient flow back through network  |
+| **`src/anomaly_finder/ml/train.py`**         | Adam optimizer $(\text{lr}=10^{-3}, \lambda=10^{-5})$ | Dampens gradient spikes; prevents overshoot into permanently negative $z$ |
 | **PyTorch Core**        | Kaiming uniform initialization                        | Balances initial variance to avoid premature zero-gradient states         |

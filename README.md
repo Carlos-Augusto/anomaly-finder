@@ -41,13 +41,13 @@ Comprehensive documentation is organized in the [`docs/`](docs/) directory:
 
 ## Project Layout
 
-- `src/` — Core autoencoder architecture, preprocessing pipeline, training routines, and inference engine.
-- `admin/` — Admin CLI tool and FastAPI REST microservice (`/predict`, `/health`, `/thresholds`).
+- `src/anomaly_finder/` — Core package containing `ml/` (autoencoder, preprocessing, training, inference), `api/` (FastAPI REST service), `cli/` (Admin CLI tool), and `config.py` (shared configuration).
+- `scripts/` — Operational and one-off execution tasks (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
 - `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
 - `notebooks/` — Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
 - `outputs/` — Generated training loss curves, threshold calibration reports, and audit logs.
 - `docs/` — System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
-- `tests/` — Pytest unit and integration test suite.
+- `tests/` — Pytest unit and integration test suite organized in `tests/ml/`, `tests/api/`, and `tests/cli/`.
 
 > For the complete annotated file-by-file breakdown, see
 >
