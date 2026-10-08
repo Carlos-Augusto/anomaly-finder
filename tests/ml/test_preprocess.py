@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-from src.preprocess import (
+from anomaly_finder.ml.preprocess import (
     ENGINEERED_FEATURE_NAMES,
     engineer_features,
     generate_synthetic_data,

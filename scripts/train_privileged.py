@@ -1,7 +1,7 @@
 """Dedicated Training Script for Privileged Admin Autoencoder (Decision 6)."""
 
-from admin.config import get_default_thresholds, save_thresholds
-from src.train import run_training_pipeline
+from anomaly_finder.config import get_default_thresholds, save_thresholds
+from anomaly_finder.ml.train import run_training_pipeline
 
 
 def main():

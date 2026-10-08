@@ -3,7 +3,7 @@
 import torch
 from torch import nn
 
-from src.model import Autoencoder
+from anomaly_finder.ml.model import Autoencoder
 
 
 def test_autoencoder_layer_dimensions_and_structure():

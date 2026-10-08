@@ -41,7 +41,7 @@ We establish a standardized two-tier feature architecture: **Tier 1 (Raw Telemet
 
 ### 2. Feature Engineering & Transformations
 
-Raw features are transformed deterministically via `src/preprocess.py:engineer_features`:
+Raw features are transformed deterministically via `src/anomaly_finder/ml/preprocess.py:engineer_features`:
 
 > **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because
 > GitHub renders underscores (`_`) within `\text{}` incorrectly or complains about them.
@@ -120,8 +120,8 @@ The feature with the highest reconstruction error is reported as `top_signal` to
 
 ### Positive
 
-- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`admin/cli.py`), REST API
-  (`admin/api.py`), preprocessing (`src/preprocess.py`), and inference engine (`src/inference.py`).
+- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`src/anomaly_finder/cli/cli.py`), REST API
+  (`src/anomaly_finder/api/api.py`), preprocessing (`src/anomaly_finder/ml/preprocess.py`), and inference engine (`src/anomaly_finder/ml/inference.py`).
 - **Regulatory Alignment:** Satisfies MDR and audit compliance by formally documenting all analyzed behavioral
   indicators and their mathematical transformations.
 - **Model Stability:** Guarantees zero gradient explosion from unscaled inputs or cyclic boundary artifacts.

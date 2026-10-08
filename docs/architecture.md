@@ -125,19 +125,28 @@ Authoritative decisions, rationales, rejected alternatives, and trade-offs are f
 anomaly-finder/
 │
 ├── src/
-│   ├── __init__.py
-│   ├── model.py              # Autoencoder class definition (32->16->6->16->32)
-│   ├── preprocess.py         # Feature engineering (cyclic encoding, log transform, scaling)
-│   ├── train.py              # PyTorch training loop & statistical threshold calibration
-│   └── inference.py          # Multi-model inference, group routing & per-feature attribution
+│   └── anomaly_finder/
+│       ├── __init__.py                # Package exports
+│       ├── config.py                  # Model paths, thresholds, and environment configuration
+│       ├── ml/                        # Core ML algorithms, models, and transforms
+│       │   ├── __init__.py
+│       │   ├── model.py               # Autoencoder class definition (32->16->6->16->32)
+│       │   ├── preprocess.py          # Feature engineering (cyclic encoding, log transform, scaling)
+│       │   ├── train.py               # PyTorch training loop & statistical threshold calibration
+│       │   └── inference.py           # Multi-model inference, group routing & per-feature attribution
+│       ├── api/                       # REST API service layer
+│       │   ├── __init__.py
+│       │   └── api.py                 # FastAPI REST microservice with ONNX/PyTorch execution
+│       └── cli/                       # Admin CLI layer
+│           ├── __init__.py
+│           └── cli.py                 # Admin CLI utility for single-session scoring & JSON output
 │
-├── admin/
-│   ├── __init__.py
-│   ├── cli.py                # Admin CLI utility for single-session scoring & JSON output
-│   ├── api.py                # FastAPI REST microservice with ONNX/PyTorch execution
-│   └── config.py             # Model paths, thresholds, and environment configuration
+├── scripts/                           # Ops and training execution scripts
+│   ├── train_model.py                 # Full end-to-end pipeline orchestrator
+│   ├── train_privileged.py            # Dedicated privileged model training script
+│   └── export_onnx.py                 # ONNX export utility for JVM deployment
 │
-├── models/                   # Serialized model weights, ONNX graphs, and scalers
+├── models/                            # Serialized model weights, ONNX graphs, and scalers
 │   ├── model_standard.pt
 │   ├── model_privileged.pt
 │   ├── model_standard.onnx
@@ -146,17 +155,17 @@ anomaly-finder/
 │   ├── scaler_privileged.pkl
 │   └── thresholds.json
 │
-├── notebooks/                # Interactive Jupyter notebooks for analysis and visualization
-│   ├── 01_exploration.ipynb  # EDA & cyclical feature engineering walkthrough
-│   ├── 02_training.ipynb     # Autoencoder training & threshold tuning
-│   └── 03_dashboard.ipynb    # Interactive scoring dashboard & attribution visualization
+├── notebooks/                         # Interactive Jupyter notebooks for analysis and visualization
+│   ├── 01_exploration.ipynb           # EDA & cyclical feature engineering walkthrough
+│   ├── 02_training.ipynb              # Autoencoder training & threshold tuning
+│   └── 03_dashboard.ipynb             # Interactive scoring dashboard & attribution visualization
 │
-├── outputs/                  # Evaluation artifacts, plots, and logs
+├── outputs/                           # Evaluation artifacts, plots, and logs
 │   ├── loss_curves.png
 │   ├── threshold_report.txt
 │   └── anomalies_log.csv
 │
-├── docs/                     # System documentation & architectural records
+├── docs/                              # System documentation & architectural records
 │   ├── adr/
 │   │   ├── ADR-000-Python-Stack.md        # Technology platform & library selection
 │   │   ├── ADR-001-009.md                 # Core autoencoder & deployment decision records
@@ -166,20 +175,22 @@ anomaly-finder/
 │   ├── concepts/
 │   │   ├── dying-relu-prevention.md       # Technical analysis of ReLU gradient flow & neuron stability
 │   │   └── feature-engineering-and-standardization.md # Cyclic encoding, log transform & standardization guide
-│   ├── architecture.md       # High-level architecture guide, topology & decision matrix
-│   ├── quickstart.md         # Installation, training, CLI, API & testing guide
-│   ├── api.md                # REST API endpoints & schema documentation
-│   └── cli.md                # Admin CLI reference & usage examples
+│   ├── architecture.md                # High-level architecture guide, topology & decision matrix
+│   ├── quickstart.md                  # Installation, training, CLI, API & testing guide
+│   ├── api.md                         # REST API endpoints & schema documentation
+│   └── cli.md                         # Admin CLI reference & usage examples
 │
-├── tests/                    # Unit and integration test suite
-│   ├── test_preprocess.py
-│   ├── test_model.py
-│   ├── test_inference.py
-│   └── test_api.py
+├── tests/                             # Layered unit and integration test suite
+│   ├── ml/
+│   │   ├── test_model.py
+│   │   ├── test_preprocess.py
+│   │   └── test_inference.py
+│   ├── api/
+│   │   └── test_api.py
+│   └── cli/
+│       └── test_cli.py
 │
-├── main.py                   # Full end-to-end pipeline orchestrator
-├── train_privileged.py       # Dedicated privileged model training script
-├── export_onnx.py            # ONNX export utility for JVM deployment
-├── requirements.txt          # Pinned dependency manifest
-└── README.md                 # Project introduction and quick reference
+├── pyproject.toml                     # Python project and pytest/coverage config
+├── requirements.txt                   # Pinned dependency manifest
+└── README.md                          # Project introduction and quick reference
 ```

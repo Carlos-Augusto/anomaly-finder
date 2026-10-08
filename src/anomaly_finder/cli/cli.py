@@ -5,17 +5,17 @@ import json
 import os
 import sys
 
-# Ensure project root is on sys.path when invoked directly as a script
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Ensure src directory is on sys.path when invoked directly as a script
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from admin.config import (
+from anomaly_finder.config import (
     MODEL_PRIVILEGED_PT,
     MODEL_STANDARD_PT,
     SCALER_PRIVILEGED_PKL,
     SCALER_STANDARD_PKL,
     get_default_thresholds,
 )
-from src.inference import AnomalyDetector
+from anomaly_finder.ml.inference import AnomalyDetector
 
 
 def parse_args():

@@ -8,8 +8,8 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from src.model import Autoencoder
-from src.preprocess import (
+from anomaly_finder.ml.model import Autoencoder
+from anomaly_finder.ml.preprocess import (
     generate_synthetic_data,
     preprocess_features,
     save_scaler,
