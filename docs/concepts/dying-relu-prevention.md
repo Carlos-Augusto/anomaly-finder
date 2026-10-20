@@ -27,7 +27,8 @@ fidelity, and wastes computational resources.
 
 ## 2. Key Mechanisms Preventing Dying Neurons in This System
 
-In this architecture (`src/anomaly_finder/ml/model.py`, `src/anomaly_finder/ml/preprocess.py`, `src/anomaly_finder/ml/train.py`), multiple complementary design choices work
+In this architecture (`src/anomaly_finder/ml/model.py`, `src/anomaly_finder/ml/preprocess.py`,
+`src/anomaly_finder/ml/train.py`), multiple complementary design choices work
 together to ensure persistent neuron viability and gradient flow.
 
 ### 2.1. Feature Normalization & Preprocessing Pipeline (`src/anomaly_finder/ml/preprocess.py`)
@@ -44,7 +45,8 @@ together to ensure persistent neuron viability and gradient flow.
 
 ### 2.2. Batch Normalization Layer (`nn.BatchNorm1d`)
 
-- In `src/anomaly_finder/ml/model.py`, the entry dense layer includes Batch Normalization immediately following the first linear
+- In `src/anomaly_finder/ml/model.py`, the entry dense layer includes Batch Normalization immediately following the
+  first linear
   transformation and activation:
   ```python
   self.encoder = nn.Sequential(
@@ -100,10 +102,10 @@ the latent bottleneck and encoder layers.
 
 ## 3. Summary of System Safeguards
 
-| Component                                    | Safeguard Mechanism                                   | Direct Benefit on Neuron Viability                                        |
-|:---------------------------------------------|:------------------------------------------------------|:--------------------------------------------------------------------------|
-| **`src/anomaly_finder/ml/preprocess.py`**    | `StandardScaler`, `log1p`, cyclic sine/cosine         | Bounds input domain, prevents outlier-induced negative bias drift         |
-| **`src/anomaly_finder/ml/model.py`**         | `BatchNorm1d(32)`                                     | Dynamically re-centers hidden layer distribution around zero              |
-| **`src/anomaly_finder/ml/model.py`**         | Linear output activation                              | Eliminates saturation; preserves full gradient flow back through network  |
-| **`src/anomaly_finder/ml/train.py`**         | Adam optimizer $(\text{lr}=10^{-3}, \lambda=10^{-5})$ | Dampens gradient spikes; prevents overshoot into permanently negative $z$ |
-| **PyTorch Core**        | Kaiming uniform initialization                        | Balances initial variance to avoid premature zero-gradient states         |
+| Component                                 | Safeguard Mechanism                                   | Direct Benefit on Neuron Viability                                        |
+|:------------------------------------------|:------------------------------------------------------|:--------------------------------------------------------------------------|
+| **`src/anomaly_finder/ml/preprocess.py`** | `StandardScaler`, `log1p`, cyclic sine/cosine         | Bounds input domain, prevents outlier-induced negative bias drift         |
+| **`src/anomaly_finder/ml/model.py`**      | `BatchNorm1d(32)`                                     | Dynamically re-centers hidden layer distribution around zero              |
+| **`src/anomaly_finder/ml/model.py`**      | Linear output activation                              | Eliminates saturation; preserves full gradient flow back through network  |
+| **`src/anomaly_finder/ml/train.py`**      | Adam optimizer $(\text{lr}=10^{-3}, \lambda=10^{-5})$ | Dampens gradient spikes; prevents overshoot into permanently negative $z$ |
+| **PyTorch Core**                          | Kaiming uniform initialization                        | Balances initial variance to avoid premature zero-gradient states         |

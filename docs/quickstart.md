@@ -108,3 +108,11 @@ ruff check .
 # Lint only one error type
 ruff check --select F401  .   
 ```
+
+---
+
+## 8. Application Guides
+
+For concrete production integrations (such as Keycloak IAM combined with API gateway/proxy telemetry), see:
+
+- [**Keycloak & IAM Application Guide**](applications/keycloak-iam.md)

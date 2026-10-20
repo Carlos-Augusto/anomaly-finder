@@ -2,19 +2,20 @@
 
 ## 1. System Overview & Problem Statement
 
-This project implements an **unsupervised deep learning anomaly detection system** for user behavioral analysis within a
-JVM-based IAM (Identity & Access Management) ecosystem.
+This project implements an **unsupervised deep learning anomaly detection system** for multi-dimensional session
+behavioral analysis across distributed systems, application backends, API gateways, and IAM (Identity & Access
+Management) ecosystems.
 
 ### Problem
 
-Detect anomalous user sessions — indicative of compromised accounts, credential misuse, or insider threats — without
-relying on labeled attack datasets. Traditional rule-based security filters cannot capture the complex, non-linear
-interactions between multi-dimensional behavioral signals (such as time of day, geolocation distance, resource access
-volume, and account privilege level).
+Detect anomalous user and client sessions — indicative of compromised accounts, credential misuse, abnormal data
+exfiltration, or insider threats — without relying on labeled attack datasets. Traditional rule-based security filters
+cannot capture the complex, non-linear interactions between multi-dimensional behavioral signals (such as time of day,
+geolocation distance, resource access volume, data transfer sizes, and account privilege levels).
 
 ### Approach
 
-An undercomplete feedforward autoencoder trained exclusively on *normal* user behavior. The network compresses each
+An undercomplete feedforward autoencoder trained exclusively on *normal* session behavior. The network compresses each
 session into a low-dimensional latent fingerprint and reconstructs the input vector. Sessions deviating from established
 normal behavioral baselines produce elevated reconstruction errors. A statistical decision threshold (calibrated at the
 99th percentile of normal validation errors) flags anomalies, and per-feature reconstruction error attribution
@@ -23,12 +24,14 @@ identifies the primary signal that triggered the alert.
 ### Key Architectural Characteristics
 
 - **Unsupervised Learning:** No labeled attack data required; models baseline normal behavior directly from telemetry.
+- **Multi-Source Behavioral Ingestion:** Synthesizes temporal, spatial, throughput, and activity telemetry originating
+  from authentication brokers, reverse proxies, and API gateways.
 - **Explainability for Compliance:** Decomposes Mean Squared Error (MSE) into per-feature attribution rankings,
   satisfying regulatory Managed Detection and Response (MDR) auditability.
 - **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to eliminate baseline skew and
   minimize false positives.
-- **High-Throughput Deployment:** Models train in PyTorch and export to ONNX runtime for sub-100ms inference inside JVM
-  microservices and Keycloak authentication pipelines.
+- **High-Throughput Deployment:** Models train in PyTorch and export to ONNX runtime for sub-100ms inference inside
+  microservices, gateways, and IAM pipelines.
 
 ---
 
@@ -170,6 +173,8 @@ anomaly-finder/
 │   │   ├── ADR-000-Python-Stack.md        # Technology platform & library selection
 │   │   ├── ADR-001-009.md                 # Core autoencoder & deployment decision records
 │   │   └── ADR-010-Feature-Definitions.md # Telemetry schema & feature contracts
+│   ├── applications/
+│   │   └── keycloak-iam.md                # Keycloak & enterprise IAM integration guide
 │   ├── articles/
 │   │   └── maximizing-identity-security-deep-autoencoders.md # Technical whitepaper on IAM deep autoencoders
 │   ├── concepts/

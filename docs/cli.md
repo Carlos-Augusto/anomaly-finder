@@ -1,6 +1,7 @@
 # Admin CLI Documentation
 
-The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
+The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for
+evaluating individual
 user sessions, inspecting reconstruction errors, and generating regulatory (MDR) explainability reports in terminal or
 JSON formats.
 

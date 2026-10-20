@@ -1,6 +1,7 @@
 # REST API Documentation & Endpoints
 
-The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
+The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice
+(`src/anomaly_finder/api/api.py`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 

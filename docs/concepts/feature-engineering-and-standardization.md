@@ -1,7 +1,8 @@
 # Feature Engineering, Cyclic Encoding & Standardization Guide
 
 This document provides a comprehensive mathematical and operational explanation of the feature engineering and
-preprocessing transformations used in the IAM Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, ADR-010).
+preprocessing transformations used in the behavioral session anomaly detection pipeline
+(`src/anomaly_finder/ml/preprocess.py`, ADR-010).
 
 ---
 

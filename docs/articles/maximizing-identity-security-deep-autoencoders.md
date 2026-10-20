@@ -161,10 +161,12 @@ To deliver maximum practical utility, the system is designed for low friction ac
 
 - **PyTorch Training & Verification:** Fully auditable, scriptable training loops with neuron stability safeguards and
   gradient tracking (`src/anomaly_finder/ml/train.py`, `scripts/train_privileged.py`).
-- **ONNX Runtime Export:** Models export seamlessly to `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM microservices and
+- **ONNX Runtime Export:** Models export seamlessly to `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM
+  microservices and
   Keycloak event listeners to execute inference in sub-100ms windows without requiring dedicated GPU infrastructure.
 - **FastAPI REST Service & Admin CLI:** Provides endpoints (`/score`, `/health`, `/thresholds`) and terminal
-  inspection utilities (`src/anomaly_finder/cli/cli.py`) for live scoring, automated validation, and continuous auditing.
+  inspection utilities (`src/anomaly_finder/cli/cli.py`) for live scoring, automated validation, and continuous
+  auditing.
 
 ---
 

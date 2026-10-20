@@ -120,8 +120,9 @@ The feature with the highest reconstruction error is reported as `top_signal` to
 
 ### Positive
 
-- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`src/anomaly_finder/cli/cli.py`), REST API
-  (`src/anomaly_finder/api/api.py`), preprocessing (`src/anomaly_finder/ml/preprocess.py`), and inference engine (`src/anomaly_finder/ml/inference.py`).
+- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`src/anomaly_finder/cli/cli.py`), REST
+  API (`src/anomaly_finder/api/api.py`), preprocessing (`src/anomaly_finder/ml/preprocess.py`), and inference engine
+  (`src/anomaly_finder/ml/inference.py`).
 - **Regulatory Alignment:** Satisfies MDR and audit compliance by formally documenting all analyzed behavioral
   indicators and their mathematical transformations.
 - **Model Stability:** Guarantees zero gradient explosion from unscaled inputs or cyclic boundary artifacts.
