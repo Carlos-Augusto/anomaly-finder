@@ -7,7 +7,7 @@ Applies to all prose in this repository, including the README and docs.
 - Write the way a thoughtful engineer talks, not like a press release or a LinkedIn post. Be friendly but professional.
 - Pick the everyday word. If you would not say it out loud to a coworker, replace it.
 - Use exact technical terms where they matter, and explain ones the reader may not know. Avoid business jargon.
-- Define an acronym on first use in each document. Do not invent it. Ask human to confirm. Common acronyms (API, CLI, REST, JSON, GPU, UTC, UTF-8, LF) are exempt.
+- Define an acronym on first use in each document. Do not invent it. Ask human to confirm. Common acronyms (API, CLI, REST, JSON, GPU, UTC, UTF-8, LF, UI, ID, MB, OK, AM, PM) are exempt.
 - Use one spelling per term: "preprocessing", "autoencoder", "ONNX Runtime", "cyclic".
 - Replace adjective stacking and grand claims with what was done and what happened.
 - When replacing an inflated verb, keep everything it covered. "Architected" usually means *designed and built*.

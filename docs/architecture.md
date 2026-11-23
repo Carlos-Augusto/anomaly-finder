@@ -33,7 +33,7 @@ identifies the primary signal that triggered the alert.
 
 ## 2. Network Topology & Autoencoder Architecture
 
-The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) autoencoder topology:
+The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) autoencoder topology with Rectified Linear Unit (ReLU) activations:
 
 ```
                     ┌─────────────────────────────────────┐
@@ -127,7 +127,7 @@ anomaly-finder/
 │   └── anomaly_finder/
 │       ├── __init__.py                # Package exports
 │       ├── config.py                  # Model paths, thresholds, and environment configuration
-│       ├── ml/                        # Core ML algorithms, models, and transforms
+│       ├── ml/                        # Core machine learning algorithms, models, and transforms
 │       │   ├── __init__.py
 │       │   ├── model.py               # Autoencoder class definition (32->16->6->16->32)
 │       │   ├── preprocess.py          # Feature engineering (cyclic encoding, log transform, scaling)

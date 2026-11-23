@@ -67,7 +67,7 @@ together to maintain neuron viability and gradient flow.
 - **Adam Optimizer (`torch.optim.Adam`):** Adaptive moment estimation scales updates by tracking exponential moving
   averages of past gradients ($m_t$) and squared gradients ($v_t$). This individual parameter scaling dampens sudden
   parameter oscillations and prevents catastrophic single-batch gradient surges that typically cause dying neurons under
-  unconstrained SGD.
+  unconstrained Stochastic Gradient Descent (SGD).
 - **Conservative Learning Rate $(10^{-3})$:** Maintains steady parameter convergence without excessive step sizes.
 - **$L_2$ Weight Decay $(10^{-5})$:** Applies regularizing weight shrinkage to prevent unbounded weight growth.
 

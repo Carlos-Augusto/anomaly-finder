@@ -81,7 +81,7 @@ The autoencoder architecture enforces information compression to prevent identit
 generalized behavioral archetypes:
 
 1. **Input Layer (11 Features):** Receives the standardized feature vector.
-2. **Encoder Stage (`11 -> 32 -> 16`):** Expands inputs into higher-dimensional combinations with ReLU activations,
+2. **Encoder Stage (`11 -> 32 -> 16`):** Expands inputs into higher-dimensional combinations with Rectified Linear Unit (ReLU) activations,
    Batch Normalization, and 15% Dropout to capture non-linear interactions across features, followed by progressive
    compression.
 3. **Latent Bottleneck (`6 Neurons`):** Constrains the latent space to fewer than half the input dimensions ($\le N/2$).
@@ -176,5 +176,5 @@ The `anomaly-finder` framework delivers a balanced, high-efficiency security arc
    without requiring prior attack labels.
 2. **Minimizes Analyst Overhead:** Dynamic 99th-percentile calibration and per-feature attribution eliminate alert
    fatigue and accelerate incident resolution.
-3. **Optimizes Computational Resources:** Lightweight symmetric MLP autoencoders combined with ONNX JVM deployment
+3. **Optimizes Computational Resources:** Lightweight symmetric Multilayer Perceptron (MLP) autoencoders combined with ONNX JVM deployment
    deliver sub-100ms real-time evaluation with minimal hardware overhead.

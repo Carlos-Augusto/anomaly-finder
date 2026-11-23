@@ -186,7 +186,7 @@ same squared error $(3^2 = 9)$ as a $+3\sigma$ anomaly in `data_transfer_mb`. Th
 
 Centering all features around zero $(\mu = 0)$ keeps input signals within the active, non-saturated linear region of
 activation functions, preventing extreme positive or negative pre-activations that trigger numerical instability or
-dying ReLU states.
+dying Rectified Linear Unit (ReLU) states.
 
 ---
 

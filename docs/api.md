@@ -23,7 +23,7 @@ uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000
 
 | Method | Endpoint       | Description                                                                |
 |--------|----------------|----------------------------------------------------------------------------|
-| `GET`  | `/health`      | Service health status, active engine (`ONNX` or `PyTorch`), and thresholds |
+| `GET`  | `/health`      | Service health status, active engine (`ONNX`, Open Neural Network Exchange, or `PyTorch`), and thresholds |
 | `GET`  | `/thresholds`  | Configured 99th percentile anomaly thresholds                              |
 | `POST` | `/score`       | Real-time scoring and explainability for a single session                  |
 | `POST` | `/score/batch` | Batch scoring and explainability for multiple sessions                     |
