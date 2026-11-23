@@ -1,9 +1,11 @@
 # System Architecture & Design Overview
 
+Acronyms are defined in the [glossary](glossary.md).
+
 ## 1. System Overview & Problem Statement
 
 This project implements an **unsupervised deep learning anomaly detection system** for user behavioral analysis within an
-Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine (JVM).
+IAM ecosystem based on the JVM.
 
 ### Problem
 
@@ -25,17 +27,17 @@ identifies the main signal behind the alert.
 ### Key Architectural Characteristics
 
 - **Unsupervised Learning:** No labeled attack data required; models baseline normal behavior directly from telemetry.
-- **Explainability:** Decomposes Mean Squared Error (MSE) into per-feature attribution rankings.
+- **Explainability:** Decomposes MSE into per-feature attribution rankings.
 - **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to reduce baseline skew and
   minimize false positives.
-- **Deployment:** Models train in PyTorch and export to Open Neural Network Exchange (ONNX) and run on ONNX Runtime for fast inference inside JVM
+- **Deployment:** Models train in PyTorch and export to ONNX and run on ONNX Runtime for inference inside JVM
   microservices and Keycloak authentication pipelines.
 
 ---
 
 ## 2. Network Topology & Autoencoder Architecture
 
-The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) autoencoder topology with Rectified Linear Unit (ReLU) activations:
+The core anomaly detection engine uses a symmetric MLP autoencoder topology with ReLU activations:
 
 ```
                     ┌─────────────────────────────────────┐
@@ -101,7 +103,7 @@ The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) a
 
 ## 3. Architectural Decisions Index & Traceability Matrix
 
-Architectural Decision Records (ADRs), with rationales, rejected alternatives, and trade-offs, are kept in the [
+ADRs, with rationales, rejected alternatives, and trade-offs, are kept in the [
 `docs/adr/`](adr/) directory:
 
 | Decision ID | Topic                                    | Key Architectural Principle                                                                                                                                     | Authoritative Record                                                            |
@@ -114,7 +116,7 @@ Architectural Decision Records (ADRs), with rationales, rejected alternatives, a
 | **ADR-005** | Preprocessing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-001-009.md#adr-005`](adr/ADR-001-009.md#adr-005-feature-preprocessing-architecture--cyclic-encoding--log-transform)                         |
 | **ADR-006** | Categorical Handling & Segregation       | Dual-model segregation routing standard vs. privileged accounts to dedicated autoencoders instead of input flag memorization.                                   | [`docs/adr/ADR-001-009.md#adr-006`](adr/ADR-001-009.md#adr-006-handling-categoricalbinary-features--model-segregation-for-is_privileged)                         |
 | **ADR-007** | Statistical Anomaly Threshold            | Dynamic 99th-percentile cutoff derived from normal validation reconstruction errors with per-feature error decomposition.                                       | [`docs/adr/ADR-001-009.md#adr-007`](adr/ADR-001-009.md#adr-007-anomaly-threshold--statistical-percentile-99th--feature-attribution)                         |
-| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for low-latency execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md#adr-008-deployment-strategy--onnx--jvm-integration)                         |
+| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md#adr-008-deployment-strategy--onnx--jvm-integration)                         |
 | **ADR-009** | Explainability                           | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-001-009.md#adr-009`](adr/ADR-001-009.md#adr-009-explainability)                         |
 | **ADR-010** | Feature Definitions & Engineering Schema | Definitions of raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
 
@@ -158,7 +160,7 @@ anomaly-finder/
 │   └── thresholds.json
 │
 ├── notebooks/                         # Interactive Jupyter notebooks for analysis and visualization
-│   ├── 01_exploration.ipynb           # Exploratory Data Analysis (EDA) & cyclic feature engineering walkthrough
+│   ├── 01_exploration.ipynb           # EDA & cyclic feature engineering walkthrough
 │   ├── 02_training.ipynb              # Autoencoder training & threshold tuning
 │   └── 03_dashboard.ipynb             # Interactive scoring dashboard & attribution visualization
 │
@@ -178,6 +180,7 @@ anomaly-finder/
 │   │   ├── dying-relu-prevention.md       # Technical analysis of ReLU gradient flow & neuron stability
 │   │   └── feature-engineering-and-standardization.md # Cyclic encoding, log transform & standardization guide
 │   ├── architecture.md                # High-level architecture guide, topology & decision matrix
+│   ├── glossary.md                    # Acronym definitions
 │   ├── quickstart.md                  # Installation, training, CLI, API & testing guide
 │   ├── api.md                         # REST API endpoints & schema documentation
 │   └── cli.md                         # Admin CLI reference & usage examples

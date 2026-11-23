@@ -1,6 +1,8 @@
 # REST API Documentation & Endpoints
 
-The Identity and Access Management (IAM) Behavioral Anomaly Detection System includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
+Acronyms are defined in the [glossary](glossary.md).
+
+The IAM Behavioral Anomaly Detection System includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 
@@ -23,9 +25,9 @@ uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000
 
 | Method | Endpoint       | Description                                                                |
 |--------|----------------|----------------------------------------------------------------------------|
-| `GET`  | `/health`      | Service health status, active engine (`ONNX`, Open Neural Network Exchange, or `PyTorch`), and thresholds |
+| `GET`  | `/health`      | Service health status, active engine (`ONNX` or `PyTorch`), and thresholds |
 | `GET`  | `/thresholds`  | Configured 99th percentile anomaly thresholds                              |
-| `POST` | `/score`       | Real-time scoring and explainability for a single session                  |
+| `POST` | `/score`       | Scoring and explainability for a single session                  |
 | `POST` | `/score/batch` | Batch scoring and explainability for multiple sessions                     |
 
 ---
@@ -79,7 +81,7 @@ curl -X GET http://localhost:8000/thresholds
 
 ### 3. Score Single Session (`POST /score`)
 
-Scores an individual IAM session in real time. The request is routed to the Standard or Privileged
+Scores an individual IAM session. The request is routed to the Standard or Privileged
 autoencoder based on the `is_privileged` flag.
 
 #### Input Schema (`SessionSchema`)

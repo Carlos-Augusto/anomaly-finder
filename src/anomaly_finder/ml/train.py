@@ -21,7 +21,7 @@ def compute_reconstruction_errors(
     data_tensor: torch.Tensor,
     device: torch.device = torch.device("cpu"),
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Computes sample Mean Squared Error (MSE) loss and per-feature squared reconstruction errors.
+    """Computes sample MSE loss and per-feature squared reconstruction errors.
 
     Returns:
     - sample_errors: 1D array of mean squared errors for each sample

@@ -1,5 +1,7 @@
 # ADR-000: Python Stack & Architecture
 
+Acronyms are defined in the [glossary](../glossary.md).
+
 ## Status
 
 Accepted
@@ -7,8 +9,8 @@ Accepted
 ## Context & Problem Statement
 
 The anomaly detection engine must provide full auditability, support custom
-loss/threshold definitions, offer high numerical stability, and easily export to standard Open Neural Network Exchange (ONNX) format for deployment
-within Identity and Access Management (IAM) services based on the Java Virtual Machine (JVM).
+loss/threshold definitions, offer high numerical stability, and easily export to standard ONNX format for deployment
+within IAM services based on the JVM.
 
 ## Decision
 

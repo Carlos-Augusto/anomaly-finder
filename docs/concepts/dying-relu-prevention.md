@@ -1,5 +1,7 @@
 # Dying ReLU Mitigation & Network Stability
 
+Acronyms are defined in the [glossary](../glossary.md).
+
 ## 1. Overview of the Dying ReLU Phenomenon
 
 The **dying ReLU** problem is a failure mode in deep neural networks using Rectified Linear
@@ -67,7 +69,7 @@ together to maintain neuron viability and gradient flow.
 - **Adam Optimizer (`torch.optim.Adam`):** Adaptive moment estimation scales updates by tracking exponential moving
   averages of past gradients ($m_t$) and squared gradients ($v_t$). This individual parameter scaling dampens sudden
   parameter oscillations and reduces single-batch gradient surges that typically cause dying neurons under
-  unconstrained Stochastic Gradient Descent (SGD).
+  unconstrained SGD.
 - **Conservative Learning Rate $(10^{-3})$:** Maintains steady parameter convergence without excessive step sizes.
 - **$L_2$ Weight Decay $(10^{-5})$:** Applies regularizing weight shrinkage to prevent unbounded weight growth.
 
@@ -75,8 +77,8 @@ together to maintain neuron viability and gradient flow.
 
 - **Compact Depth Hierarchy $(32 \to 16 \to 6 \to 16 \to 32)$:** With only 2 hidden layers on each side of the bottleneck,
   gradient propagation distances are short, preventing gradient dissipation.
-- **Linear Output Activation (Identity, Architectural Decision Record (ADR) ADR-004):** The output layer uses unconstrained identity activation rather than
-  Sigmoid or Tanh. Under Mean Squared Error (MSE), the reconstruction error gradient:
+- **Linear Output Activation (Identity, ADR-004):** The output layer uses unconstrained identity activation rather than
+  Sigmoid or Tanh. Under MSE, the reconstruction error gradient:
 
 $$
 \frac{\partial L}{\partial \hat{\mathbf{y}}} = 2 (\hat{\mathbf{y}} - \mathbf{y})

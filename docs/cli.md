@@ -1,6 +1,8 @@
 # Admin CLI Documentation
 
-The Identity and Access Management (IAM) Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
+Acronyms are defined in the [glossary](glossary.md).
+
+The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
 user sessions, inspecting reconstruction errors, and generating explainability reports in terminal or
 JSON formats.
 
@@ -28,7 +30,7 @@ python -m anomaly_finder.cli.cli [OPTIONS]
 | `--concurrent-sessions` | `float` | `1.0`    | Number of concurrent active sessions                         |
 | `--actions`             | `float` | `45.0`   | Total number of IAM / API actions executed                   |
 | `--privileged`          | flag    | `False`  | Score session against the Privileged User autoencoder        |
-| `--use-onnx`            | flag    | `False`  | Execute inference via Open Neural Network Exchange (ONNX) Runtime instead of native PyTorch |
+| `--use-onnx`            | flag    | `False`  | Execute inference via ONNX Runtime instead of native PyTorch |
 | `--json`                | flag    | `False`  | Output results formatted as a raw JSON payload               |
 
 ---

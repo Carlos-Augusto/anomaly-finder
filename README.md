@@ -1,7 +1,7 @@
 # IAM Behavioral Anomaly Detection System
 
 An unsupervised deep learning anomaly detection system for user behavioral analysis within an
-Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine (JVM).
+IAM ecosystem based on the JVM.
 
 ---
 
@@ -17,7 +17,7 @@ Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine
   users.
 - **Dynamic Thresholding:** Calibrated at 99th percentile of validation reconstruction errors.
 - **Explainability:** Per-feature reconstruction error attribution ranking root-cause signals.
-- **ONNX Deployment:** Exportable to Open Neural Network Exchange (ONNX) for JVM microservice execution with low latency.
+- **ONNX Deployment:** Exportable to ONNX for JVM microservice execution.
 
 ---
 
@@ -28,14 +28,15 @@ Documentation is in the [`docs/`](docs/) directory:
 | Document                                                                                              | Description                                                                                                    |
 |-------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [**Quickstart Guide**](docs/quickstart.md)                                                            | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                        |
-| [**Architecture & System Design**](docs/architecture.md)                                              | System architecture, autoencoder design rationale, and traceability matrix of Architectural Decision Records (ADR-000 to ADR-010).    |
+| [**Architecture & System Design**](docs/architecture.md)                                              | System architecture, autoencoder design rationale, and traceability matrix of ADRs (ADR-000 to ADR-010).    |
 | [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Guide to cyclic time encoding, log compression, and StandardScaler normalization. |
-| [**Dying Rectified Linear Unit (ReLU) Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
+| [**Dying ReLU Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
 | [**Technical Whitepaper / Article**](docs/articles/maximizing-identity-security-deep-autoencoders.md) | Article on detecting IAM anomalies with behavioral autoencoders.                                     |
-| [**Architectural Decision Records (ADRs)**](docs/adr/)                                                | Records (ADR-000 Python Stack, ADR-001 to ADR-009, and ADR-010 Feature Definitions).                           |
+| [**ADRs**](docs/adr/)                                                | Records (ADR-000 Python Stack, ADR-001 to ADR-009, and ADR-010 Feature Definitions).                           |
 | [**REST API Documentation**](docs/api.md)                                                             | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
 | [**Admin CLI Guide**](docs/cli.md)                                                                    | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
-| [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for Exploratory Data Analysis, EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
+| [**Glossary**](docs/glossary.md) | Definitions of the acronyms used in this repository. |
+| [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
 
 ---
 

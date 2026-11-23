@@ -119,7 +119,7 @@ class AnomalyDetector:
         """Scores a single user session dictionary and returns anomaly verdict with explainability.
 
         Decision 6: Segregates based on `is_privileged`.
-        Decision 7: Compares Mean Squared Error (MSE) against 99th percentile threshold and decomposes per-feature error.
+        Decision 7: Compares MSE against 99th percentile threshold and decomposes per-feature error.
         """
         is_privileged = bool(session_data.get("is_privileged", 0))
         scaler = self.scaler_privileged if is_privileged else self.scaler_standard

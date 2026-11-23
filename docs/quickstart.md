@@ -1,5 +1,7 @@
 # Quickstart Guide
 
+Acronyms are defined in the [glossary](glossary.md).
+
 This guide walks through setting up the environment, training the unsupervised autoencoders, running inference via CLI
 and REST API, and executing the test suite.
 
@@ -21,7 +23,7 @@ export PYTHONPATH=src:.
 ## 2. Run Full Training
 
 Run the full training pipeline to generate synthetic normal/anomalous session baselines, train the
-standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export Open Neural Network Exchange (ONNX) models.
+standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
 
 ```bash
 python scripts/train_model.py
@@ -59,7 +61,7 @@ python -m anomaly_finder.cli.cli --privileged --hour 3 --day 6 --geo-distance 90
 
 ## 4. Start REST API
 
-Launch the FastAPI microservice for real-time single-session and batch inference.
+Launch the FastAPI microservice for single-session and batch inference.
 
 ```bash
 uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000

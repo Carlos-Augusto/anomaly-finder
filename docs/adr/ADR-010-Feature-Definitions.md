@@ -1,12 +1,14 @@
 # ADR-010: Behavioral Feature Definitions & Engineering Schema
 
+Acronyms are defined in the [glossary](../glossary.md).
+
 ## Status
 
 Accepted
 
 ## Context & Problem Statement
 
-User behavioral anomaly detection in Identity and Access Management (IAM) requires monitoring sessions across temporal,
+User behavioral anomaly detection in IAM requires monitoring sessions across temporal,
 spatial, authentication, and workload dimensions. Raw session telemetry collected from authentication brokers (e.g.,
 Keycloak) and audit logs contains mixed data types: cyclic temporal metrics, unbounded heavy-tailed geographic
 distances, discrete event counts, continuous resource volumes, and account privilege classifications.
@@ -35,7 +37,7 @@ The feature schema has two tiers: **Tier 1 (Raw Telemetry Features + Routing Fla
 | 6     | `data_transfer_mb`      | `float`         | Megabytes $(\ge 0)$  | Total outbound and inbound data volume transferred during the session. Detects data staging and exfiltration attempts.                                                                  |
 | 7     | `concurrent_sessions`   | `int`           | Count $(\ge 1)$      | Number of simultaneous active sessions under the user account. Detects shared credentials and unauthorized concurrent usage.                                                          |
 | 8     | `action_count`          | `int`           | Count $(\ge 0)$      | Total discrete API calls, clicks, or interactions executed during the session. Measures session intensity and automation.                                                             |
-| 9     | `is_privileged`         | `int` / `bool`  | `0` or `1`           | Binary routing flag. Indicates administrative/privileged accounts. **Note:** As per ADR-006 (Architectural Decision Record), this is not fed to the model; it routes sessions between Standard and Privileged models. |
+| 9     | `is_privileged`         | `int` / `bool`  | `0` or `1`           | Binary routing flag. Indicates administrative/privileged accounts. **Note:** As per ADR-006, this is not fed to the model; it routes sessions between Standard and Privileged models. |
 
 ---
 
@@ -130,4 +132,4 @@ The feature with the highest reconstruction error is reported as `top_signal` to
 
 - **Schema Coupling:** Adding or removing raw signals requires updating `RAW_FEATURE_NAMES`, `ENGINEERED_FEATURE_NAMES`,
   retraining both models (`model_standard.pt`, `model_privileged.pt`), refitting scalers (`scaler_standard.pkl`,
-  `scaler_privileged.pkl`), and re-exporting Open Neural Network Exchange (ONNX) models.
+  `scaler_privileged.pkl`), and re-exporting ONNX models.

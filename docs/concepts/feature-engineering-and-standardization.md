@@ -1,7 +1,9 @@
 # Feature Engineering, Cyclic Encoding & Standardization Guide
 
+Acronyms are defined in the [glossary](../glossary.md).
+
 This document provides a mathematical explanation of the feature engineering and
-preprocessing transformations used in the Identity and Access Management (IAM) Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, Architectural Decision Record (ADR) ADR-010).
+preprocessing transformations used in the IAM Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, ADR-010).
 
 ---
 
@@ -172,7 +174,7 @@ into rounder contours, enabling larger learning rates and faster, stable converg
 
 #### 3. Balanced Reconstruction Error in Anomaly Scoring
 
-The autoencoder anomaly score is based on Mean Squared Error (MSE) across the $D=11$ dimensions:
+The autoencoder anomaly score is based on MSE across the $D=11$ dimensions:
 
 $$
 \text{Loss} = \frac{1}{D}\sum_{i=1}^{D} (z_i - \hat{z}_i)^2
@@ -186,7 +188,7 @@ same squared error $(3^2 = 9)$ as a $+3\sigma$ anomaly in `data_transfer_mb`. Th
 
 Centering all features around zero $(\mu = 0)$ keeps input signals within the active, non-saturated linear region of
 activation functions, preventing extreme positive or negative pre-activations that trigger numerical instability or
-dying Rectified Linear Unit (ReLU) states.
+dying ReLU states.
 
 ---
 
