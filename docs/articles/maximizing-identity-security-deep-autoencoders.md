@@ -1,14 +1,14 @@
-# Maximizing Identity Security: Behavioral Anomaly Detection with Deep Autoencoders
+# Behavioral Anomaly Detection with Deep Autoencoders
 
 Securing modern enterprise infrastructure requires balancing two critical operational outcomes: preventing catastrophic
 data breaches and minimizing investigative waste caused by false-positive alert fatigue. Traditional rule-based security
-perimeters often fail this balance. Static rules struggle with multi-dimensional behavioral interactions—such as subtle
-shifts in access timing, unusual geographic movement, and privilege abuse—either generating unmanageable noise or
+perimeters often fail this balance. Static rules struggle with multi-dimensional behavioral interactions (such as subtle
+shifts in access timing, unusual geographic movement, and privilege abuse), either generating unmanageable noise or
 missing sophisticated attacks entirely.
 
 The `anomaly-finder` project addresses this challenge by deploying an unsupervised deep learning framework tailored for
-Identity and Access Management (IAM) environments (including Keycloak and JVM-based enterprise systems). By modeling
-baseline normal behavior and measuring deviations via reconstruction loss, the system delivers high-utility anomaly
+Identity and Access Management (IAM) environments (including Keycloak and enterprise systems based on the Java Virtual Machine (JVM)). By modeling
+baseline normal behavior and measuring deviations via reconstruction loss, the Mean Squared Error (MSE), the system delivers high-utility anomaly
 detection, sub-100ms operational latency, and actionable root-cause explainability.
 
 ---
@@ -21,8 +21,8 @@ from active incident mitigation.
 
 Static thresholds (such as fixed rate-limits or simple geo-velocity rules) suffer from distinct failure modes:
 
-- **High False Positive Rates:** Normal fluctuations—such as an administrator handling an off-hours outage or remote
-  staff traveling—frequently trigger rigid rules.
+- **High False Positive Rates:** Normal fluctuations (such as an administrator handling an off-hours outage or remote
+  staff traveling) frequently trigger rigid rules.
 - **Blindness to Complex Correlations:** Attackers utilizing valid credentials often evade single-feature triggers by
   remaining just beneath discrete thresholds, even when the aggregate combination of access time, data volume, and
   resource variety is statistically improbable.
@@ -32,7 +32,7 @@ Static thresholds (such as fixed rate-limits or simple geo-velocity rules) suffe
 
 ---
 
-## System Architecture: Unsupervised Manifold Learning
+## System Architecture with Unsupervised Manifold Learning
 
 To maximize detection efficacy without requiring labeled attack data, the system employs a symmetric, undercomplete
 feedforward autoencoder. The network learns a low-dimensional manifold capturing standard user behavior, ensuring that
@@ -71,7 +71,7 @@ Raw Telemetry (Keycloak / IAM Logs)
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
-            Sub-100ms Inference API / 
+            Sub-100ms Inference API /
             Keycloak Event Interceptor
 ```
 
@@ -100,7 +100,7 @@ generalized behavioral archetypes:
 Neural networks perform best when input geometry reflects underlying domain realities. The preprocessing pipeline
 transforms heterogeneous telemetry into an 11-dimensional engineered vector:
 
-- **Cyclical Time Representation:** Time features (`hour` $\in [0, 23]$ and `day_of_week` $\in [0, 6]$) wrap around
+- **Cyclic Time Representation:** Time features (`hour` $\in [0, 24)$ and `day_of_week` $\in [0, 6]$) wrap around
   continuously. Treating 23:00 and 00:00 as distant numbers distorts distance metrics. The pipeline applies
   trigonometric sine/cosine transformations:
   ```
@@ -118,7 +118,7 @@ transforms heterogeneous telemetry into an 11-dimensional engineered vector:
 
 ---
 
-## Mitigating Bias: Dual-Model Population Segregation
+## Mitigating Bias with Dual-Model Population Segregation
 
 A common pitfall in enterprise anomaly detection is combining disparate user cohorts into a single model. Administrative
 and service accounts naturally exhibit higher data transfer volumes, greater session concurrency, and wider resource
@@ -161,7 +161,7 @@ To deliver maximum practical utility, the system is designed for low friction ac
 
 - **PyTorch Training & Verification:** Fully auditable, scriptable training loops with neuron stability safeguards and
   gradient tracking (`src/anomaly_finder/ml/train.py`, `scripts/train_privileged.py`).
-- **ONNX Runtime Export:** Models export seamlessly to `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM microservices and
+- **ONNX Runtime Export:** Models export to Open Neural Network Exchange (ONNX) `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM microservices and
   Keycloak event listeners to execute inference in sub-100ms windows without requiring dedicated GPU infrastructure.
 - **FastAPI REST Service & Admin CLI:** Provides endpoints (`/score`, `/health`, `/thresholds`) and terminal
   inspection utilities (`src/anomaly_finder/cli/cli.py`) for live scoring, automated validation, and continuous auditing.

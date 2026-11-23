@@ -1,6 +1,6 @@
 # REST API Documentation & Endpoints
 
-The IAM Behavioral Anomaly Detection System includes a high-performance FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
+The Identity and Access Management (IAM) Behavioral Anomaly Detection System includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 
@@ -32,7 +32,7 @@ uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000
 
 ## Endpoint Details
 
-### 1. Health Check — `GET /health`
+### 1. Health Check (`GET /health`)
 
 Checks the service operational status, current inference runtime engine (`ONNX` or `PyTorch`), and active anomaly
 thresholds.
@@ -56,7 +56,7 @@ curl -X GET http://localhost:8000/health
 
 ---
 
-### 2. Anomaly Thresholds — `GET /thresholds`
+### 2. Anomaly Thresholds (`GET /thresholds`)
 
 Retrieves the calibrated 99th percentile reconstruction error thresholds for both Standard and Privileged user models.
 
@@ -77,7 +77,7 @@ curl -X GET http://localhost:8000/thresholds
 
 ---
 
-### 3. Score Single Session — `POST /score`
+### 3. Score Single Session (`POST /score`)
 
 Scores an individual IAM session in real time. The request is dynamically routed to the Standard or Privileged
 autoencoder based on the `is_privileged` flag.
@@ -86,7 +86,7 @@ autoencoder based on the `is_privileged` flag.
 
 | Field                   | Type    | Constraints             | Description                                               |
 |-------------------------|---------|-------------------------|-----------------------------------------------------------|
-| `hour`                  | `float` | `0.0 - 24.0`            | Hour of the day (0-23)                                    |
+| `hour`                  | `float` | `0 <= hour < 24`            | Hour of the day                                    |
 | `day_of_week`           | `float` | `0.0 - 6.0`             | Day of the week (0 = Monday, 6 = Sunday)                  |
 | `geo_distance`          | `float` | `≥ 0.0`                 | Geolocation distance from user's typical baseline (km)    |
 | `session_duration`      | `float` | `≥ 0.0`                 | Total session duration in seconds                         |
@@ -144,7 +144,7 @@ curl -X POST http://localhost:8000/score \
 
 ---
 
-### 4. Score Batch Sessions — `POST /score/batch`
+### 4. Score Batch Sessions (`POST /score/batch`)
 
 Scores a batch of IAM sessions concurrently, returning anomaly decisions and per-feature attribution for each session.
 

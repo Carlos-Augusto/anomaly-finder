@@ -1,7 +1,7 @@
 # Feature Engineering, Cyclic Encoding & Standardization Guide
 
-This document provides a comprehensive mathematical and operational explanation of the feature engineering and
-preprocessing transformations used in the IAM Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, ADR-010).
+This document provides a mathematical and operational explanation of the feature engineering and
+preprocessing transformations used in the Identity and Access Management (IAM) Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, Architectural Decision Record (ADR) ADR-010).
 
 ---
 
@@ -9,11 +9,11 @@ preprocessing transformations used in the IAM Behavioral Anomaly Detection pipel
 
 ### 1.1 The Problem with Linear Numerical Representations
 
-Using raw linear integers (e.g., `0`–`23` for hour of day or `0`–`6` for day of week) introduces artificial structural
+Using raw linear integers (e.g., `0-23` for hour of day or `0-6` for day of week) introduces artificial structural
 discontinuities into mathematical models:
 
 - **Hour of Day $(T = 24)$:** `23:00` (11 PM) and `00:00` (midnight) are adjacent in reality (separated by 1 hour), but
-  linearly separated by $|23 - 0| = 23$—the maximum possible distance in the feature space.
+  linearly separated by $|23 - 0| = 23$, the maximum possible distance in the feature space.
 - **Day of Week $(T = 7)$:** Sunday (`6`) and Monday (`0`) are contiguous in time, yet linear distance
   calculates $|6 - 0| = 6$.
 - **Day of Month / Day of Year:** Similar boundary cliffs occur across month transitions (`31` $\to$ `1`, jump of 30) or
@@ -31,7 +31,7 @@ Linear representation:
 1. **Suboptimal Anomaly Detection (False Positives & Alert Fatigue):**
     - User sessions spanning midnight (e.g., active from `23:45` to `00:15`) or weekend transitions appear as extreme,
       discontinuous shifts across the feature distribution.
-    - For reconstruction models (like Autoencoders) and distance metrics, this artificial jump generates inflated
+    - For reconstruction models (like autoencoders) and distance metrics, this artificial jump generates inflated
       reconstruction loss on perfectly normal behavior.
 2. **Security Vulnerabilities (False Negatives):**
     - A network forced to accommodate unnatural step discontinuities at boundaries struggles to learn smooth baselines
@@ -42,7 +42,7 @@ Linear representation:
 
 ### 1.3 Trigonometric Cyclic Transformation (Unit Circle Mapping)
 
-To preserve continuous geometric adjacency, cyclical features are projected onto a 2D Cartesian unit circle using sine
+To preserve continuous geometric adjacency, cyclic features are projected onto a 2D Cartesian unit circle using sine
 and cosine pairs:
 
 > **Note:** Identifiers inside LaTeX `\text{}` blocks use camelCase (e.g., `\text{sinHour}`, `\text{dayOfWeek}`) because
@@ -60,7 +60,7 @@ $$
 \text{sinDay} = \sin\left (\frac{2\pi \cdot \text{dayOfWeek}}{7}\right), \quad \text{cosDay} = \cos\left (\frac{2\pi \cdot \text{dayOfWeek}}{7}\right)
 $$
 
-#### Key Advantages:
+#### Key Advantages
 
 - **Euclidean Equidistance:** The distance between `23:00` and `00:00` is identical to the distance between `12:00` and
   `13:00`:
@@ -71,20 +71,20 @@ $$
 
 - **Smooth Gradient Surface:** Bounded within $[-1.0, 1.0]$, eliminating boundary friction and enabling stable, rapid
   gradient descent.
-- **Compact Dimensionality:** Preserves smooth circular geometry using only 2 continuous dimensions per cyclical signal
+- **Compact Dimensionality:** Preserves smooth circular geometry using only 2 continuous dimensions per cyclic signal
   (compared to 7 or 24 sparse dimensions with one-hot encoding).
 
 ---
 
-## 2. Heavy-Tail Compression: Log-Transformation
+## 2. Heavy-Tail Compression with Log-Transformation
 
 ### 2.1 The Problem with Raw Distance Metrics
 
 Geolocation distances (`geo_distance`) exhibit heavy-tailed, exponential distributions ranging from $0\text{ km}$ (local
 office access) to $15{,}000+\text{ km}$ (cross-continental travel).
 
-Under squared error loss functions, uncompressed multi-thousand-kilometer values produce astronomical loss
-magnitudes $(10{,}000^2 = 10^8)$, causing catastrophic gradient spikes that destabilize training and drown out subtle
+Under squared error loss functions, uncompressed multi-thousand-kilometer values produce very large loss
+values $(10{,}000^2 = 10^8)$, causing gradient spikes that destabilize training and drown out subtle
 behavioral signals.
 
 ### 2.2 Mathematical Transformation (`log1p`)
@@ -127,7 +127,7 @@ Post-transformation properties:
 
 ### 3.2 Why Standardization is Applied Across All 11 Engineered Features
 
-The 11 engineered features have vastly disparate units and scales:
+The 11 engineered features have very different units and scales:
 
 | Feature Dimension       | Raw Engineered Scale | Physical Units           |
 |:------------------------|:---------------------|:-------------------------|
@@ -147,7 +147,7 @@ exert negligible influence.
 
 ---
 
-### 3.3 Rationale: "Ensuring Equal Optimization Dynamics"
+### 3.3 Rationale for Equal Optimization Dynamics
 
 Standardization achieves four critical optimization and detection properties:
 
@@ -167,12 +167,12 @@ allowing the optimizer to learn features concurrently.
 #### 2. Well-Conditioned Loss Surface & Rapid Convergence
 
 Unscaled inputs create ill-conditioned, elongated elliptical ravines in parameter space. Gradient descent oscillates
-violently across the steep walls rather than moving along the minimum. Standardizing features turns the loss landscape
+across the steep walls rather than moving along the minimum. Standardizing features turns the loss landscape
 into spherical/isotropic contours, enabling larger learning rates and faster, stable convergence.
 
 #### 3. Balanced Reconstruction Error in Anomaly Scoring
 
-The Autoencoder anomaly score is based on Mean Squared Error (MSE) across the $D=11$ dimensions:
+The autoencoder anomaly score is based on Mean Squared Error (MSE) across the $D=11$ dimensions:
 
 $$
 \text{Loss} = \frac{1}{D}\sum_{i=1}^{D} (z_i - \hat{z}_i)^2
@@ -202,7 +202,7 @@ dying ReLU states.
                                            v
 +---------------------------------------------------------------------------------------+
 |                          Step 1: Feature Engineering                                  |
-|  - hour (0-23)       --> sin_hour, cos_hour       (2D cyclic unit circle)             |
+|  - hour [0,24)       --> sin_hour, cos_hour       (2D cyclic unit circle)             |
 |  - day_of_week (0-6) --> sin_day, cos_day         (2D cyclic unit circle)             |
 |  - geo_distance      --> log(1 + geo_distance)    (Heavy-tail log compression)        |
 |  - 6 behavioral counts and metrics preserved directly                                 |
@@ -213,7 +213,7 @@ dying ReLU states.
 +---------------------------------------------------------------------------------------+
 |                       Step 2: Continuous Standardization                              |
 |  - z = (x - mu) / sigma applied across all 11 dimensions                              |
-|  - Scalers fit strictly on normal baseline sessions (ADR-002)                         |
+|  - Scalers fit strictly on normal baseline sessions                                   |
 |  - Persisted as scaler_standard.pkl and scaler_privileged.pkl                         |
 |  ==> 11-Dimensional Normalized Input Vector (Mean = 0, Std = 1)                       |
 +---------------------------------------------------------------------------------------+

@@ -2,12 +2,12 @@
 
 ## 1. System Overview & Problem Statement
 
-This project implements an **unsupervised deep learning anomaly detection system** for user behavioral analysis within a
-JVM-based IAM (Identity & Access Management) ecosystem.
+This project implements an **unsupervised deep learning anomaly detection system** for user behavioral analysis within an
+Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine (JVM).
 
 ### Problem
 
-Detect anomalous user sessions — indicative of compromised accounts, credential misuse, or insider threats — without
+Detect anomalous user sessions (which may point to compromised accounts, credential misuse, or insider threats) without
 relying on labeled attack datasets. Traditional rule-based security filters cannot capture the complex, non-linear
 interactions between multi-dimensional behavioral signals (such as time of day, geolocation distance, resource access
 volume, and account privilege level).
@@ -23,11 +23,10 @@ identifies the primary signal that triggered the alert.
 ### Key Architectural Characteristics
 
 - **Unsupervised Learning:** No labeled attack data required; models baseline normal behavior directly from telemetry.
-- **Explainability for Compliance:** Decomposes Mean Squared Error (MSE) into per-feature attribution rankings,
-  satisfying regulatory Managed Detection and Response (MDR) auditability.
+- **Explainability:** Decomposes Mean Squared Error (MSE) into per-feature attribution rankings.
 - **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to eliminate baseline skew and
   minimize false positives.
-- **High-Throughput Deployment:** Models train in PyTorch and export to ONNX runtime for sub-100ms inference inside JVM
+- **High-Throughput Deployment:** Models train in PyTorch and export to Open Neural Network Exchange (ONNX) and run on ONNX Runtime for sub-100ms inference inside JVM
   microservices and Keycloak authentication pipelines.
 
 ---
@@ -100,21 +99,21 @@ The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) a
 
 ## 3. Architectural Decisions Index & Traceability Matrix
 
-Authoritative decisions, rationales, rejected alternatives, and trade-offs are formally recorded in the [
+Architectural Decision Records (ADRs), with rationales, rejected alternatives, and trade-offs, are kept in the [
 `docs/adr/`](adr/) directory:
 
 | Decision ID | Topic                                    | Key Architectural Principle                                                                                                                                     | Authoritative Record                                                            |
 |:------------|:-----------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------|
 | **ADR-000** | Python Tech Stack & Architecture         | Pure PyTorch with manual loops for auditability, Scikit-learn/Pandas for transformations, FastAPI for microservices, and ONNX Runtime for JVM interoperability. | [`docs/adr/ADR-000-Python-Stack.md`](adr/ADR-000-Python-Stack.md)               |
-| **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over rule-based or tree-based alternatives.                             | [`docs/adr/ADR-001-009.md#adr-001`](adr/ADR-001-009.md)                         |
-| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons $(\le \text{Input}_{\text{Dim}}/2)$ to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md)                         |
-| **ADR-003** | Layer Sizing & Hierarchy                 | Symmetric 32 $\to$ 16 $\to$ 6 $\to$ 16 $\to$ 32 topology providing optimal expansion for non-linear feature combinations.                                       | [`docs/adr/ADR-001-009.md#adr-003`](adr/ADR-001-009.md)                         |
-| **ADR-004** | Output Activation                        | Linear (unbounded) output activation to prevent error clipping on extreme outlier distributions.                                                                | [`docs/adr/ADR-001-009.md#adr-004`](adr/ADR-001-009.md)                         |
-| **ADR-005** | Pre-processing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-001-009.md#adr-005`](adr/ADR-001-009.md)                         |
-| **ADR-006** | Categorical Handling & Segregation       | Dual-model segregation routing standard vs. privileged accounts to dedicated autoencoders instead of input flag memorization.                                   | [`docs/adr/ADR-001-009.md#adr-006`](adr/ADR-001-009.md)                         |
-| **ADR-007** | Statistical Anomaly Threshold            | Dynamic 99th-percentile cutoff derived from normal validation reconstruction errors with per-feature error decomposition.                                       | [`docs/adr/ADR-001-009.md#adr-007`](adr/ADR-001-009.md)                         |
-| **ADR-008** | Deployment Strategy                      | Model export to ONNX runtime for low-latency (<100ms) execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md)                         |
-| **ADR-009** | Explainability & MDR Compliance          | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-001-009.md#adr-009`](adr/ADR-001-009.md)                         |
+| **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over rule-based or tree-based alternatives.                             | [`docs/adr/ADR-001-009.md#adr-001`](adr/ADR-001-009.md#adr-001-model-selection--undercomplete-feedforward-autoencoder)                         |
+| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons $(\le \text{Input}_{\text{Dim}}/2)$ to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md#adr-002-bottleneck-dimensionality--6-neurons)                         |
+| **ADR-003** | Layer Sizing & Hierarchy                 | Symmetric 32 $\to$ 16 $\to$ 6 $\to$ 16 $\to$ 32 topology for non-linear feature combinations.                                       | [`docs/adr/ADR-001-009.md#adr-003`](adr/ADR-001-009.md#adr-003-layer-sizing--hierarchy--32---16---6-symmetric)                         |
+| **ADR-004** | Output Activation                        | Linear (unbounded) output activation to prevent error clipping on extreme outlier distributions.                                                                | [`docs/adr/ADR-001-009.md#adr-004`](adr/ADR-001-009.md#adr-004-output-activation--linear-identity-over-sigmoid)                         |
+| **ADR-005** | Preprocessing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-001-009.md#adr-005`](adr/ADR-001-009.md#adr-005-feature-preprocessing-architecture--cyclic-encoding--log-transform)                         |
+| **ADR-006** | Categorical Handling & Segregation       | Dual-model segregation routing standard vs. privileged accounts to dedicated autoencoders instead of input flag memorization.                                   | [`docs/adr/ADR-001-009.md#adr-006`](adr/ADR-001-009.md#adr-006-handling-categoricalbinary-features--model-segregation-for-is_privileged)                         |
+| **ADR-007** | Statistical Anomaly Threshold            | Dynamic 99th-percentile cutoff derived from normal validation reconstruction errors with per-feature error decomposition.                                       | [`docs/adr/ADR-001-009.md#adr-007`](adr/ADR-001-009.md#adr-007-anomaly-threshold--statistical-percentile-99th--feature-attribution)                         |
+| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for low-latency (<100ms) execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md#adr-008-deployment-strategy--onnx--jvm-integration)                         |
+| **ADR-009** | Explainability                           | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-001-009.md#adr-009`](adr/ADR-001-009.md#adr-009-explainability)                         |
 | **ADR-010** | Feature Definitions & Engineering Schema | Formal contract for raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
 
 ---
@@ -144,7 +143,8 @@ anomaly-finder/
 ├── scripts/                           # Ops and training execution scripts
 │   ├── train_model.py                 # Full end-to-end pipeline orchestrator
 │   ├── train_privileged.py            # Dedicated privileged model training script
-│   └── export_onnx.py                 # ONNX export utility for JVM deployment
+│   ├── export_onnx.py                 # ONNX export utility for JVM deployment
+│   └── sanitize_encodings.py          # Invisible Unicode check and cleanup
 │
 ├── models/                            # Serialized model weights, ONNX graphs, and scalers
 │   ├── model_standard.pt
@@ -156,7 +156,7 @@ anomaly-finder/
 │   └── thresholds.json
 │
 ├── notebooks/                         # Interactive Jupyter notebooks for analysis and visualization
-│   ├── 01_exploration.ipynb           # EDA & cyclical feature engineering walkthrough
+│   ├── 01_exploration.ipynb           # Exploratory Data Analysis (EDA) & cyclic feature engineering walkthrough
 │   ├── 02_training.ipynb              # Autoencoder training & threshold tuning
 │   └── 03_dashboard.ipynb             # Interactive scoring dashboard & attribution visualization
 │
@@ -192,5 +192,6 @@ anomaly-finder/
 │
 ├── pyproject.toml                     # Python project and pytest/coverage config
 ├── requirements.txt                   # Pinned dependency manifest
+├── STYLE.md                           # Style guide for docs and README
 └── README.md                          # Project introduction and quick reference
 ```

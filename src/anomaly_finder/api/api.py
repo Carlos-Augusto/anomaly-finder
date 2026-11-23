@@ -72,7 +72,7 @@ def get_detector() -> AnomalyDetector:
 
 
 class SessionSchema(BaseModel):
-    hour: float = Field(..., ge=0.0, le=24.0, description="Hour of the day (0-23)")
+    hour: float = Field(..., ge=0.0, lt=24.0, description="Hour of the day (0 <= hour < 24)")
     day_of_week: float = Field(..., ge=0.0, le=6.0, description="Day of week (0=Mon, 6=Sun)")
     geo_distance: float = Field(..., ge=0.0, description="Distance from typical location in km")
     session_duration: float = Field(..., ge=0.0, description="Session length in seconds")

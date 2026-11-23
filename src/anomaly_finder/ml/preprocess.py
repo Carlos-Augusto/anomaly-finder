@@ -39,7 +39,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """Applies cyclic encoding on Hour/Day and log1p on Geolocation Distance.
 
     Converts raw 7 continuous + 2 time features into 11 engineered features:
-    - hour (0-23) -> sin_hour, cos_hour
+    - hour (0 <= hour < 24) -> sin_hour, cos_hour
     - day_of_week (0-6) -> sin_day, cos_day
     - geo_distance -> log(1 + geo_distance)
     - 6 raw behavioral columns preserved

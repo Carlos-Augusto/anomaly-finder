@@ -21,13 +21,13 @@ export PYTHONPATH=src:.
 ## 2. Run Full Training
 
 Execute the end-to-end orchestration pipeline to generate synthetic normal/anomalous session baselines, train the
-standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export ONNX models.
+standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export Open Neural Network Exchange (ONNX) models.
 
 ```bash
 python scripts/train_model.py
 ```
 
-### Outputs Generated:
+### Outputs Generated
 
 - `models/model_standard.pt`, `models/model_privileged.pt`
 - `models/model_standard.onnx`, `models/model_privileged.onnx`
@@ -39,15 +39,15 @@ python scripts/train_model.py
 
 ## 3. Run Admin CLI
 
-Score individual user sessions with on-the-fly reconstruction error attribution and MDR explainability breakdowns.
+Score individual user sessions with on-the-fly reconstruction error attribution and explainability breakdowns.
 
-### Normal Session:
+### Normal Session
 
 ```bash
 python -m anomaly_finder.cli.cli --hour 14 --day 2 --geo-distance 15 --duration 1800 --resources 12 --failed-logins 0 --data-transfer 15 --concurrent-sessions 1 --actions 45
 ```
 
-### Privileged Anomaly Session:
+### Privileged Anomaly Session
 
 ```bash
 python -m anomaly_finder.cli.cli --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
@@ -103,8 +103,8 @@ ruff format --check .
 
 ```bash
 # Lint all files
-ruff check . 
+ruff check .
 
 # Lint only one error type
-ruff check --select F401  .   
+ruff check --select F401  .
 ```

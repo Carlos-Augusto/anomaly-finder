@@ -1,4 +1,4 @@
-# Analysis: Dying ReLU Mitigation & Network Stability
+# Dying ReLU Mitigation & Network Stability
 
 ## 1. Overview of the Dying ReLU Phenomenon
 
@@ -27,8 +27,8 @@ fidelity, and wastes computational resources.
 
 ## 2. Key Mechanisms Preventing Dying Neurons in This System
 
-In this architecture (`src/anomaly_finder/ml/model.py`, `src/anomaly_finder/ml/preprocess.py`, `src/anomaly_finder/ml/train.py`), multiple complementary design choices work
-together to ensure persistent neuron viability and gradient flow.
+In this architecture (`src/anomaly_finder/ml/model.py`, `src/anomaly_finder/ml/preprocess.py`, `src/anomaly_finder/ml/train.py`), several design choices work
+together to maintain neuron viability and gradient flow.
 
 ### 2.1. Feature Normalization & Preprocessing Pipeline (`src/anomaly_finder/ml/preprocess.py`)
 
@@ -39,7 +39,7 @@ together to ensure persistent neuron viability and gradient flow.
 - **Logarithmic Compression (`log1p`):** Geolocation distance exhibits heavy-tailed, exponential behavior.
   Applying $\log (1 + x)$ squashes extreme outliers into a compact dynamic range, preventing severe loss spikes that
   would trigger catastrophic gradient updates and push biases deep into negative territory.
-- **Continuous Cyclic Encodings:** Temporal features (`hour` $\in [0, 23]$ and `day_of_week` $\in [0, 6]$) are encoded
+- **Continuous Cyclic Encodings:** Temporal features (`hour` $\in [0, 24)$ and `day_of_week` $\in [0, 6]$) are encoded
   into sine and cosine pairs bounded in $[-1, 1]$. This prevents artificial discontinuities and steep boundary steps.
 
 ### 2.2. Batch Normalization Layer (`nn.BatchNorm1d`)
@@ -59,7 +59,7 @@ together to ensure persistent neuron viability and gradient flow.
   )
   ```
 - Batch Normalization dynamically normalizes intermediate layer outputs over each mini-batch. Re-centering activation
-  distributions prevents systematic negative drift and guarantees that a stable portion of inputs remains in the active
+  distributions prevents systematic negative drift and helps keep a portion of inputs in the active
   positive regime $(z > 0)$.
 
 ### 2.3. Adaptive Optimization & Controlled Learning Rate (`src/anomaly_finder/ml/train.py`)
@@ -75,7 +75,7 @@ together to ensure persistent neuron viability and gradient flow.
 
 - **Compact Depth Hierarchy $(32 \to 16 \to 6 \to 16 \to 32)$:** With only 2 hidden layers in the encoder and decoder,
   gradient propagation distances are short, preventing gradient dissipation.
-- **Linear Output Activation (Identity, ADR-004):** The output layer uses unconstrained identity activation rather than
+- **Linear Output Activation (Identity, Architectural Decision Record (ADR) ADR-004):** The output layer uses unconstrained identity activation rather than
   Sigmoid or Tanh. Under Mean Squared Error (MSE), the reconstruction error gradient:
 
 $$

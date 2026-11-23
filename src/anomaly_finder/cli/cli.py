@@ -22,7 +22,7 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description="IAM Session Anomaly Detection CLI (Decisions 1-9 compliant)"
     )
-    parser.add_argument("--hour", type=float, default=14.0, help="Hour of the day (0-23)")
+    parser.add_argument("--hour", type=float, default=14.0, help="Hour of the day (0 <= hour < 24)")
     parser.add_argument("--day", type=float, default=2.0, help="Day of the week (0=Mon, 6=Sun)")
     parser.add_argument(
         "--geo-distance", type=float, default=15.0, help="Geolocation distance in km"
@@ -43,7 +43,7 @@ def parse_args():
         "--privileged", action="store_true", help="Flag indicating user is privileged/admin"
     )
     parser.add_argument(
-        "--use-onnx", action="store_true", help="Use ONNX runtime instead of PyTorch"
+        "--use-onnx", action="store_true", help="Use ONNX Runtime instead of PyTorch"
     )
     parser.add_argument("--json", action="store_true", help="Output results formatted as JSON")
     return parser.parse_args()
@@ -94,7 +94,7 @@ def run_cli():
         f"Anomaly Verdict       : {'🚨 ANOMALY DETECTED' if result['is_anomaly'] else '✅ NORMAL SESSION'}"
     )
     print("------------------------------------------")
-    print("Per-Feature Reconstruction Error Breakdown (MDR Explainability):")
+    print("Per-Feature Reconstruction Error Breakdown:")
     for feature, error in result["feature_attribution"].items():
         bar = "█" * min(30, int(error * 10))
         print(f"  - {feature:<22} : {error:.6f} {bar}")

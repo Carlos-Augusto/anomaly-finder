@@ -1,7 +1,7 @@
 # IAM Behavioral Anomaly Detection System
 
-An unsupervised deep learning anomaly detection system for user behavioral analysis within a JVM-based IAM (Identity &
-Access Management) ecosystem.
+An unsupervised deep learning anomaly detection system for user behavioral analysis within an
+Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine (JVM).
 
 ---
 
@@ -16,41 +16,39 @@ Access Management) ecosystem.
 - **Model Segregation:** Separate models for Standard (`model_standard.pt`) and Privileged (`model_privileged.pt`)
   users.
 - **Dynamic Thresholding:** Calibrated at 99th percentile of validation reconstruction errors.
-- **Explainability & MDR Compliance:** Per-feature reconstruction error attribution ranking root cause signals.
-- **ONNX Deployment:** Exportable to ONNX for JVM microservice execution with sub-100ms latency.
+- **Explainability:** Per-feature reconstruction error attribution ranking root-cause signals.
+- **ONNX Deployment:** Exportable to Open Neural Network Exchange (ONNX) for JVM microservice execution with sub-100ms latency.
 
 ---
 
 ## Documentation
 
-Comprehensive documentation is organized in the [`docs/`](docs/) directory:
+Documentation is in the [`docs/`](docs/) directory:
 
 | Document                                                                                              | Description                                                                                                    |
 |-------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [**Quickstart Guide**](docs/quickstart.md)                                                            | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                        |
-| [**Architecture & System Design**](docs/architecture.md)                                              | Complete system architecture, autoencoder design rationale, and decision traceability matrix (ADR-000–010).    |
+| [**Architecture & System Design**](docs/architecture.md)                                              | System architecture, autoencoder design rationale, and traceability matrix of Architectural Decision Records (ADR-000 to ADR-010).    |
 | [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Mathematical and operational guide to cyclic time encoding, log compression, and StandardScaler normalization. |
 | [**Dying ReLU Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
-| [**Technical Whitepaper / Article**](docs/articles/maximizing-identity-security-deep-autoencoders.md) | Deep dive article on maximizing IAM security with behavioral autoencoders.                                     |
-| [**Architectural Decision Records (ADRs)**](docs/adr/)                                                | Formal ADR records (ADR-000 Python Stack, ADR 1–9, and ADR-010 Feature Definitions).                           |
+| [**Technical Whitepaper / Article**](docs/articles/maximizing-identity-security-deep-autoencoders.md) | Article on detecting IAM anomalies with behavioral autoencoders.                                     |
+| [**Architectural Decision Records (ADRs)**](docs/adr/)                                                | Records (ADR-000 Python Stack, ADR-001 to ADR-009, and ADR-010 Feature Definitions).                           |
 | [**REST API Documentation**](docs/api.md)                                                             | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
 | [**Admin CLI Guide**](docs/cli.md)                                                                    | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
-| [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
+| [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for Exploratory Data Analysis, EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
 
 ---
 
 ## Project Layout
 
-- `src/anomaly_finder/` — Core package containing `ml/` (autoencoder, preprocessing, training, inference), `api/` (FastAPI REST service), `cli/` (Admin CLI tool), and `config.py` (shared configuration).
-- `scripts/` — Operational and one-off execution tasks (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
-- `models/` — Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
-- `notebooks/` — Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
-- `outputs/` — Generated training loss curves, threshold calibration reports, and audit logs.
-- `docs/` — System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
-- `tests/` — Pytest unit and integration test suite organized in `tests/ml/`, `tests/api/`, and `tests/cli/`.
+- `src/anomaly_finder/`: Core package containing `ml/` (autoencoder, preprocessing, training, inference), `api/` (FastAPI REST service), `cli/` (Admin CLI tool), and `config.py` (shared configuration).
+- `scripts/`: Operational and one-off execution tasks (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
+- `models/`: Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
+- `notebooks/`: Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
+- `outputs/`: Generated training loss curves, threshold calibration reports, and audit logs.
+- `docs/`: System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
+- `tests/`: Pytest unit and integration test suite organized in `tests/ml/`, `tests/api/`, and `tests/cli/`.
 
-> For the complete annotated file-by-file breakdown, see
->
-the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
+> For the annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
 
 ---
