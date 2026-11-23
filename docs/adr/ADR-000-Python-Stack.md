@@ -13,11 +13,11 @@ within Identity and Access Management (IAM) services based on the Java Virtual M
 ## Decision
 
 - **Deep Learning Framework:** Pure PyTorch (`torch.nn`) with explicit manual training loops. Avoid high-level
-  abstractions like PyTorch Lightning to ensure fine-grained tensor control and auditability.
+  abstractions like PyTorch Lightning to keep fine-grained tensor control and auditability.
 - **Data Preprocessing & Scaling:** Pandas for tabular manipulation, NumPy for vector operations, Scikit-learn
   (`StandardScaler`) for feature normalization.
 - **Inference & Microservices:** FastAPI with Uvicorn for local/admin REST API, ONNX Runtime (`onnxruntime`) for
-  efficient model inference and interoperability with the JVM ecosystem.
+  efficient model inference and interoperability with JVM services.
 - **Testing & Verification:** Pytest for unit and integration testing.
 - **Environment Management:** Local isolated virtual environment (`.venv`) with pinned `requirements.txt`.
 

@@ -9,7 +9,7 @@ missing sophisticated attacks entirely.
 The `anomaly-finder` project addresses this challenge by deploying an unsupervised deep learning framework tailored for
 Identity and Access Management (IAM) environments (including Keycloak and enterprise systems based on the Java Virtual Machine (JVM)). By modeling
 baseline normal behavior and measuring deviations via reconstruction loss, the Mean Squared Error (MSE), the system delivers high-utility anomaly
-detection, sub-100ms operational latency, and actionable root-cause explainability.
+detection, low operational latency, and actionable root-cause explainability.
 
 ---
 
@@ -71,7 +71,7 @@ Raw Telemetry (Keycloak / IAM Logs)
 └──────────────────────┬───────────────────────┘
                        │
                        ▼
-            Sub-100ms Inference API /
+            Low-Latency Inference API /
             Keycloak Event Interceptor
 ```
 
@@ -84,7 +84,7 @@ generalized behavioral archetypes:
 2. **Encoder Stage (`11 -> 32 -> 16`):** Expands inputs into higher-dimensional combinations with Rectified Linear Unit (ReLU) activations,
    Batch Normalization, and 15% Dropout to capture non-linear interactions across features, followed by progressive
    compression.
-3. **Latent Bottleneck (`6 Neurons`):** Constrains the latent space to fewer than half the input dimensions ($\le N/2$).
+3. **Latent Bottleneck (`6 Neurons`):** Constrains the latent space to half the input dimensions ($N/2 = 5.5$), rounded up to 6.
    This bottleneck compels the network to capture essential systemic dynamics rather than memorizing individual
    sessions.
 4. **Decoder Stage (`16 -> 32 -> 11`):** Symmetrically reconstructs the original feature representation from the latent
@@ -162,7 +162,7 @@ To deliver maximum practical utility, the system is designed for low friction ac
 - **PyTorch Training & Verification:** Fully auditable, scriptable training loops with neuron stability safeguards and
   gradient tracking (`src/anomaly_finder/ml/train.py`, `scripts/train_privileged.py`).
 - **ONNX Runtime Export:** Models export to Open Neural Network Exchange (ONNX) `.onnx` graphs (`scripts/export_onnx.py`), enabling JVM microservices and
-  Keycloak event listeners to execute inference in sub-100ms windows without requiring dedicated GPU infrastructure.
+  Keycloak event listeners to execute inference quickly without requiring dedicated GPU infrastructure.
 - **FastAPI REST Service & Admin CLI:** Provides endpoints (`/score`, `/health`, `/thresholds`) and terminal
   inspection utilities (`src/anomaly_finder/cli/cli.py`) for live scoring, automated validation, and continuous auditing.
 
@@ -177,4 +177,4 @@ The `anomaly-finder` framework delivers a balanced, high-efficiency security arc
 2. **Minimizes Analyst Overhead:** Dynamic 99th-percentile calibration and per-feature attribution eliminate alert
    fatigue and accelerate incident resolution.
 3. **Optimizes Computational Resources:** Lightweight symmetric Multilayer Perceptron (MLP) autoencoders combined with ONNX JVM deployment
-   deliver sub-100ms real-time evaluation with minimal hardware overhead.
+   deliver fast real-time evaluation with minimal hardware overhead.

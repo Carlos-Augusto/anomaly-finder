@@ -10,14 +10,14 @@ Identity and Access Management (IAM) ecosystem based on the Java Virtual Machine
 - **Unsupervised Learning:** Autoencoder trained exclusively on normal behavioral sessions (no labeled attack data
   needed).
 - **Symmetric Architecture:** Input (11) -> 32 -> 16 -> Latent (6) -> 16 -> 32 -> Output (11).
-- **Linear Output:** Unbounded linear output ensures extreme outliers produce severe reconstruction errors.
+- **Linear Output:** Unbounded linear output lets extreme outliers produce large reconstruction errors.
 - **Feature Preprocessing:** Cyclic sine/cosine encoding for `Hour` and `Day of Week`; `log(1+x)` compression for
   `Geolocation Distance`.
 - **Model Segregation:** Separate models for Standard (`model_standard.pt`) and Privileged (`model_privileged.pt`)
   users.
 - **Dynamic Thresholding:** Calibrated at 99th percentile of validation reconstruction errors.
 - **Explainability:** Per-feature reconstruction error attribution ranking root-cause signals.
-- **ONNX Deployment:** Exportable to Open Neural Network Exchange (ONNX) for JVM microservice execution with sub-100ms latency.
+- **ONNX Deployment:** Exportable to Open Neural Network Exchange (ONNX) for JVM microservice execution with low latency.
 
 ---
 
@@ -29,7 +29,7 @@ Documentation is in the [`docs/`](docs/) directory:
 |-------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [**Quickstart Guide**](docs/quickstart.md)                                                            | Installation, pipeline execution, CLI usage, REST API launch, and testing instructions.                        |
 | [**Architecture & System Design**](docs/architecture.md)                                              | System architecture, autoencoder design rationale, and traceability matrix of Architectural Decision Records (ADR-000 to ADR-010).    |
-| [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Mathematical and operational guide to cyclic time encoding, log compression, and StandardScaler normalization. |
+| [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Guide to cyclic time encoding, log compression, and StandardScaler normalization. |
 | [**Dying Rectified Linear Unit (ReLU) Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
 | [**Technical Whitepaper / Article**](docs/articles/maximizing-identity-security-deep-autoencoders.md) | Article on detecting IAM anomalies with behavioral autoencoders.                                     |
 | [**Architectural Decision Records (ADRs)**](docs/adr/)                                                | Records (ADR-000 Python Stack, ADR-001 to ADR-009, and ADR-010 Feature Definitions).                           |
@@ -42,11 +42,11 @@ Documentation is in the [`docs/`](docs/) directory:
 ## Project Layout
 
 - `src/anomaly_finder/`: Core package containing `ml/` (autoencoder, preprocessing, training, inference), `api/` (FastAPI REST service), `cli/` (Admin CLI tool), and `config.py` (shared configuration).
-- `scripts/`: Operational and one-off execution tasks (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
+- `scripts/`: Training, export, and maintenance scripts (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
 - `models/`: Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
 - `notebooks/`: Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
 - `outputs/`: Generated training loss curves, threshold calibration reports, and audit logs.
-- `docs/`: System architecture documentation, REST/CLI guides, and formal ADRs (`docs/adr/`).
+- `docs/`: System architecture documentation, REST/CLI guides, and ADRs (`docs/adr/`).
 - `tests/`: Pytest unit and integration test suite organized in `tests/ml/`, `tests/api/`, and `tests/cli/`.
 
 > For the annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).

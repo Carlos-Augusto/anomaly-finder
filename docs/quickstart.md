@@ -7,7 +7,7 @@ and REST API, and executing the test suite.
 
 ## 1. Installation & Environment Setup
 
-Ensure Python 3.10+ (Python 3.12 recommended) is installed.
+Install Python 3.10+ (3.12 recommended).
 
 ```bash
 python3.12 -m venv .venv
@@ -20,7 +20,7 @@ export PYTHONPATH=src:.
 
 ## 2. Run Full Training
 
-Execute the end-to-end orchestration pipeline to generate synthetic normal/anomalous session baselines, train the
+Run the full training pipeline to generate synthetic normal/anomalous session baselines, train the
 standard and privileged autoencoders, calibrate 99th percentile thresholds, generate loss plots, and export Open Neural Network Exchange (ONNX) models.
 
 ```bash
@@ -39,7 +39,7 @@ python scripts/train_model.py
 
 ## 3. Run Admin CLI
 
-Score individual user sessions with on-the-fly reconstruction error attribution and explainability breakdowns.
+Score individual user sessions with reconstruction error attribution and explainability breakdowns.
 
 ### Normal Session
 
@@ -53,7 +53,7 @@ python -m anomaly_finder.cli.cli --hour 14 --day 2 --geo-distance 15 --duration 
 python -m anomaly_finder.cli.cli --privileged --hour 3 --day 6 --geo-distance 9000 --duration 120 --resources 500 --failed-logins 20 --data-transfer 15000 --actions 800
 ```
 
-*For complete CLI parameter documentation and JSON output modes, see [docs/cli.md](cli.md).*
+*For CLI parameter documentation and JSON output modes, see [docs/cli.md](cli.md).*
 
 ---
 
@@ -68,13 +68,13 @@ uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000
 - **Interactive Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Interactive ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
-*For complete endpoint specifications, request schemas, and curl examples, see [docs/api.md](api.md).*
+*For endpoint specifications, request schemas, and curl examples, see [docs/api.md](api.md).*
 
 ---
 
 ## 5. Run Test Suite
 
-Execute the unit and integration test suite across preprocessing, model architectures, inference engines, and API
+Run the unit and integration test suite across preprocessing, model architectures, inference engines, and API
 endpoints.
 
 ```bash

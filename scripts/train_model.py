@@ -1,4 +1,4 @@
-"""Main Orchestration Script for Unsupervised IAM Anomaly Detection System."""
+"""Main Training Script for Unsupervised IAM Anomaly Detection System."""
 
 import os
 

@@ -1,6 +1,6 @@
 # Feature Engineering, Cyclic Encoding & Standardization Guide
 
-This document provides a mathematical and operational explanation of the feature engineering and
+This document provides a mathematical explanation of the feature engineering and
 preprocessing transformations used in the Identity and Access Management (IAM) Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, Architectural Decision Record (ADR) ADR-010).
 
 ---
@@ -69,8 +69,8 @@ $$
 \Delta = \sqrt{ (\sin\theta_1 - \sin\theta_2)^2 + (\cos\theta_1 - \cos\theta_2)^2} = 2\sin\left (\frac{|\theta_1 - \theta_2|}{2}\right)
 $$
 
-- **Smooth Gradient Surface:** Bounded within $[-1.0, 1.0]$, eliminating boundary friction and enabling stable, rapid
-  gradient descent.
+- **Smooth Gradient Surface:** Bounded within $[-1.0, 1.0]$, which removes the boundary jump and helps gradient descent
+  stay stable.
 - **Compact Dimensionality:** Preserves smooth circular geometry using only 2 continuous dimensions per cyclic signal
   (compared to 7 or 24 sparse dimensions with one-hot encoding).
 
@@ -141,15 +141,15 @@ The 11 engineered features have very different units and scales:
 | `concurrent_sessions`   | `[1, ~10]`           | Active sessions count    |
 | `action_count`          | `[0, ~500]`          | Total interactions count |
 
-Without standardization, high-magnitude features (`session_duration`, `data_transfer_mb`) would mathematically dominate
-the objective function and neural activations, while critical security signals (such as `failed_login_count = 5`) would
-exert negligible influence.
+Without standardization, high-magnitude features (`session_duration`, `data_transfer_mb`) would dominate
+the objective function and neural activations, while security signals (such as `failed_login_count = 5`) would
+have little influence.
 
 ---
 
 ### 3.3 Rationale for Equal Optimization Dynamics
 
-Standardization achieves four critical optimization and detection properties:
+Standardization has four benefits for training and detection:
 
 #### 1. Proportional Weight Gradients
 
@@ -161,14 +161,14 @@ $$
 $$
 
 If $x_{\text{sessionDuration}} = 10{,}000$ and $x_{\text{failedLogin}} = 2$, weight updates for session duration
-are $5{,}000\times$ larger. Standardization ensures that all input dimensions have commensurate gradient magnitude,
+are $5{,}000\times$ larger. Standardization ensures that all input dimensions have comparable gradient magnitude,
 allowing the optimizer to learn features concurrently.
 
 #### 2. Well-Conditioned Loss Surface & Rapid Convergence
 
 Unscaled inputs create ill-conditioned, elongated elliptical ravines in parameter space. Gradient descent oscillates
 across the steep walls rather than moving along the minimum. Standardizing features turns the loss landscape
-into spherical/isotropic contours, enabling larger learning rates and faster, stable convergence.
+into rounder contours, enabling larger learning rates and faster, stable convergence.
 
 #### 3. Balanced Reconstruction Error in Anomaly Scoring
 

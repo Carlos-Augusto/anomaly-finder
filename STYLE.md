@@ -1,6 +1,6 @@
 # Style guide
 
-Applies to all prose in this repository, including the README and docs.
+Applies to all prose in this repository, including the README, docs, code comments, docstrings, and notebooks.
 
 ## Voice
 

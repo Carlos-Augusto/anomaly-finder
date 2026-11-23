@@ -14,19 +14,21 @@ volume, and account privilege level).
 
 ### Approach
 
-An undercomplete feedforward autoencoder trained exclusively on *normal* user behavior. The network compresses each
-session into a low-dimensional latent fingerprint and reconstructs the input vector. Sessions deviating from established
-normal behavioral baselines produce elevated reconstruction errors. A statistical decision threshold (calibrated at the
+The system uses an undercomplete feedforward autoencoder (its middle layer is smaller than its input), trained only on *normal* user behavior. The network compresses each
+session into a low-dimensional representation (the latent space) and reconstructs the input vector. Sessions deviating from established
+normal behavioral baselines produce high reconstruction errors.
+
+A statistical decision threshold (calibrated at the
 99th percentile of normal validation errors) flags anomalies, and per-feature reconstruction error attribution
-identifies the primary signal that triggered the alert.
+identifies the main signal behind the alert.
 
 ### Key Architectural Characteristics
 
 - **Unsupervised Learning:** No labeled attack data required; models baseline normal behavior directly from telemetry.
 - **Explainability:** Decomposes Mean Squared Error (MSE) into per-feature attribution rankings.
-- **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to eliminate baseline skew and
+- **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to reduce baseline skew and
   minimize false positives.
-- **High-Throughput Deployment:** Models train in PyTorch and export to Open Neural Network Exchange (ONNX) and run on ONNX Runtime for sub-100ms inference inside JVM
+- **Deployment:** Models train in PyTorch and export to Open Neural Network Exchange (ONNX) and run on ONNX Runtime for fast inference inside JVM
   microservices and Keycloak authentication pipelines.
 
 ---
@@ -88,8 +90,8 @@ The core anomaly detection engine uses a symmetric Multilayer Perceptron (MLP) a
    log-transformed geolocation distances, and normalized behavioral metrics.
 2. **Encoder $(32 \to 16)$:** Expands the 11 inputs into a 32-neuron representation with ReLU, Batch Normalization, and
    15% Dropout to learn non-linear feature interactions, followed by compression into 16 neurons.
-3. **Latent Bottleneck (6 Neurons):** Imposes an information bottleneck $(\le N/2)$ forcing the network to extract core
-   behavioral archetypes without memorizing individual users.
+3. **Latent Bottleneck (6 Neurons):** Limits the information that can pass through ($N/2 = 5.5$, rounded up), forcing the network to extract core
+   behavior patterns without memorizing individual users.
 4. **Decoder $(16 \to 32)$:** Symmetrically reconstructs the latent representation back to the original feature
    dimension.
 5. **Output Layer (11 Dimensions, Linear Activation):** Uses an unconstrained identity activation rather than Sigmoid so
@@ -106,15 +108,15 @@ Architectural Decision Records (ADRs), with rationales, rejected alternatives, a
 |:------------|:-----------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------|
 | **ADR-000** | Python Tech Stack & Architecture         | Pure PyTorch with manual loops for auditability, Scikit-learn/Pandas for transformations, FastAPI for microservices, and ONNX Runtime for JVM interoperability. | [`docs/adr/ADR-000-Python-Stack.md`](adr/ADR-000-Python-Stack.md)               |
 | **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over rule-based or tree-based alternatives.                             | [`docs/adr/ADR-001-009.md#adr-001`](adr/ADR-001-009.md#adr-001-model-selection--undercomplete-feedforward-autoencoder)                         |
-| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons $(\le \text{Input}_{\text{Dim}}/2)$ to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md#adr-002-bottleneck-dimensionality--6-neurons)                         |
+| **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons ($N/2 = 5.5$, rounded up) to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-001-009.md#adr-002`](adr/ADR-001-009.md#adr-002-bottleneck-dimensionality--6-neurons)                         |
 | **ADR-003** | Layer Sizing & Hierarchy                 | Symmetric 32 $\to$ 16 $\to$ 6 $\to$ 16 $\to$ 32 topology for non-linear feature combinations.                                       | [`docs/adr/ADR-001-009.md#adr-003`](adr/ADR-001-009.md#adr-003-layer-sizing--hierarchy--32---16---6-symmetric)                         |
 | **ADR-004** | Output Activation                        | Linear (unbounded) output activation to prevent error clipping on extreme outlier distributions.                                                                | [`docs/adr/ADR-001-009.md#adr-004`](adr/ADR-001-009.md#adr-004-output-activation--linear-identity-over-sigmoid)                         |
 | **ADR-005** | Preprocessing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-001-009.md#adr-005`](adr/ADR-001-009.md#adr-005-feature-preprocessing-architecture--cyclic-encoding--log-transform)                         |
 | **ADR-006** | Categorical Handling & Segregation       | Dual-model segregation routing standard vs. privileged accounts to dedicated autoencoders instead of input flag memorization.                                   | [`docs/adr/ADR-001-009.md#adr-006`](adr/ADR-001-009.md#adr-006-handling-categoricalbinary-features--model-segregation-for-is_privileged)                         |
 | **ADR-007** | Statistical Anomaly Threshold            | Dynamic 99th-percentile cutoff derived from normal validation reconstruction errors with per-feature error decomposition.                                       | [`docs/adr/ADR-001-009.md#adr-007`](adr/ADR-001-009.md#adr-007-anomaly-threshold--statistical-percentile-99th--feature-attribution)                         |
-| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for low-latency (<100ms) execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md#adr-008-deployment-strategy--onnx--jvm-integration)                         |
+| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for low-latency execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-001-009.md#adr-008`](adr/ADR-001-009.md#adr-008-deployment-strategy--onnx--jvm-integration)                         |
 | **ADR-009** | Explainability                           | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-001-009.md#adr-009`](adr/ADR-001-009.md#adr-009-explainability)                         |
-| **ADR-010** | Feature Definitions & Engineering Schema | Formal contract for raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
+| **ADR-010** | Feature Definitions & Engineering Schema | Definitions of raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
 
 ---
 

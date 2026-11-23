@@ -34,7 +34,7 @@ uvicorn anomaly_finder.api.api:app --host 0.0.0.0 --port 8000
 
 ### 1. Health Check (`GET /health`)
 
-Checks the service operational status, current inference runtime engine (`ONNX` or `PyTorch`), and active anomaly
+Returns the service status, current inference runtime engine (`ONNX` or `PyTorch`), and active anomaly
 thresholds.
 
 #### Request
@@ -79,7 +79,7 @@ curl -X GET http://localhost:8000/thresholds
 
 ### 3. Score Single Session (`POST /score`)
 
-Scores an individual IAM session in real time. The request is dynamically routed to the Standard or Privileged
+Scores an individual IAM session in real time. The request is routed to the Standard or Privileged
 autoencoder based on the `is_privileged` flag.
 
 #### Input Schema (`SessionSchema`)

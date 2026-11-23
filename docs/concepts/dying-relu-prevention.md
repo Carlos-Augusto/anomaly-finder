@@ -20,8 +20,8 @@ $$
 $$
 
 When weights or biases are driven into a regime where $z < 0$ across all inputs, the neuron ceases to receive gradient
-updates, rendering it permanently inactive ("dead"). This diminishes overall model capacity, degrades reconstruction
-fidelity, and wastes computational resources.
+updates, rendering it permanently inactive ("dead"). This diminishes overall model capacity, makes reconstruction less
+accurate, and wastes compute.
 
 ---
 
@@ -33,12 +33,12 @@ together to maintain neuron viability and gradient flow.
 ### 2.1. Feature Normalization & Preprocessing Pipeline (`src/anomaly_finder/ml/preprocess.py`)
 
 - **`StandardScaler` Normalization:** All 11 model inputs are standardized to zero mean $(\mu = 0)$ and unit
-  variance $(\sigma = 1)$. This eliminates scale disparities across disparate telemetry features (e.g., raw session
+  variance $(\sigma = 1)$. This removes scale differences between telemetry features (e.g., raw session
   duration in seconds vs. failed login counts), preventing high-magnitude features from overwhelming initial linear
   combinations $\mathbf{w}^T \mathbf{x} + b$.
 - **Logarithmic Compression (`log1p`):** Geolocation distance exhibits heavy-tailed, exponential behavior.
   Applying $\log (1 + x)$ squashes extreme outliers into a compact dynamic range, preventing severe loss spikes that
-  would trigger catastrophic gradient updates and push biases deep into negative territory.
+  would trigger very large gradient updates and push biases deep into negative territory.
 - **Continuous Cyclic Encodings:** Temporal features (`hour` $\in [0, 24)$ and `day_of_week` $\in [0, 6]$) are encoded
   into sine and cosine pairs bounded in $[-1, 1]$. This prevents artificial discontinuities and steep boundary steps.
 
@@ -58,7 +58,7 @@ together to maintain neuron viability and gradient flow.
       nn.ReLU(),
   )
   ```
-- Batch Normalization dynamically normalizes intermediate layer outputs over each mini-batch. Re-centering activation
+- Batch Normalization normalizes intermediate layer outputs over each mini-batch. Re-centering activation
   distributions prevents systematic negative drift and helps keep a portion of inputs in the active
   positive regime $(z > 0)$.
 
@@ -66,14 +66,14 @@ together to maintain neuron viability and gradient flow.
 
 - **Adam Optimizer (`torch.optim.Adam`):** Adaptive moment estimation scales updates by tracking exponential moving
   averages of past gradients ($m_t$) and squared gradients ($v_t$). This individual parameter scaling dampens sudden
-  parameter oscillations and prevents catastrophic single-batch gradient surges that typically cause dying neurons under
+  parameter oscillations and reduces single-batch gradient surges that typically cause dying neurons under
   unconstrained Stochastic Gradient Descent (SGD).
 - **Conservative Learning Rate $(10^{-3})$:** Maintains steady parameter convergence without excessive step sizes.
 - **$L_2$ Weight Decay $(10^{-5})$:** Applies regularizing weight shrinkage to prevent unbounded weight growth.
 
 ### 2.4. Architectural Sizing & Unbounded Linear Output
 
-- **Compact Depth Hierarchy $(32 \to 16 \to 6 \to 16 \to 32)$:** With only 2 hidden layers in the encoder and decoder,
+- **Compact Depth Hierarchy $(32 \to 16 \to 6 \to 16 \to 32)$:** With only 2 hidden layers on each side of the bottleneck,
   gradient propagation distances are short, preventing gradient dissipation.
 - **Linear Output Activation (Identity, Architectural Decision Record (ADR) ADR-004):** The output layer uses unconstrained identity activation rather than
   Sigmoid or Tanh. Under Mean Squared Error (MSE), the reconstruction error gradient:
@@ -88,13 +88,13 @@ the latent bottleneck and encoder layers.
 ### 2.5. Fan-In Scaled Weight Initialization
 
 - PyTorch defaults to Kaiming (He) Uniform initialization for `nn.Linear` layers ($U (-\sqrt{k}, \sqrt{k})$
-  where $k = 1 / \text{inFeatures}$). This scales weight variance inversely with layer fan-in, ensuring initial
-  activations are well-distributed across the zero boundary rather than biased into negative saturation.
+  where $k = 1 / \text{inFeatures}$). This scales weight variance inversely with layer fan-in (the number of inputs), so initial
+  activations are spread across the zero boundary rather than biased into negative saturation.
 
 ### 2.6. Dropout Regularization (`Dropout(0.15)`)
 
-- Randomly disabling 15% of active nodes during training prevents co-adaptation and forces distributed representations
-  across all available units, maximizing functional utility across the entire layer capacity.
+- Randomly disabling 15% of active nodes during training prevents co-adaptation (neurons relying too much on each other) and forces distributed representations
+  across all available units, so more of the layer stays in use.
 
 ---
 
@@ -103,7 +103,7 @@ the latent bottleneck and encoder layers.
 | Component                                    | Safeguard Mechanism                                   | Direct Benefit on Neuron Viability                                        |
 |:---------------------------------------------|:------------------------------------------------------|:--------------------------------------------------------------------------|
 | **`src/anomaly_finder/ml/preprocess.py`**    | `StandardScaler`, `log1p`, cyclic sine/cosine         | Bounds input domain, prevents outlier-induced negative bias drift         |
-| **`src/anomaly_finder/ml/model.py`**         | `BatchNorm1d(32)`                                     | Dynamically re-centers hidden layer distribution around zero              |
-| **`src/anomaly_finder/ml/model.py`**         | Linear output activation                              | Eliminates saturation; preserves full gradient flow back through network  |
+| **`src/anomaly_finder/ml/model.py`**         | `BatchNorm1d(32)`                                     | Re-centers hidden layer distribution around zero              |
+| **`src/anomaly_finder/ml/model.py`**         | Linear output activation                              | Avoids saturation; preserves full gradient flow back through network  |
 | **`src/anomaly_finder/ml/train.py`**         | Adam optimizer $(\text{lr}=10^{-3}, \lambda=10^{-5})$ | Dampens gradient spikes; prevents overshoot into permanently negative $z$ |
 | **PyTorch Core**        | Kaiming uniform initialization                        | Balances initial variance to avoid premature zero-gradient states         |

@@ -8,7 +8,7 @@ Accepted
 
 User behavioral anomaly detection in Identity and Access Management (IAM) requires monitoring sessions across temporal,
 spatial, authentication, and workload dimensions. Raw session telemetry collected from authentication brokers (e.g.,
-Keycloak) and audit logs contains heterogeneous data types: cyclic temporal metrics, unbounded heavy-tailed geographic
+Keycloak) and audit logs contains mixed data types: cyclic temporal metrics, unbounded heavy-tailed geographic
 distances, discrete event counts, continuous resource volumes, and account privilege classifications.
 
 To ensure deterministic model training, consistent REST API/CLI data contracts, and explainable root-cause attribution,
@@ -28,11 +28,11 @@ The feature schema has two tiers: **Tier 1 (Raw Telemetry Features + Routing Fla
 |:------|:------------------------|:----------------|:---------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 0     | `hour`                  | `int` / `float` | `0 <= hour < 24`             | Hour of day when the session was initiated (UTC or local normalized). Captures off-hours access patterns.                                                                             |
 | 1     | `day_of_week`           | `int` / `float` | `0-6`              | Day of week (`0` = Monday, `6` = Sunday). Identifies weekend vs. weekday anomalous access.                                                                                            |
-| 2     | `geo_distance`          | `float`         | Kilometers $(\ge 0)$ | Geodesic distance from the user's historical baseline location. Identifies impossible travel and geographically anomalous access.                                                     |
+| 2     | `geo_distance`          | `float`         | Kilometers $(\ge 0)$ | Distance along the Earth's surface from the user's historical baseline location. Identifies impossible travel and geographically anomalous access.                                                     |
 | 3     | `session_duration`      | `float`         | Seconds $(\ge 0)$    | Total active duration of the user session. Flags unusually short automated scripts or abnormally prolonged persistent connections.                                                    |
 | 4     | `resource_access_count` | `int` / `float` | Count $(\ge 0)$      | Number of distinct services, endpoints, or assets accessed. Detects reconnaissance and broad lateral movement.                                                                        |
 | 5     | `failed_login_count`    | `int`           | Count $(\ge 0)$      | Number of failed authentication attempts preceding session establishment. Flags brute-force and credential-stuffing attacks.                                                          |
-| 6     | `data_transfer_mb`      | `float`         | Megabytes $(\ge 0)$  | Total egress and ingress data volume transferred during the session. Detects data staging and exfiltration attempts.                                                                  |
+| 6     | `data_transfer_mb`      | `float`         | Megabytes $(\ge 0)$  | Total outbound and inbound data volume transferred during the session. Detects data staging and exfiltration attempts.                                                                  |
 | 7     | `concurrent_sessions`   | `int`           | Count $(\ge 1)$      | Number of simultaneous active sessions under the user account. Detects shared credentials and unauthorized concurrent usage.                                                          |
 | 8     | `action_count`          | `int`           | Count $(\ge 0)$      | Total discrete API calls, clicks, or interactions executed during the session. Measures session intensity and automation.                                                             |
 | 9     | `is_privileged`         | `int` / `bool`  | `0` or `1`           | Binary routing flag. Indicates administrative/privileged accounts. **Note:** As per ADR-006 (Architectural Decision Record), this is not fed to the model; it routes sessions between Standard and Privileged models. |
@@ -79,7 +79,7 @@ $$
 z = \frac{x - \mu}{\sigma}
 $$
 
-- *Rationale:* Normalizes feature distributions to zero mean and unit variance, ensuring equal optimization dynamics
+- *Rationale:* Normalizes feature distributions to zero mean and unit variance, so that training treats scales evenly
   across all input dimensions.
 
 ---
@@ -120,9 +120,9 @@ The feature with the highest reconstruction error is reported as `top_signal` to
 
 ### Positive
 
-- **Deterministic Data Contracts:** Establishes unambiguous schemas across CLI (`src/anomaly_finder/cli/cli.py`), REST API
+- **Deterministic Data Contracts:** Defines the schemas across CLI (`src/anomaly_finder/cli/cli.py`), REST API
   (`src/anomaly_finder/api/api.py`), preprocessing (`src/anomaly_finder/ml/preprocess.py`), and inference engine (`src/anomaly_finder/ml/inference.py`).
-- **Traceability:** Formally documents all analyzed behavioral
+- **Traceability:** Documents all analyzed behavioral
   indicators and their mathematical transformations.
 - **Model Stability:** Reduces the risk of gradient explosion from unscaled inputs or cyclic boundary artifacts.
 
