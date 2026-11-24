@@ -1,6 +1,6 @@
-# Behavioral Anomaly Detection System
+# User Session Anomaly Detection
 
-An unsupervised deep learning anomaly detection system for user session behavior.
+An unsupervised deep learning system that detects anomalies in user sessions.
 
 ---
 
@@ -30,7 +30,7 @@ Documentation is in the [`docs/`](docs/) directory:
 | [**Architecture & System Design**](docs/architecture.md)                                              | System architecture, autoencoder design rationale, and traceability matrix of ADRs (ADR-000 to ADR-011).    |
 | [**Feature Engineering & Standardization**](docs/concepts/feature-engineering-and-standardization.md) | Guide to cyclic time encoding, log compression, and StandardScaler normalization. |
 | [**Dying ReLU Mitigation**](docs/concepts/dying-relu-prevention.md)                                   | Analysis of neuron viability, network stability, and gradient flow safeguards.                                 |
-| [**Article**](docs/articles/behavioral-anomaly-detection-autoencoders.md) | Article on detecting unusual user sessions with autoencoders.                                     |
+| [**Article**](docs/articles/user-session-anomaly-detection-autoencoders.md) | Article on detecting unusual user sessions with autoencoders.                                     |
 | [**ADRs**](docs/adr/)                                                | Records (ADR-000 Python Stack, ADR-001 to ADR-009, ADR-010 Feature Definitions, and ADR-011 Project Scope).                           |
 | [**REST API Documentation**](docs/api.md)                                                             | FastAPI endpoint reference, request/response schemas, explainability payloads, and `curl` examples.            |
 | [**Admin CLI Guide**](docs/cli.md)                                                                    | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |

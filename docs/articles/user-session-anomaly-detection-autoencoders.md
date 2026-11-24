@@ -1,4 +1,4 @@
-# Behavioral Anomaly Detection with Deep Autoencoders
+# User Session Anomaly Detection with Autoencoders
 
 Acronyms are also defined in the [glossary](../glossary.md).
 

@@ -9,7 +9,7 @@ Applies to all prose in this repository, including the README, docs, code commen
 - Use exact technical terms where they matter, and explain ones the reader may not know. Avoid business jargon.
 - Define project acronyms in `docs/glossary.md`, not in each document. Link to the glossary from the README and from each document that uses them. Articles in `docs/articles/` also define acronyms on first use. Do not invent definitions. Ask human to confirm. Common acronyms (API, CLI, REST, JSON, GPU, UTC, UTF-8, LF, UI, ID, MB, OK, AM, PM) are exempt.
 - Keep standard machine learning terms (e.g., MSE). Add the meaning if it helps, but do not replace the term, because a substitute can change the meaning.
-- Use one spelling per term: "preprocessing", "autoencoder", "ONNX Runtime", "cyclic". Titles and diagrams may capitalize.
+- Use one spelling per term: "preprocessing", "autoencoder", "ONNX Runtime", "cyclic", "user session anomaly detection". Titles and diagrams may capitalize.
 - Replace adjective stacking and grand claims with what was done and what happened.
 - When replacing an inflated verb, keep everything it covered. "Architected" usually means *designed and built*.
 - Never open with phrases like "In today's fast-paced world" or "In an ever-evolving landscape".

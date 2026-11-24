@@ -4,7 +4,7 @@ Acronyms are defined in the [glossary](glossary.md).
 
 ## 1. System Overview & Problem Statement
 
-This project implements an **unsupervised deep learning anomaly detection system** for user session behavior.
+This project implements an **unsupervised deep learning system** that detects anomalies in user sessions.
 
 ### Problem
 
@@ -119,4 +119,4 @@ ADRs, with rationales, rejected alternatives, and trade-offs, are kept in the [
 | **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime. ADR-011 makes the JVM optional and removes Keycloak as a target.                                                      | [`docs/adr/ADR-008-Deployment-Strategy.md`](adr/ADR-008-Deployment-Strategy.md)                         |
 | **ADR-009** | Explainability                           | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-009-Explainability.md`](adr/ADR-009-Explainability.md)                         |
 | **ADR-010** | Feature Definitions & Engineering Schema | Definitions of raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
-| **ADR-011** | Project Scope | User session behavior from any system, with no IAM or Keycloak target. ONNX export stays and the JVM is optional. | [`docs/adr/ADR-011-Project-Scope.md`](adr/ADR-011-Project-Scope.md) |
+| **ADR-011** | Project Scope | User sessions from any system, with no IAM or Keycloak target. ONNX export stays and the JVM is optional. | [`docs/adr/ADR-011-Project-Scope.md`](adr/ADR-011-Project-Scope.md) |

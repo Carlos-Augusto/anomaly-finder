@@ -2,7 +2,7 @@
 
 Acronyms are defined in the [glossary](glossary.md).
 
-The Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
+`anomaly-finder` includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
 user sessions, inspecting reconstruction errors, and generating explainability reports in terminal or
 JSON formats.
 

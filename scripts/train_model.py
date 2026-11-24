@@ -1,4 +1,4 @@
-"""Main Training Script for Unsupervised User Session Anomaly Detection System."""
+"""Main Training Script for Unsupervised User Session Anomaly Detection."""
 
 import os
 
@@ -14,7 +14,7 @@ from scripts.export_onnx import export_model_to_onnx
 
 def main():
     print("================================================================")
-    print("  BEHAVIORAL ANOMALY DETECTION - ORCHESTRATION PIPELINE    ")
+    print("  USER SESSION ANOMALY DETECTION - ORCHESTRATION PIPELINE  ")
     print("================================================================")
 
     os.makedirs("models", exist_ok=True)
@@ -47,7 +47,7 @@ def main():
     print("\n--- [3/5] Generating Loss Curves and Calibration Report ---")
     plot_loss_curves(hist_std, hist_priv, save_path="outputs/loss_curves.png")
 
-    report_content = f"""Behavioral Anomaly Detection - Calibration Report
+    report_content = f"""User Session Anomaly Detection - Calibration Report
 ======================================================
 Architecture: 11 -> 32 -> 16 -> 6 -> 16 -> 32 -> 11
 Output Activation: Linear (Identity)

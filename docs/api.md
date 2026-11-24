@@ -2,7 +2,7 @@
 
 Acronyms are defined in the [glossary](glossary.md).
 
-The Behavioral Anomaly Detection System includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
+`anomaly-finder` includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 

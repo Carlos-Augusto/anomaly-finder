@@ -3,7 +3,7 @@
 Acronyms are defined in the [glossary](../glossary.md).
 
 This document provides a mathematical explanation of the feature engineering and
-preprocessing transformations used in the Behavioral Anomaly Detection pipeline (`src/anomaly_finder/ml/preprocess.py`, ADR-010).
+preprocessing transformations used in the user session anomaly detection pipeline (`src/anomaly_finder/ml/preprocess.py`, ADR-010).
 
 ---
 

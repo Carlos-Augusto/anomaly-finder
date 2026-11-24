@@ -1,4 +1,4 @@
-"""Admin CLI for Single-Session Behavioral Anomaly Detection."""
+"""Admin CLI for User Session Anomaly Detection."""
 
 import argparse
 import json
