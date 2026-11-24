@@ -37,19 +37,3 @@ Documentation is in the [`docs/`](docs/) directory:
 | [**Admin CLI Guide**](docs/cli.md)                                                                    | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
 | [**Glossary**](docs/glossary.md) | Definitions of the acronyms used in this repository. |
 | [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
-
----
-
-## Project Layout
-
-- `src/anomaly_finder/`: Core package containing `ml/` (autoencoder, preprocessing, training, inference), `api/` (FastAPI REST service), `cli/` (Admin CLI tool), and `config.py` (shared configuration).
-- `scripts/`: Training, export, and maintenance scripts (`train_model.py`, `train_privileged.py`, `export_onnx.py`).
-- `models/`: Serialized PyTorch checkpoints (`.pt`), ONNX graphs (`.onnx`), and preprocessor scalers (`.pkl`).
-- `notebooks/`: Interactive Jupyter walkthroughs for data exploration, model training, and dashboarding.
-- `outputs/`: Generated training loss curves, threshold calibration reports, and audit logs.
-- `docs/`: System architecture documentation, REST/CLI guides, and ADRs (`docs/adr/`).
-- `tests/`: Pytest unit and integration test suite organized in `tests/ml/`, `tests/api/`, and `tests/cli/`.
-
-> For the annotated file-by-file breakdown, see the [Repository & Directory Structure in docs/architecture.md](docs/architecture.md#4-repository--directory-structure).
-
----
