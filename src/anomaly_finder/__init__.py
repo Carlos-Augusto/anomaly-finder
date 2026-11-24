@@ -1,4 +1,4 @@
-"""Anomaly Detection System for IAM User Behavioral Analysis."""
+"""Anomaly Detection System for User Session Behavior."""
 
 from anomaly_finder.ml.inference import AnomalyDetector
 from anomaly_finder.ml.model import Autoencoder

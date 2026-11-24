@@ -4,7 +4,7 @@ Acronyms are defined in the [glossary](../glossary.md).
 
 ## Status
 
-Accepted
+Accepted. [ADR-011](ADR-011-Project-Scope.md) changes the deployment context.
 
 ## Context & Problem Statement
 

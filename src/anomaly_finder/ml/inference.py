@@ -16,7 +16,7 @@ from anomaly_finder.ml.preprocess import (
 
 
 class AnomalyDetector:
-    """Multi-model Inference Engine for Unsupervised IAM Session Anomaly Detection.
+    """Multi-model Inference Engine for Unsupervised User Session Anomaly Detection.
 
     Supports:
     - Model segregation for Standard vs Privileged users.

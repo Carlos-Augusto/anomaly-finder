@@ -1,4 +1,4 @@
-"""FastAPI REST API for IAM Session Anomaly Detection."""
+"""FastAPI REST API for User Session Anomaly Detection."""
 
 import logging
 import os
@@ -29,7 +29,7 @@ LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in (
 )
 
 app = FastAPI(
-    title="IAM Behavioral Anomaly Detection Engine",
+    title="Behavioral Anomaly Detection Engine",
     description="Undercomplete Autoencoder REST Service",
     version="1.0.0",
 )
@@ -82,7 +82,9 @@ class SessionSchema(BaseModel):
     failed_login_count: float = Field(..., ge=0.0, description="Pre-session failed logins")
     data_transfer_mb: float = Field(..., ge=0.0, description="Total data transferred in MB")
     concurrent_sessions: float = Field(1.0, ge=0.0, description="Concurrent active sessions")
-    action_count: float = Field(..., ge=0.0, description="Total API / IAM actions executed")
+    action_count: float = Field(
+        ..., ge=0.0, description="Total API calls or other actions executed"
+    )
     is_privileged: bool = Field(
         False, description="Whether the user is an admin / privileged account"
     )

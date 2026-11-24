@@ -1,1 +1,1 @@
-"""CLI interface for IAM anomaly detection analysis."""
+"""CLI interface for user session anomaly detection analysis."""

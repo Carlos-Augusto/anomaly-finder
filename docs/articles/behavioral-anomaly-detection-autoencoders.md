@@ -6,7 +6,7 @@ An account with a valid password can still be in the wrong hands. A login at 3 A
 large download may be an attack even when each signal alone looks acceptable. Fixed rules check signals one at a time, so
 they can miss the combination or raise alerts on normal work.
 
-The `anomaly-finder` project takes a different approach for Identity and Access Management (IAM) sessions. It learns what
+The `anomaly-finder` project takes a different approach for user sessions. It learns what
 normal sessions look like and flags the ones it cannot reproduce well. Each result also shows which signals
 contributed most.
 
