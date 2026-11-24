@@ -33,6 +33,8 @@ The system uses an undercomplete autoencoder, a neural network with a middle lay
 each session and then rebuilds it. Because it only sees normal sessions in training, unusual sessions tend to be
 rebuilt with a larger error.
 
+The model uses Mean Squared Error (MSE) to measure the difference between the input and the rebuilt session.
+
 ```
      Raw Session Telemetry
                │

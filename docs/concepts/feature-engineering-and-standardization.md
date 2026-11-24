@@ -166,11 +166,11 @@ If $x_{\text{sessionDuration}} = 10{,}000$ and $x_{\text{failedLogin}} = 2$, wei
 are $5{,}000\times$ larger. Standardization ensures that all input dimensions have comparable gradient magnitude,
 allowing the optimizer to learn features concurrently.
 
-#### 2. Well-Conditioned Loss Surface & Rapid Convergence
+#### 2. Well-Conditioned Loss Surface & Convergence
 
 Unscaled inputs create ill-conditioned, elongated elliptical ravines in parameter space. Gradient descent oscillates
 across the steep walls rather than moving along the minimum. Standardizing features turns the loss landscape
-into rounder contours, enabling larger learning rates and faster, stable convergence.
+into rounder contours, which can allow larger learning rates and more stable convergence.
 
 #### 3. Balanced Reconstruction Error in Anomaly Scoring
 

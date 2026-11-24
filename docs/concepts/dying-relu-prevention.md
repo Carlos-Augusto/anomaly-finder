@@ -21,8 +21,8 @@ $$
 \frac{\partial L}{\partial \mathbf{w}} = \frac{\partial L}{\partial a} \cdot \frac{\partial a}{\partial z} \cdot \mathbf{x} = 0 \quad (\text{when } z \le 0)
 $$
 
-When weights or biases are driven into a regime where $z < 0$ across all inputs, the neuron ceases to receive gradient
-updates, rendering it permanently inactive ("dead"). This diminishes overall model capacity, makes reconstruction less
+When weights or biases are driven into a regime where $z < 0$ across all inputs, the neuron stops receiving gradient
+updates, leaving it permanently inactive ("dead"). This reduces overall model capacity, makes reconstruction less
 accurate, and wastes compute.
 
 ---

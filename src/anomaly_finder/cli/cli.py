@@ -19,9 +19,7 @@ from anomaly_finder.ml.inference import AnomalyDetector
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(
-        description="IAM Session Anomaly Detection CLI (Decisions 1-9 compliant)"
-    )
+    parser = argparse.ArgumentParser(description="IAM Session Anomaly Detection CLI")
     parser.add_argument("--hour", type=float, default=14.0, help="Hour of the day (0 <= hour < 24)")
     parser.add_argument("--day", type=float, default=2.0, help="Day of the week (0=Mon, 6=Sun)")
     parser.add_argument(

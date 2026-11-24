@@ -10,7 +10,7 @@ IAM ecosystem based on the JVM.
 ### Problem
 
 Detect anomalous user sessions (which may point to compromised accounts, credential misuse, or insider threats) without
-relying on labeled attack datasets. Traditional rule-based security filters cannot capture the complex, non-linear
+relying on labeled attack datasets. Rule-based security filters can miss non-linear
 interactions between multi-dimensional behavioral signals (such as time of day, geolocation distance, resource access
 volume, and account privilege level).
 
@@ -145,7 +145,7 @@ anomaly-finder/
 │           └── cli.py                 # Admin CLI utility for single-session scoring & JSON output
 │
 ├── scripts/                           # Ops and training execution scripts
-│   ├── train_model.py                 # Full end-to-end pipeline orchestrator
+│   ├── train_model.py                 # Trains, exports, and evaluates both models
 │   ├── train_privileged.py            # Dedicated privileged model training script
 │   ├── export_onnx.py                 # ONNX export utility for JVM deployment
 │   └── sanitize_encodings.py          # Invisible Unicode check and cleanup

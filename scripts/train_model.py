@@ -112,7 +112,7 @@ Artifacts:
     print(f"  - Recall    : {recall * 100:.2f}%")
     print(f"  - F1-Score  : {f1 * 100:.2f}%")
     print(
-        f"  - Normal FP rate: {fp / (tn + fp) * 100:.2f}% (Aligned with ~1% 99th percentile design)"
+        f"  - Normal FP rate: {fp / (tn + fp) * 100:.2f}% (99th percentile threshold targets ~1%)"
     )
 
     # Save anomalies log

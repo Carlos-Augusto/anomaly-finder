@@ -1,4 +1,4 @@
-"""Export PyTorch Autoencoder Models to ONNX Format for JVM and Edge Serving."""
+"""Export PyTorch Autoencoder Models to ONNX Format for JVM Serving."""
 
 import json
 import os

@@ -30,7 +30,7 @@ LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in (
 
 app = FastAPI(
     title="IAM Behavioral Anomaly Detection Engine",
-    description="Undercomplete Autoencoder REST Service (Decisions 1-9 compliant)",
+    description="Undercomplete Autoencoder REST Service",
     version="1.0.0",
 )
 
