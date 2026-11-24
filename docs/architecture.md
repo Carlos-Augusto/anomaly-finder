@@ -29,7 +29,7 @@ identifies the main signal behind the alert.
 - **Unsupervised Learning:** No labeled attack data required; models baseline normal behavior directly from telemetry.
 - **Explainability:** Decomposes MSE into per-feature attribution rankings.
 - **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to reduce baseline skew and
-  minimize false positives.
+  false positives.
 - **Deployment:** Models train in PyTorch and export to ONNX and run on ONNX Runtime for inference inside JVM
   microservices and Keycloak authentication pipelines.
 
@@ -62,6 +62,7 @@ The core anomaly detection engine uses a symmetric MLP autoencoder topology with
                     ┌─────────────────────────────────────┐
                     │      BOTTLENECK / LATENT SPACE      │
                     │          (6 Neurons)                │
+                    │               ReLU                  │
                     │   "The Compressed Fingerprint"      │
                     └─────────────────┬───────────────────┘
                                       │
@@ -92,7 +93,7 @@ The core anomaly detection engine uses a symmetric MLP autoencoder topology with
    log-transformed geolocation distances, and normalized behavioral metrics.
 2. **Encoder $(32 \to 16)$:** Expands the 11 inputs into a 32-neuron representation with ReLU, Batch Normalization, and
    15% Dropout to learn non-linear feature interactions, followed by compression into 16 neurons.
-3. **Latent Bottleneck (6 Neurons):** Limits the information that can pass through ($N/2 = 5.5$, rounded up), forcing the network to extract core
+3. **Latent Bottleneck (6 Neurons, ReLU):** Limits the information that can pass through ($N/2 = 5.5$, rounded up), forcing the network to extract core
    behavior patterns without memorizing individual users.
 4. **Decoder $(16 \to 32)$:** Symmetrically reconstructs the latent representation back to the original feature
    dimension.
@@ -109,7 +110,7 @@ ADRs, with rationales, rejected alternatives, and trade-offs, are kept in the [
 | Decision ID | Topic                                    | Key Architectural Principle                                                                                                                                     | Authoritative Record                                                            |
 |:------------|:-----------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------|
 | **ADR-000** | Python Tech Stack & Architecture         | Pure PyTorch with manual loops for auditability, Scikit-learn/Pandas for transformations, FastAPI for microservices, and ONNX Runtime for JVM interoperability. | [`docs/adr/ADR-000-Python-Stack.md`](adr/ADR-000-Python-Stack.md)               |
-| **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over rule-based or tree-based alternatives.                             | [`docs/adr/ADR-001-Model-Selection.md`](adr/ADR-001-Model-Selection.md)                         |
+| **ADR-001** | Model Selection                          | Unsupervised undercomplete feedforward autoencoder learning normal behavioral manifolds over Isolation Forest, Elliptic Envelope, and VAE alternatives.                             | [`docs/adr/ADR-001-Model-Selection.md`](adr/ADR-001-Model-Selection.md)                         |
 | **ADR-002** | Bottleneck Dimensionality                | Compressed latent space of exactly 6 neurons ($N/2 = 5.5$, rounded up) to prevent user identity memorization and overfitting.                         | [`docs/adr/ADR-002-Bottleneck-Dimensionality.md`](adr/ADR-002-Bottleneck-Dimensionality.md)                         |
 | **ADR-003** | Layer Sizing & Hierarchy                 | Symmetric 32 $\to$ 16 $\to$ 6 $\to$ 16 $\to$ 32 topology for non-linear feature combinations.                                       | [`docs/adr/ADR-003-Layer-Sizing.md`](adr/ADR-003-Layer-Sizing.md)                         |
 | **ADR-004** | Output Activation                        | Linear (unbounded) output activation to prevent error clipping on extreme outlier distributions.                                                                | [`docs/adr/ADR-004-Output-Activation.md`](adr/ADR-004-Output-Activation.md)                         |
