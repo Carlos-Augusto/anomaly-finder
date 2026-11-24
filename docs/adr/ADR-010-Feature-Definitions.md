@@ -4,7 +4,8 @@ Acronyms are defined in the [glossary](../glossary.md).
 
 ## Status
 
-Accepted. [ADR-011](ADR-011-Project-Scope.md) changes the project scope.
+Accepted. [ADR-011](ADR-011-Project-Scope.md) supersedes only the IAM scope. The feature definitions and transformations
+stay in effect.
 
 ## Context & Problem Statement
 
