@@ -2,7 +2,7 @@
 
 Acronyms are defined in the [glossary](glossary.md).
 
-The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
+`anomaly-finder` includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
 user sessions, inspecting reconstruction errors, and generating explainability reports in terminal or
 JSON formats.
 
@@ -28,7 +28,7 @@ python -m anomaly_finder.cli.cli [OPTIONS]
 | `--failed-logins`       | `float` | `0.0`    | Pre-session failed login attempts                            |
 | `--data-transfer`       | `float` | `15.0`   | Total data transferred in megabytes (MB)                     |
 | `--concurrent-sessions` | `float` | `1.0`    | Number of concurrent active sessions                         |
-| `--actions`             | `float` | `45.0`   | Total number of IAM / API actions executed                   |
+| `--actions`             | `float` | `45.0`   | Total number of API calls or other actions executed                   |
 | `--privileged`          | flag    | `False`  | Score session against the Privileged User autoencoder        |
 | `--use-onnx`            | flag    | `False`  | Execute inference via ONNX Runtime instead of native PyTorch |
 | `--json`                | flag    | `False`  | Output results formatted as a raw JSON payload               |
@@ -47,7 +47,7 @@ python -m anomaly_finder.cli.cli --hour 14 --day 2 --geo-distance 15 --duration 
 
 ```
 ==========================================
-      IAM SESSION ANOMALY REPORT
+      USER SESSION ANOMALY REPORT
 ==========================================
 User Privilege Group  : STANDARD
 Reconstruction Error  : 0.022760
@@ -81,7 +81,7 @@ python -m anomaly_finder.cli.cli --privileged --hour 3 --day 6 --geo-distance 90
 
 ```
 ==========================================
-      IAM SESSION ANOMALY REPORT
+      USER SESSION ANOMALY REPORT
 ==========================================
 User Privilege Group  : PRIVILEGED
 Reconstruction Error  : 47045.019531

@@ -4,13 +4,14 @@ Acronyms are defined in the [glossary](../glossary.md).
 
 ## Status
 
-Accepted
+Accepted. [ADR-011](ADR-011-Project-Scope.md) supersedes only the IAM scope. The feature definitions and transformations
+stay in effect.
 
 ## Context & Problem Statement
 
 User behavioral anomaly detection in IAM requires monitoring sessions across temporal,
-spatial, authentication, and workload dimensions. Raw session telemetry collected from authentication brokers (e.g.,
-Keycloak) and audit logs contains mixed data types: cyclic temporal metrics, unbounded heavy-tailed geographic
+spatial, authentication, and workload dimensions. Raw session telemetry combined from several sources, such as
+login events, application logs, and network logs, contains mixed data types: cyclic temporal metrics, unbounded heavy-tailed geographic
 distances, discrete event counts, continuous resource volumes, and account privilege classifications.
 
 To ensure deterministic model training, consistent REST API/CLI data contracts, and explainable root-cause attribution,

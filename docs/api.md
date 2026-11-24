@@ -2,7 +2,7 @@
 
 Acronyms are defined in the [glossary](glossary.md).
 
-The IAM Behavioral Anomaly Detection System includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
+`anomaly-finder` includes a FastAPI microservice (`src/anomaly_finder/api/api.py`) exposing
 REST endpoints for health monitoring, threshold inspection, single-session scoring, and batch evaluation with full
 explainability attribution.
 
@@ -81,7 +81,7 @@ curl -X GET http://localhost:8000/thresholds
 
 ### 3. Score Single Session (`POST /score`)
 
-Scores an individual IAM session. The request is routed to the Standard or Privileged
+Scores an individual user session. The request is routed to the Standard or Privileged
 autoencoder based on the `is_privileged` flag.
 
 #### Input Schema (`SessionSchema`)
@@ -96,7 +96,7 @@ autoencoder based on the `is_privileged` flag.
 | `failed_login_count`    | `float` | `≥ 0.0`                 | Number of failed authentication attempts prior to session |
 | `data_transfer_mb`      | `float` | `≥ 0.0`                 | Total data volume transferred during session (MB)         |
 | `concurrent_sessions`   | `float` | `≥ 0.0` (default `1.0`) | Number of concurrent active sessions                      |
-| `action_count`          | `float` | `≥ 0.0`                 | Total API / IAM operations executed                       |
+| `action_count`          | `float` | `≥ 0.0`                 | Total API calls or other actions executed                       |
 | `is_privileged`         | `bool`  | default `false`         | Routes to Standard (`false`) or Privileged (`true`) model |
 
 #### Example Request
@@ -148,7 +148,7 @@ curl -X POST http://localhost:8000/score \
 
 ### 4. Score Batch Sessions (`POST /score/batch`)
 
-Scores a batch of IAM sessions concurrently, returning anomaly decisions and per-feature attribution for each session.
+Scores a batch of user sessions concurrently, returning anomaly decisions and per-feature attribution for each session.
 
 #### Input Schema (`BatchSessionSchema`)
 

@@ -1,4 +1,4 @@
-"""Feature Preprocessing, Engineering, and Synthetic Data Generation for IAM Sessions."""
+"""Feature Preprocessing, Engineering, and Synthetic Data Generation for User Sessions."""
 
 import pickle
 
@@ -125,7 +125,7 @@ def generate_synthetic_data(
     anomaly_rate: float = 0.05,
     seed: int = 42,
 ) -> pd.DataFrame:
-    """Generates synthetic IAM session logs for training and evaluation.
+    """Generates synthetic user session logs for training and evaluation.
 
     Simulates normal vs anomalous behavior tailored to user privilege group:
     - Standard Users: Business hours (8-18), low geo distance (0-50km), moderate resources, 0-1 failed logins.

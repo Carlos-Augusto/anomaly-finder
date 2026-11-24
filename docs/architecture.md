@@ -4,8 +4,7 @@ Acronyms are defined in the [glossary](glossary.md).
 
 ## 1. System Overview & Problem Statement
 
-This project implements an **unsupervised deep learning anomaly detection system** for user behavioral analysis within an
-IAM ecosystem based on the JVM.
+This project implements an **unsupervised deep learning system** that detects anomalies in user sessions.
 
 ### Problem
 
@@ -30,8 +29,8 @@ identifies the main signal behind the alert.
 - **Explainability:** Decomposes MSE into per-feature attribution rankings.
 - **Population Segregation:** Dedicated autoencoders for standard vs. privileged accounts to reduce baseline skew and
   false positives.
-- **Deployment:** Models train in PyTorch and export to ONNX and run on ONNX Runtime for inference inside JVM
-  microservices and Keycloak authentication pipelines.
+- **Deployment:** Models train in PyTorch and can be exported to ONNX, so they can also run on the JVM with ONNX
+  Runtime.
 
 ---
 
@@ -117,6 +116,7 @@ ADRs, with rationales, rejected alternatives, and trade-offs, are kept in the [
 | **ADR-005** | Preprocessing Architecture              | Cyclic sine/cosine encoding for hour/day and logarithmic compression for heavy-tailed geolocation distances.                                                    | [`docs/adr/ADR-005-Feature-Preprocessing.md`](adr/ADR-005-Feature-Preprocessing.md)                         |
 | **ADR-006** | Categorical Handling & Segregation       | Dual-model segregation routing standard vs. privileged accounts to dedicated autoencoders instead of input flag memorization.                                   | [`docs/adr/ADR-006-Model-Segregation.md`](adr/ADR-006-Model-Segregation.md)                         |
 | **ADR-007** | Statistical Anomaly Threshold            | Dynamic 99th-percentile cutoff derived from normal validation reconstruction errors with per-feature error decomposition.                                       | [`docs/adr/ADR-007-Anomaly-Threshold.md`](adr/ADR-007-Anomaly-Threshold.md)                         |
-| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime for execution within JVM microservices and Keycloak IAM.                                                      | [`docs/adr/ADR-008-Deployment-Strategy.md`](adr/ADR-008-Deployment-Strategy.md)                         |
+| **ADR-008** | Deployment Strategy                      | Model export to ONNX, run on ONNX Runtime. ADR-011 makes the JVM optional and removes Keycloak as a target.                                                      | [`docs/adr/ADR-008-Deployment-Strategy.md`](adr/ADR-008-Deployment-Strategy.md)                         |
 | **ADR-009** | Explainability                           | Per-feature squared error attribution ranking root-cause anomalous signals for security analysts.                                                               | [`docs/adr/ADR-009-Explainability.md`](adr/ADR-009-Explainability.md)                         |
 | **ADR-010** | Feature Definitions & Engineering Schema | Definitions of raw session telemetry attributes, mathematical transformations, and the 11-dimensional model input vector.                                  | [`docs/adr/ADR-010-Feature-Definitions.md`](adr/ADR-010-Feature-Definitions.md) |
+| **ADR-011** | Project Scope | User sessions from any system, with no IAM or Keycloak target. ONNX export stays and the JVM is optional. | [`docs/adr/ADR-011-Project-Scope.md`](adr/ADR-011-Project-Scope.md) |

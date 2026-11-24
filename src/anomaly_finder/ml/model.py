@@ -1,4 +1,4 @@
-"""PyTorch Autoencoder Architecture for IAM Behavioral Anomaly Detection."""
+"""PyTorch Autoencoder Architecture for User Session Anomaly Detection."""
 
 import torch
 from torch import nn

@@ -5,7 +5,7 @@ from anomaly_finder.ml.train import run_training_pipeline
 
 
 def main():
-    print("[*] Starting dedicated training for Privileged IAM User model...")
+    print("[*] Starting dedicated training for Privileged User model...")
     model, threshold_priv, history = run_training_pipeline(
         is_privileged=True,
         model_dir="models",

@@ -1,4 +1,4 @@
-"""Admin CLI for Single-Session IAM Behavioral Anomaly Detection."""
+"""Admin CLI for User Session Anomaly Detection."""
 
 import argparse
 import json
@@ -19,7 +19,7 @@ from anomaly_finder.ml.inference import AnomalyDetector
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="IAM Session Anomaly Detection CLI")
+    parser = argparse.ArgumentParser(description="User Session Anomaly Detection CLI")
     parser.add_argument("--hour", type=float, default=14.0, help="Hour of the day (0 <= hour < 24)")
     parser.add_argument("--day", type=float, default=2.0, help="Day of the week (0=Mon, 6=Sun)")
     parser.add_argument(
@@ -83,7 +83,7 @@ def run_cli():
         return
 
     print("\n==========================================")
-    print("      IAM SESSION ANOMALY REPORT          ")
+    print("      USER SESSION ANOMALY REPORT         ")
     print("==========================================")
     print(f"User Privilege Group  : {result['model_group'].upper()}")
     print(f"Reconstruction Error  : {result['reconstruction_error']:.6f}")
