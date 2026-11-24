@@ -1,7 +1,9 @@
 # Admin CLI Documentation
 
+Acronyms are defined in the [glossary](glossary.md).
+
 The IAM Behavioral Anomaly Detection System includes a command-line interface (`src/anomaly_finder/cli/cli.py`) for evaluating individual
-user sessions, inspecting reconstruction errors, and generating regulatory (MDR) explainability reports in terminal or
+user sessions, inspecting reconstruction errors, and generating explainability reports in terminal or
 JSON formats.
 
 ---
@@ -18,7 +20,7 @@ python -m anomaly_finder.cli.cli [OPTIONS]
 
 | Option                  | Type    | Default  | Description                                                  |
 |-------------------------|---------|----------|--------------------------------------------------------------|
-| `--hour`                | `float` | `14.0`   | Hour of the day (`0.0` – `23.0`)                             |
+| `--hour`                | `float` | `14.0`   | Hour of the day (`0 <= hour < 24`)                             |
 | `--day`                 | `float` | `2.0`    | Day of the week (`0.0` = Monday, `6.0` = Sunday)             |
 | `--geo-distance`        | `float` | `15.0`   | Geolocation distance from typical user baseline in km        |
 | `--duration`            | `float` | `1800.0` | Total session duration in seconds                            |
@@ -45,25 +47,25 @@ python -m anomaly_finder.cli.cli --hour 14 --day 2 --geo-distance 15 --duration 
 
 ```
 ==========================================
-      IAM SESSION ANOMALY REPORT          
+      IAM SESSION ANOMALY REPORT
 ==========================================
 User Privilege Group  : STANDARD
 Reconstruction Error  : 0.022760
 Dynamic 99% Threshold : 1.003935
 Anomaly Verdict       : ✅ NORMAL SESSION
 ------------------------------------------
-Per-Feature Reconstruction Error Breakdown (MDR Explainability):
+Per-Feature Reconstruction Error Breakdown:
   - session_duration       : 0.112786 █
-  - resource_access_count  : 0.045120 
-  - action_count           : 0.037280 
-  - data_transfer_mb       : 0.023410 
-  - log_geo_distance       : 0.012543 
-  - cos_hour               : 0.008451 
-  - sin_hour               : 0.005123 
-  - cos_day                : 0.003112 
-  - sin_day                : 0.001243 
-  - concurrent_sessions    : 0.001190 
-  - failed_login_count     : 0.000102 
+  - resource_access_count  : 0.045120
+  - action_count           : 0.037280
+  - data_transfer_mb       : 0.023410
+  - log_geo_distance       : 0.012543
+  - cos_hour               : 0.008451
+  - sin_hour               : 0.005123
+  - cos_day                : 0.003112
+  - sin_day                : 0.001243
+  - concurrent_sessions    : 0.001190
+  - failed_login_count     : 0.000102
 ==========================================
 ```
 
@@ -79,14 +81,14 @@ python -m anomaly_finder.cli.cli --privileged --hour 3 --day 6 --geo-distance 90
 
 ```
 ==========================================
-      IAM SESSION ANOMALY REPORT          
+      IAM SESSION ANOMALY REPORT
 ==========================================
 User Privilege Group  : PRIVILEGED
 Reconstruction Error  : 47045.019531
 Dynamic 99% Threshold : 1.101579
 Anomaly Verdict       : 🚨 ANOMALY DETECTED
 ------------------------------------------
-Per-Feature Reconstruction Error Breakdown (MDR Explainability):
+Per-Feature Reconstruction Error Breakdown:
   - data_transfer_mb       : 359704.156250 ██████████████████████████████
   - resource_access_count  : 35919.792969 ██████████████████████████████
   - sin_hour               : 31414.548828 ██████████████████████████████

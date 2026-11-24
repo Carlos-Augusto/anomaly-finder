@@ -21,8 +21,8 @@ class AnomalyDetector:
     Supports:
     - Model segregation for Standard vs Privileged users.
     - Dynamic 99th percentile threshold checks.
-    - Per-feature error attribution for regulatory explainability (MDR).
-    - Native PyTorch or ONNX runtime execution.
+    - Per-feature error attribution for explainability.
+    - Native PyTorch or ONNX Runtime execution.
     """
 
     def __init__(

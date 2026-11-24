@@ -39,7 +39,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """Applies cyclic encoding on Hour/Day and log1p on Geolocation Distance.
 
     Converts raw 7 continuous + 2 time features into 11 engineered features:
-    - hour (0-23) -> sin_hour, cos_hour
+    - hour (0 <= hour < 24) -> sin_hour, cos_hour
     - day_of_week (0-6) -> sin_day, cos_day
     - geo_distance -> log(1 + geo_distance)
     - 6 raw behavioral columns preserved
@@ -130,7 +130,7 @@ def generate_synthetic_data(
     Simulates normal vs anomalous behavior tailored to user privilege group:
     - Standard Users: Business hours (8-18), low geo distance (0-50km), moderate resources, 0-1 failed logins.
     - Privileged Users: Extended hours, higher resources, elevated data transfer.
-    - Anomalies: Extreme geo travel (impossible velocity), midnight activity, massive data exfiltration, high brute force logins.
+    - Anomalies: Extreme geo travel (impossible velocity), midnight activity, large data exfiltration, many failed logins.
     """
     rng = np.random.default_rng(seed)
 
@@ -182,7 +182,7 @@ def generate_synthetic_data(
     if n_anomalies == 0:
         return df_normal.sample(frac=1.0, random_state=seed).reset_index(drop=True)
 
-    # 2. Generate Anomalous Sessions (Attacks / Insider Threat / Compromised Creds)
+    # 2. Generate Anomalous Sessions (attacks, insider threats, compromised credentials)
     anomaly_types = rng.choice(
         [
             "impossible_travel",
@@ -212,7 +212,7 @@ def generate_synthetic_data(
             failed_logins_anom[i] = rng.integers(8, 50)
             duration_anom[i] = rng.uniform(30, 180)
         elif atype == "data_exfiltration":
-            transfer_anom[i] = rng.uniform(2000, 25000)  # massive gigabyte transfer
+            transfer_anom[i] = rng.uniform(2000, 25000)  # multi-gigabyte transfer
         elif atype == "off_hours_spike":
             hour_anom[i] = rng.choice([2, 3, 4])  # 3 AM
             actions_anom[i] = rng.integers(400, 1500)

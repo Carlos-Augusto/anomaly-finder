@@ -30,7 +30,7 @@ LOG_POST_BODY = os.getenv("LOG_POST_BODY", "false").strip().lower() in (
 
 app = FastAPI(
     title="IAM Behavioral Anomaly Detection Engine",
-    description="Undercomplete Autoencoder REST Service (Decisions 1-9 compliant)",
+    description="Undercomplete Autoencoder REST Service",
     version="1.0.0",
 )
 
@@ -72,7 +72,7 @@ def get_detector() -> AnomalyDetector:
 
 
 class SessionSchema(BaseModel):
-    hour: float = Field(..., ge=0.0, le=24.0, description="Hour of the day (0-23)")
+    hour: float = Field(..., ge=0.0, lt=24.0, description="Hour of the day (0 <= hour < 24)")
     day_of_week: float = Field(..., ge=0.0, le=6.0, description="Day of week (0=Mon, 6=Sun)")
     geo_distance: float = Field(..., ge=0.0, description="Distance from typical location in km")
     session_duration: float = Field(..., ge=0.0, description="Session length in seconds")

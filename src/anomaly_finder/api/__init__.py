@@ -1,1 +1,1 @@
-"""REST API service for real-time anomaly scoring."""
+"""REST API service for anomaly scoring."""

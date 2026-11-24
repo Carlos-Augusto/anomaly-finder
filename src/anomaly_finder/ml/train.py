@@ -56,7 +56,7 @@ def train_autoencoder(
     device: torch.device | None = None,
     seed: int = 42,
 ) -> tuple[Autoencoder, dict[str, list[float]], float]:
-    """Trains the Autoencoder model using a manual PyTorch training loop."""
+    """Trains the autoencoder model using a manual PyTorch training loop."""
     if device is None:
         device = torch.device("cpu")
 
@@ -160,7 +160,7 @@ def run_training_pipeline(
     epochs: int = 40,
     n_samples: int = 6000,
 ) -> tuple[Autoencoder, float, dict[str, list[float]]]:
-    """Full workflow to generate data, train model, save scaler and model weights."""
+    """Runs the workflow to generate data, train model, save scaler and model weights."""
     os.makedirs(model_dir, exist_ok=True)
     os.makedirs(output_dir, exist_ok=True)
 

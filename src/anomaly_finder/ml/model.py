@@ -45,11 +45,11 @@ class Autoencoder(nn.Module):
         )
 
     def encode(self, x: torch.Tensor) -> torch.Tensor:
-        """Compresses input into the latent space fingerprint."""
+        """Compresses input into the latent space."""
         return self.encoder(x)
 
     def decode(self, z: torch.Tensor) -> torch.Tensor:
-        """Reconstructs features from latent space fingerprint."""
+        """Reconstructs features from the latent space."""
         return self.decoder(z)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

@@ -131,3 +131,19 @@ def test_post_body_logging_enabled(monkeypatch, caplog):
             and ('"hour": 10.0' in record.message or '"hour":10.0' in record.message)
             for record in caplog.records
         )
+
+
+def test_score_hour_range():
+    payload = {
+        "hour": 23.9,
+        "day_of_week": 2.0,
+        "geo_distance": 15.0,
+        "session_duration": 1800.0,
+        "resource_access_count": 12.0,
+        "failed_login_count": 0.0,
+        "data_transfer_mb": 15.0,
+        "action_count": 45.0,
+    }
+    assert client.post("/score", json=payload).status_code == 200
+    payload["hour"] = 24.0
+    assert client.post("/score", json=payload).status_code == 422
