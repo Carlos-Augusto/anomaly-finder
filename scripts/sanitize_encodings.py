@@ -1,4 +1,20 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Carlos Augusto Sanchez Sanchez
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 """Sanitize and audit repository files for invisible LLM tracking encodings.
 
 Detects, reports, and strips zero-width characters, invisible formatting,
@@ -14,10 +30,10 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 # Targeted Unicode ranges for LLM tracking, steganography, and invisible artifacts
-LLM_TRACKING_RANGES: List[Tuple[int, int]] = [
+LLM_TRACKING_RANGES: list[tuple[int, int]] = [
     (0x200B, 0x200D),  # Zero-Width Space, Non-Joiner, Joiner
     (0x2060, 0x2060),  # Word Joiner
     (0xFEFF, 0xFEFF),  # Zero-Width No-Break Space / BOM
@@ -81,7 +97,7 @@ def format_codepoint(char: str) -> str:
     return f"{hex_code} ({name})"
 
 
-def find_tracking_occurrences(text: str) -> List[Dict[str, Any]]:
+def find_tracking_occurrences(text: str) -> list[dict[str, Any]]:
     """Find all tracking characters in text with line and column positions."""
     occurrences = []
     lines = text.split("\n")
@@ -103,7 +119,7 @@ def find_tracking_occurrences(text: str) -> List[Dict[str, Any]]:
     return occurrences
 
 
-def sanitize_text(text: str) -> Tuple[str, int]:
+def sanitize_text(text: str) -> tuple[str, int]:
     """Strip all LLM tracking characters from text.
 
     Returns sanitized text and the count of removed characters.
@@ -112,7 +128,7 @@ def sanitize_text(text: str) -> Tuple[str, int]:
     return sanitized, count
 
 
-def _sanitize_json_obj(obj: Any) -> Tuple[Any, int]:
+def _sanitize_json_obj(obj: Any) -> tuple[Any, int]:
     """Recursively sanitize string values in a JSON structure."""
     total_stripped = 0
     if isinstance(obj, str):
@@ -136,7 +152,7 @@ def _sanitize_json_obj(obj: Any) -> Tuple[Any, int]:
     return obj, 0
 
 
-def scan_file(file_path: Path) -> List[Dict[str, Any]]:
+def scan_file(file_path: Path) -> list[dict[str, Any]]:
     """Scan a single file for tracking characters without modifying it."""
     if not file_path.is_file():
         return []
@@ -153,7 +169,7 @@ def scan_file(file_path: Path) -> List[Dict[str, Any]]:
     return find_tracking_occurrences(content)
 
 
-def sanitize_file(file_path: Path, fix: bool = False) -> Tuple[int, List[Dict[str, Any]]]:
+def sanitize_file(file_path: Path, fix: bool = False) -> tuple[int, list[dict[str, Any]]]:
     """Scan and optionally sanitize a file in-place.
 
     Returns (removed_count, occurrences).
@@ -190,10 +206,10 @@ def sanitize_file(file_path: Path, fix: bool = False) -> Tuple[int, List[Dict[st
 
 
 def collect_target_files(
-    paths: Optional[List[str]] = None,
-    ignored_dirs: Optional[set[str]] = None,
-    ignored_extensions: Optional[set[str]] = None,
-) -> List[Path]:
+    paths: list[str] | None = None,
+    ignored_dirs: set[str] | None = None,
+    ignored_extensions: set[str] | None = None,
+) -> list[Path]:
     """Collect all relevant target files in the repository or given paths."""
     if ignored_dirs is None:
         ignored_dirs = DEFAULT_IGNORED_DIRS
@@ -201,7 +217,7 @@ def collect_target_files(
         ignored_extensions = DEFAULT_IGNORED_EXTENSIONS
 
     target_paths = [Path(p) for p in (paths or ["."])]
-    collected_files: List[Path] = []
+    collected_files: list[Path] = []
 
     for path in target_paths:
         if path.is_file():
@@ -222,7 +238,7 @@ def collect_target_files(
     return sorted(set(collected_files))
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for sanitizing and auditing repository encodings."""
     parser = argparse.ArgumentParser(
         description="Scan and sanitize repository files for LLM tracking Unicode artifacts."
