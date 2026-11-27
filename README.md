@@ -36,3 +36,13 @@ Documentation is in the [`docs/`](docs/) directory:
 | [**Admin CLI Guide**](docs/cli.md)                                                                    | Command-line interface usage, scoring options, terminal reports, and JSON output formats.                      |
 | [**Glossary**](docs/glossary.md) | Definitions of the acronyms used in this repository. |
 | [**Interactive Notebooks**](notebooks/)                                                               | Jupyter walkthroughs for EDA (`01_exploration`), training (`02_training`), and dashboarding (`03_dashboard`).  |
+
+---
+
+## License
+
+Copyright (C) 2026 Carlos Augusto Sanchez Sanchez. This project is licensed under the GNU Affero General Public
+License v3.0 or later. See [LICENSE](LICENSE).
+
+Anyone who runs a modified version of this program as a network service must offer the source code of that modified
+version to the users of that service, as required by section 13 of the license.

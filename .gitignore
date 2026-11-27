@@ -10,6 +10,9 @@ __pycache__/
 *$py.class
 *.so
 
+# Packaging metadata
+*.egg-info/
+
 # Output artifacts
 outputs/*.png
 outputs/*.txt
