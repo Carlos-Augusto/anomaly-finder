@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>anomaly-finder: autoencoder-network</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13233b"/>
+      <stop offset="1" stop-color="#0a1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g stroke="#5eead4" stroke-opacity="0.22" stroke-width="3">
+    <line x1="96" y1="136" x2="176" y2="196"/><line x1="96" y1="136" x2="176" y2="256"/><line x1="96" y1="136" x2="176" y2="316"/><line x1="96" y1="196" x2="176" y2="196"/><line x1="96" y1="196" x2="176" y2="256"/><line x1="96" y1="196" x2="176" y2="316"/><line x1="96" y1="256" x2="176" y2="196"/><line x1="96" y1="256" x2="176" y2="256"/><line x1="96" y1="256" x2="176" y2="316"/><line x1="96" y1="316" x2="176" y2="196"/><line x1="96" y1="316" x2="176" y2="256"/><line x1="96" y1="316" x2="176" y2="316"/><line x1="96" y1="376" x2="176" y2="196"/><line x1="96" y1="376" x2="176" y2="256"/><line x1="96" y1="376" x2="176" y2="316"/><line x1="176" y1="196" x2="256" y2="226"/><line x1="176" y1="196" x2="256" y2="286"/><line x1="176" y1="256" x2="256" y2="226"/><line x1="176" y1="256" x2="256" y2="286"/><line x1="176" y1="316" x2="256" y2="226"/><line x1="176" y1="316" x2="256" y2="286"/><line x1="256" y1="226" x2="336" y2="196"/><line x1="256" y1="226" x2="336" y2="256"/><line x1="256" y1="226" x2="336" y2="316"/><line x1="256" y1="286" x2="336" y2="196"/><line x1="256" y1="286" x2="336" y2="256"/><line x1="256" y1="286" x2="336" y2="316"/><line x1="336" y1="196" x2="416" y2="136"/><line x1="336" y1="196" x2="416" y2="196"/><line x1="336" y1="196" x2="416" y2="256"/><line x1="336" y1="196" x2="416" y2="316"/><line x1="336" y1="196" x2="416" y2="376"/><line x1="336" y1="256" x2="416" y2="136"/><line x1="336" y1="256" x2="416" y2="196"/><line x1="336" y1="256" x2="416" y2="256"/><line x1="336" y1="256" x2="416" y2="316"/><line x1="336" y1="256" x2="416" y2="376"/><line x1="336" y1="316" x2="416" y2="136"/><line x1="336" y1="316" x2="416" y2="196"/><line x1="336" y1="316" x2="416" y2="256"/><line x1="336" y1="316" x2="416" y2="316"/><line x1="336" y1="316" x2="416" y2="376"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="96" cy="136" r="14"/><circle cx="96" cy="196" r="14"/><circle cx="96" cy="256" r="14"/><circle cx="96" cy="316" r="14"/><circle cx="96" cy="376" r="14"/><circle cx="176" cy="196" r="14"/><circle cx="176" cy="256" r="14"/><circle cx="176" cy="316" r="14"/><circle cx="256" cy="226" r="16"/><circle cx="256" cy="286" r="16"/><circle cx="336" cy="196" r="14"/><circle cx="336" cy="256" r="14"/><circle cx="336" cy="316" r="14"/><circle cx="416" cy="196" r="14"/><circle cx="416" cy="256" r="14"/><circle cx="416" cy="316" r="14"/><circle cx="416" cy="376" r="14"/>
+  </g>
+  <circle cx="416" cy="136" r="30" fill="none" stroke="#fb923c" stroke-width="5" stroke-opacity="0.55"/>
+  <circle cx="416" cy="136" r="17" fill="#fb923c"/>
+</svg>

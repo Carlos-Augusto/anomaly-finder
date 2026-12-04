@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>anomaly-finder: error-spike</title>
+  <rect width="512" height="512" fill="#111827"/>
+  <line x1="56" y1="236" x2="456" y2="236" stroke="#94a3b8" stroke-width="4" stroke-dasharray="12 10" stroke-opacity="0.6"/>
+  <path d="M64,325 L76,345 L88,345 L100,340 L112,325 L124,304 L136,306 L148,337 L160,339 L172,342 L184,347 L196,321 L208,319 L220,316 L232,333 L244,337 L256,350 L268,345 L280,322 L292,317 L304,128 L316,322 L328,350 L340,349 L352,333 L364,312 L376,320 L388,316 L400,336 L412,352 L424,351 L436,345 L448,319" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="304" cy="128" r="34" fill="none" stroke="#f97316" stroke-width="6" stroke-opacity="0.5"/>
+  <circle cx="304" cy="128" r="18" fill="#f97316"/>
+</svg>
